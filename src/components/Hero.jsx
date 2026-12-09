@@ -11,7 +11,7 @@ const W = 2576, H = 1449;
 const A = (x, y, w, h) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%` });
 
 const CARDS = [[545, 828], [1164, 1461], [1785, 2084]];
-const BUBBLES = [[548, 'בית ההוראה · שאל את הרב', 'rav'], [1023, 'פרשת השבוע', 'parasha'], [1481, 'דף יומי', 'daf'], [1939, 'הלכה יומית', 'halacha']];
+const BUBBLES = [[545, 'בית ההוראה', 'rav', 'שאלו את הרב'], [1009, 'פרשת השבוע', 'parasha', 'שיעורים ודברי תורה'], [1473, 'דף יומי', 'daf', 'בשמע ובווידאו'], [1937, 'הלכה יומית', 'halacha', 'הלכה אחת בכל יום']];
 // new labels painted over the artwork's bubbles (the artwork says "שיעורי היום" in all three)
 const BUB_ICON = {
   rav: <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" /><path d="M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V29" /><circle cx="24" cy="34.5" r="1.2" /></svg>,
@@ -23,7 +23,7 @@ const BUB_ICON = {
 const MID_S = 0.86, MID_X = 1460;
 const MID_UP = 90;
 const mid = ([x, y, w]) => [MID_X + (x - MID_X) * MID_S, H + (y - H) * MID_S - MID_UP, w];
-const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: mid([548, 610, 520]), shiur: [2078, 846, 480], parasha: mid([1023, 640, 520]), daf: mid([1481, 640, 520]), halacha: mid([1939, 640, 520]) };
+const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: mid([545, 610, 520]), shiur: [2078, 846, 480], parasha: mid([1009, 640, 520]), daf: mid([1473, 640, 520]), halacha: mid([1937, 640, 520]) };
 
 export function useStoryRotation(len, ms = 7000) {
   const [i, setI] = useState(0);
@@ -116,7 +116,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
   useDismiss(pop === 'wx' || pop === 'zm', () => setPop(null), dwRef);
   useDismiss(menuOpen, () => setMenuOpen(false), menuRef);
 
-  useEffect(() => { if (intro) { try { sessionStorage.setItem('teiva-intro', '1'); } catch { /* storage blocked */ } const t = setTimeout(() => setIntro(false), 5600); return () => clearTimeout(t); } }, [intro]);
+  useEffect(() => { if (intro) { try { sessionStorage.setItem('teiva-intro', '1'); } catch { /* storage blocked */ } const t = setTimeout(() => setIntro(false), 2800); return () => clearTimeout(t); } }, [intro]);
 
   const replay = (e) => { e.preventDefault(); setIntro(false); requestAnimationFrame(() => setIntro(true)); };
   const open = (k) => (e) => { e.stopPropagation(); setMenuOpen(false); setPop((p) => (p === k ? null : k)); };
@@ -153,8 +153,8 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
   return (
     <header className="stage hero-desk" id="top">
       <picture>
-        <source type="image/webp" srcSet={`${B}img/hero-1440.webp?v=5 1440w, ${B}img/hero-2576.webp?v=5 2576w`} sizes="100vw" />
-        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=5`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
+        <source type="image/webp" srcSet={`${B}img/hero-1440.webp?v=6 1440w, ${B}img/hero-2576.webp?v=6 2576w`} sizes="100vw" />
+        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=6`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
       </picture>
 
       <article className="hs wide" style={A(76, 46, 1890, 380)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
@@ -208,9 +208,9 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         ];
       })}
 
-      {BUBBLES.map(([x, t, k], i) => (
-        <button key={i} className={'hit' + (BUB_ICON[k] ? ' bub' : '')} onClick={open(k)} aria-expanded={pop === k} aria-label={t} style={A(x, 1222, 425, 140)}>
-          {BUB_ICON[k] && <span className="bub-in" aria-hidden="true">{k === 'rav' ? <b className="two">בית ההוראה<small>שאל את הרב</small></b> : <b>{t}</b>}<i>{BUB_ICON[k]}</i></span>}
+      {BUBBLES.map(([x, t, k, sub], i) => (
+        <button key={i} className="hit bub" onClick={open(k)} aria-expanded={pop === k} aria-label={`${t}, ${sub}`} style={A(x, 1222, 434, 128)}>
+          <span className="bub-in" aria-hidden="true"><b>{t}<small>{sub}</small></b><i>{BUB_ICON[k]}</i></span>
         </button>
       ))}
       </div>

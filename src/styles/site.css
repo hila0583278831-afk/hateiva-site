@@ -1182,3 +1182,13 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .hs.wide .hs-btn{width:calc(13% - 1.25cqw);height:calc(20% - 1.3cqw);font-size:.85cqw}
 .bub-in b.two{display:flex;flex-direction:column;align-items:flex-start;gap:.3cqw}
 .bub-in b.two small{font:600 .95cqw/1 var(--f-ui);color:#0A1F7A}
+/* hero bubbles: four identical CSS bubbles (artwork bubbles removed) */
+.hit.bub{box-sizing:border-box;background:#fff!important;border:.14cqw solid rgba(255,97,48,.45);border-radius:1cqw;box-shadow:0 .5cqw 1.4cqw rgba(10,31,122,.18);cursor:pointer;padding:0;transition:transform .25s,box-shadow .25s,background .25s}
+.hit.bub:after{content:'';position:absolute;left:12%;bottom:-.62cqw;width:1.1cqw;height:1.1cqw;background:#fff;border:solid rgba(255,97,48,.45);border-width:0 .14cqw .14cqw 0;transform:rotate(45deg);border-bottom-right-radius:.2cqw;transition:background .25s}
+.hit.bub:hover{transform:translateY(-.2cqw);box-shadow:0 .8cqw 1.8cqw rgba(10,31,122,.25);background:#FFF7EC!important}
+.hit.bub:hover:after{background:#FFF7EC}
+.bub-in,.hit.bub:hover .bub-in{position:absolute;inset:0;width:auto;height:auto;left:0;top:0;background:transparent;border-radius:inherit;display:flex;align-items:center;justify-content:space-between;gap:.8cqw;padding:0 1.5cqw;direction:rtl}
+.bub-in b{display:flex;flex-direction:column;align-items:flex-start;gap:.35cqw;font:700 1.75cqw/1 var(--f-head);color:#1f3fe0}
+.bub-in b small{font:600 .82cqw/1 var(--f-ui);color:#0A1F7A;opacity:.7}
+.bub-in i{flex:none;width:2.5cqw;height:2.5cqw}
+.bub-in svg{stroke:#FF6130}

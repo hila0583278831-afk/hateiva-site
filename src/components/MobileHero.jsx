@@ -29,7 +29,7 @@ export default function MobileHero({ day, weather, onOpenMenu }) {
   const [story, setStory] = useStoryRotation(STORIES.length);
   const [intro, setIntro] = useState(() => { try { return !sessionStorage.getItem('teiva-intro'); } catch { return false; } });
   const player = usePlayer();
-  useEffect(() => { if (intro) { try { sessionStorage.setItem('teiva-intro', '1'); } catch { /* storage blocked */ } const t = setTimeout(() => setIntro(false), 5600); return () => clearTimeout(t); } }, [intro]);
+  useEffect(() => { if (intro) { try { sessionStorage.setItem('teiva-intro', '1'); } catch { /* storage blocked */ } const t = setTimeout(() => setIntro(false), 2800); return () => clearTimeout(t); } }, [intro]);
 
   const SHEETS = {
     wx: { title: `מזג האוויר ב${weather.city}`, rows: weather.rows },
