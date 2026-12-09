@@ -969,3 +969,4 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .br-cmk{width:34%;height:auto}
 .br-post-badge{position:absolute;top:1.6vmin;left:1.6vmin;width:5.4vmin;height:5.4vmin;z-index:2;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
 .br-post-cap small{color:#fff;align-self:flex-start;padding:.3vmin 1vmin;border-radius:99px}
+.br-wt.on{position:relative;will-change:transform}.br-wall{overflow:visible}

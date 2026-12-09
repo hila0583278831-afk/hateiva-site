@@ -10,6 +10,14 @@ import { IMG } from '../data/content.js';
 const B = import.meta.env.BASE_URL;
 const MARK = 'M6,0 H94 Q100,0 100,6 V74 Q100,80 94,80 H80 L71,98 L63,80 H6 Q0,80 0,74 V6 Q0,0 6,0 Z M23,33 H77 L69,48 H31 Z';
 const MARK_BOX = MARK.replace(/-?\d+(\.\d+)?/g, (n) => String(+n / 100));
+// the mark with its slot scaled by k around the slot's centre (k = 0 closes the slot)
+const BODY = 'M6,0 H94 Q100,0 100,6 V74 Q100,80 94,80 H80 L71,98 L63,80 H6 Q0,80 0,74 V6 Q0,0 6,0 Z';
+const markK = (k) => {
+  if (k <= 0.05) return BODY;
+  const f = (x, y) => `${(50 + (x - 50) * k).toFixed(2)},${(40.5 + (y - 40.5) * k).toFixed(2)}`;
+  return `${BODY} M${f(23, 33)} L${f(77, 33)} L${f(69, 48)} L${f(31, 48)} Z`;
+};
+const toBox = (d) => d.replace(/-?\d+(\.\d+)?/g, (n) => String(+n / 100));
 const PICS = [IMG.books, IMG.chanukah, IMG.music, `${B}img/kids-tzadik.webp`, IMG.shabbat, `${B}img/r-challah.webp`];
 const SCENES = ['סימן אחד', 'חלון לעולם', 'שפה אחת', 'כל התוכן', 'מבט מקרוב', 'מה חדש?', 'בכל מסך', 'התיבה'];
 const POSTS = [
@@ -39,10 +47,10 @@ function Mark({ fill = '#FF6A2B', style, className }) {
   );
 }
 
-function MarkPhoto({ src, id, style, frame = 'none' }) {
+function MarkPhoto({ src, id, style, frame = 'none', slot = 1 }) {
   return (
     <svg viewBox="0 0 100 100" style={style} aria-hidden="true">
-      <defs><clipPath id={id} clipPathUnits="objectBoundingBox"><path d={MARK_BOX} clipRule="evenodd" /></clipPath></defs>
+      <defs><clipPath id={id} clipPathUnits="objectBoundingBox"><path d={slot === 1 ? MARK_BOX : toBox(markK(slot))} clipRule="evenodd" /></clipPath></defs>
       <g clipPath={`url(#${id})`}>
         <rect width="100" height="100" fill="#FF6A2B" />
         <image href={src} x="-10" y="-10" width="120" height="120" preserveAspectRatio="xMidYMid slice" />
@@ -78,10 +86,13 @@ export default function BrandReel() {
 
   // 1 + 2: the mark appears, then grows into a window with pictures
   const appear = seg(p, 0.01, 0.07);
-  const grow = seg(p, 0.1, 0.22);
-  const markSize = lerp(24, 96, grow) * lerp(0.2, 1, appear); // vmin
+  const grow = seg(p, 0.1, 0.165);
+  const cover = seg(p, 0.165, 0.225); // then it keeps growing until the picture fills the screen
+  const vmin = typeof window !== 'undefined' ? Math.min(innerWidth, innerHeight) / 100 : 9;
+  const full = typeof window !== 'undefined' ? Math.max(innerWidth * 1.12, innerHeight * 1.25 * 1.12) : 1800;
+  const markPx = lerp(lerp(24, 96, grow) * vmin, full, cover) * lerp(0.2, 1, appear);
   const photoIn = seg(p, 0.11, 0.15);
-  const picA = Math.min(2, Math.floor(clamp((p - 0.13) / 0.11) * 3));
+  const picA = Math.min(2, Math.floor(clamp((p - 0.13) / 0.1) * 3));
 
   // 3: three tiles; the last one floods white
   const tiles = [0, 1, 2].map((i) => seg(p, 0.25 + i * 0.02, 0.29 + i * 0.02));
@@ -90,7 +101,10 @@ export default function BrandReel() {
   // 4: wall of tiles, zooming out, with one live picture
   const wallZoom = lerp(1.9, 1, seg(p, 0.35, 0.43));
   const wallFade = seg(p, 0.44, 0.48);
-  const picW = Math.min(PICS.length - 1, Math.floor(clamp((p - 0.36) / 0.12) * PICS.length));
+  const picW = Math.min(PICS.length - 1, Math.floor(clamp((p - 0.36) / 0.09) * PICS.length));
+  const wallOut = seg(p, 0.455, 0.488); // the live picture grows to fill the screen
+  const tilePx = 22 * vmin;
+  const wallCover = typeof window !== 'undefined' ? (Math.max(innerWidth, innerHeight) / tilePx) * 1.08 : 6;
 
   // 5: one big picture cut in the mark's shape, tilted, sliding
   const bigT = seg(p, 0.49, 0.61);
@@ -111,10 +125,10 @@ export default function BrandReel() {
       <div className="br-s">
         {/* 1 + 2 */}
         <div className="br-l br-white" style={{ opacity: Math.max(o[0], o[1]) }}>
-          <div className="br-c" style={{ width: `${markSize}vmin`, height: `${markSize}vmin` }}>
+          <div className="br-c" style={{ width: markPx, height: markPx, transform: `translateY(${cover * markPx * 0.1}px)` }}>
             <Mark style={{ opacity: 1 - photoIn }} />
             {photoIn > 0 && PICS.slice(0, 3).map((src, i) => (
-              <MarkPhoto key={i} id={`brp${i}`} src={src} style={{ opacity: photoIn * (i === picA ? 1 : 0), transition: 'opacity .5s' }} />
+              <MarkPhoto key={i} id={`brp${i}`} src={src} slot={1 - cover} style={{ opacity: photoIn * (i === picA ? 1 : 0), transition: 'opacity .5s' }} />
             ))}
           </div>
           <p className="br-cap" style={{ opacity: 1 - grow * 1.6 }}>בועה אחת. עולם שלם.</p>
@@ -137,7 +151,7 @@ export default function BrandReel() {
             {Array.from({ length: 35 }, (_, i) => {
               const center = i === 17;
               return (
-                <div key={i} className={'br-wt' + (center ? ' on' : '')}>
+                <div key={i} className={'br-wt' + (center ? ' on' : '')} style={center ? { transform: `scale(${lerp(1, wallCover, wallOut)})`, borderRadius: `${lerp(3, 0, wallOut)}vmin`, zIndex: 5 } : undefined}>
                   {center
                     ? PICS.map((src, k) => <span key={k} className="br-wp" style={{ backgroundImage: `url(${src})`, opacity: k === picW ? 1 : 0 }} />)
                     : <Mark fill="#E2501C" style={{ opacity: 1 - wallFade * ((i * 7) % 3 === 0 ? 1 : 0.6) }} />}
