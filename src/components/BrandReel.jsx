@@ -11,14 +11,25 @@ const B = import.meta.env.BASE_URL;
 const MARK = 'M6,0 H94 Q100,0 100,6 V74 Q100,80 94,80 H80 L71,98 L63,80 H6 Q0,80 0,74 V6 Q0,0 6,0 Z M23,33 H77 L69,48 H31 Z';
 const MARK_BOX = MARK.replace(/-?\d+(\.\d+)?/g, (n) => String(+n / 100));
 const PICS = [IMG.books, IMG.chanukah, IMG.music, `${B}img/kids-tzadik.webp`, IMG.shabbat, `${B}img/r-challah.webp`];
-const SCENES = ['סימן אחד', 'חלון לעולם', 'שפה אחת', 'כל התוכן', 'בכל מסך', 'התיבה'];
+const SCENES = ['סימן אחד', 'חלון לעולם', 'שפה אחת', 'כל התוכן', 'מבט מקרוב', 'מה חדש?', 'בכל מסך', 'התיבה'];
+const POSTS = [
+  { bg: '#FFB000', fg: '#071457', kind: 'text', k: 'מה חדש בתיבה?', t: 'השבוע: חנוכה, ניגונים ודף יומי' },
+  { kind: 'photo', src: IMG.chanukah, k: 'הכתבה הראשית', t: 'אלפים הדליקו יחד בבית הכנסת הגדול' },
+  { bg: '#18A957', fg: '#fff', kind: 'text', k: 'תיבת הניגינה', t: 'הסינגל החדש שכולם מזמזמים' },
+];
+const APPS = [
+  { src: IMG.jerusalem, k: 'חדשות', t: 'המשא ומתן נמשך: מה יוחלט הערב' },
+  { src: IMG.books, k: 'תורה', t: 'הדף היומי: הסיום הגדול מתקרב' },
+  { src: IMG.music, k: 'מוזיקה', t: 'מאחורי הקלעים של ההקלטה' },
+];
+const BIG = [IMG.books, `${B}img/kids-tanach.webp`];
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const lerp = (a, b, t) => a + (b - a) * t;
 const seg = (p, a, b) => ease(clamp((p - a) / (b - a)));
 // opacity of a scene living between a and b, with short cross-fades at both ends
-const live = (p, a, b, f = 0.025) => clamp(Math.min((p - a) / f + 1, (b - p) / f + 1));
+const live = (p, a, b, f = 0.012) => clamp(Math.min((p - a) / f + 1, (b - p) / f + 1));
 
 function Mark({ fill = '#FF6A2B', style, className }) {
   return (
@@ -61,33 +72,40 @@ export default function BrandReel() {
   }, []);
 
   // scene windows
-  const S = [[0, 0.14], [0.14, 0.32], [0.32, 0.48], [0.48, 0.66], [0.66, 0.83], [0.83, 1.01]];
+  const S = [[0, 0.1], [0.1, 0.24], [0.24, 0.35], [0.35, 0.49], [0.49, 0.61], [0.61, 0.73], [0.73, 0.87], [0.87, 1.01]];
   const scene = S.findIndex(([a, b]) => p >= a && p < b);
   const o = S.map(([a, b]) => live(p, a, b));
 
   // 1 + 2: the mark appears, then grows into a window with pictures
-  const appear = seg(p, 0.01, 0.09);
-  const grow = seg(p, 0.14, 0.3);
+  const appear = seg(p, 0.01, 0.07);
+  const grow = seg(p, 0.1, 0.22);
   const markSize = lerp(24, 96, grow) * lerp(0.2, 1, appear); // vmin
-  const photoIn = seg(p, 0.15, 0.2);
-  const picA = Math.min(PICS.length - 1, Math.floor(clamp((p - 0.17) / 0.15) * 3));
+  const photoIn = seg(p, 0.11, 0.15);
+  const picA = Math.min(2, Math.floor(clamp((p - 0.13) / 0.11) * 3));
 
   // 3: three tiles; the last one floods white
-  const tiles = [0, 1, 2].map((i) => seg(p, 0.33 + i * 0.03, 0.39 + i * 0.03));
-  const flood = seg(p, 0.42, 0.47);
+  const tiles = [0, 1, 2].map((i) => seg(p, 0.25 + i * 0.02, 0.29 + i * 0.02));
+  const flood = seg(p, 0.31, 0.345);
 
   // 4: wall of tiles, zooming out, with one live picture
-  const wallZoom = lerp(1.9, 1, seg(p, 0.48, 0.58));
-  const wallFade = seg(p, 0.6, 0.65);
-  const picW = Math.min(PICS.length - 1, Math.floor(clamp((p - 0.5) / 0.15) * PICS.length));
+  const wallZoom = lerp(1.9, 1, seg(p, 0.35, 0.43));
+  const wallFade = seg(p, 0.44, 0.48);
+  const picW = Math.min(PICS.length - 1, Math.floor(clamp((p - 0.36) / 0.12) * PICS.length));
 
-  // 5: phones
-  const phones = [0, 1, 2].map((i) => seg(p, 0.67 + i * 0.025, 0.72 + i * 0.025));
-  const slide = seg(p, 0.73, 0.81);
+  // 5: one big picture cut in the mark's shape, tilted, sliding
+  const bigT = seg(p, 0.49, 0.61);
+  const bigPic = p < 0.555 ? 0 : 1;
 
-  // 6: the logo on blue
-  const end = seg(p, 0.84, 0.92);
-  const tag = seg(p, 0.9, 0.96);
+  // 6: social posts
+  const posts = [0, 1, 2].map((i) => seg(p, 0.62 + i * 0.02, 0.66 + i * 0.02));
+
+  // 7: phones: a big blue mark covers each screen, then slides away and reveals the app
+  const phones = [0, 1, 2].map((i) => seg(p, 0.74 + i * 0.02, 0.78 + i * 0.02));
+  const slide = seg(p, 0.79, 0.86);
+
+  // 8: the logo on blue
+  const end = seg(p, 0.88, 0.94);
+  const tag = seg(p, 0.92, 0.97);
 
   return (
     <section className="br" id="brand" ref={sec} aria-label="כל העולם שלך, בתיבה אחת">
@@ -131,22 +149,52 @@ export default function BrandReel() {
         </div>
 
         {/* 5 */}
-        <div className="br-l br-navy" style={{ opacity: o[4] }}>
+        <div className="br-l br-white" style={{ opacity: o[4] }}>
+          <div className="br-big" style={{ transform: `translateX(${lerp(-8, 8, bigT)}vw) rotate(${lerp(-6, 4, bigT)}deg) scale(${lerp(1.15, 0.95, bigT)})` }}>
+            {BIG.map((src, k) => <MarkPhoto key={k} id={`brb${k}`} src={src} style={{ opacity: k === bigPic ? 1 : 0, transition: 'opacity .5s' }} />)}
+          </div>
+          <p className="br-bigcap" style={{ opacity: seg(p, 0.5, 0.53) }}>{bigPic ? 'עולם הילדים' : 'שיעורי תורה'}</p>
+        </div>
+
+        {/* 6 */}
+        <div className="br-l br-navy" style={{ opacity: o[5] }}>
+          <div className="br-posts">
+            {POSTS.map((po, i) => (
+              <div key={i} className="br-post" style={{ opacity: posts[i], transform: `translateY(${(1 - posts[i]) * 60}px) rotate(${(i - 1) * 2 * (1 - posts[i])}deg)` }}>
+                <div className="br-post-h"><Mark fill="#254DED" className="br-av" /><b>התיבה</b><i>···</i></div>
+                <div className="br-post-b" style={{ background: po.bg, color: po.fg }}>
+                  {po.kind === 'photo'
+                    ? <><span className="br-post-img" style={{ backgroundImage: `url(${po.src})` }} /><span className="br-post-cap"><small>{po.k}</small><b>{po.t}</b></span></>
+                    : <><Mark fill={i === 0 ? '#FF6A2B' : '#0E7A3D'} className="br-post-mk" /><span className="br-post-tx"><small>{po.k}</small><b>{po.t}</b><em>hateiva.co.il</em></span></>}
+                </div>
+                <div className="br-post-f"><span>♡</span><span>◯</span><span>➤</span><span className="br-sv">▢</span></div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 7 */}
+        <div className="br-l br-navy" style={{ opacity: o[6] }}>
           <div className="br-phones">
             {phones.map((t, i) => (
               <div key={i} className="br-ph" style={{ opacity: t, transform: `translateY(${(1 - t) * 80}px)` }}>
                 <i className="br-notch" />
                 <div className="br-scr">
-                  <Mark fill="#254DED" className="br-phm" style={{ transform: `translateX(${lerp(-38 + i * 38, 0, slide)}%) scale(${lerp(2.4, 0.9, slide)})` }} />
-                  <span className="br-pht" style={{ opacity: slide }}>{['חדשות', 'תורה', 'מוזיקה'][i]}</span>
+                  <div className="br-app">
+                    <div className="br-app-h"><Mark fill="#FF6A2B" className="br-av" /><b>התיבה</b></div>
+                    <span className="br-app-img" style={{ backgroundImage: `url(${APPS[i].src})` }} />
+                    <span className="br-app-tx"><small>{APPS[i].k}</small><b>{APPS[i].t}</b></span>
+                    <span className="br-app-l"><i /><i /><i /></span>
+                  </div>
+                  <Mark fill="#254DED" className="br-phm" style={{ transform: `translateX(${lerp(0, i === 0 ? -240 : 240, slide)}%) scale(2.6)` }} />
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* 6 */}
-        <div className="br-l br-blue" style={{ opacity: o[5] }}>
+        {/* 8 */}
+        <div className="br-l br-blue" style={{ opacity: o[7] }}>
           <div className="br-end" style={{ transform: `translateY(${lerp(0, -6, tag)}vh)` }}>
             <Mark fill="#fff" style={{ width: `${lerp(60, 22, end)}vmin`, height: `${lerp(60, 22, end)}vmin` }} />
             <h2 style={{ opacity: tag, transform: `translateY(${(1 - tag) * 30}px)` }}>כל העולם שלך,<br /><span>בתיבה אחת</span></h2>

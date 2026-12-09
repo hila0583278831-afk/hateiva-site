@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="in">
         <div className="fg">
           <div>
-            <img src={`${B}img/logo-blue.webp`} alt="התיבה" loading="lazy" />
+            <img src={`${B}img/logo-color.webp`} alt="התיבה" loading="lazy" />
             <p>עולם התוכן של הציבור החרדי. חדשות, תורה, מוזיקה ומשפחה במקום אחד.</p>
             <div className="apps"><a href="#footer">App Store</a><a href="#footer">Google Play</a></div>
           </div>
