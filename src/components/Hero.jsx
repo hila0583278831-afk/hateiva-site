@@ -156,10 +156,10 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         <img className="bgimg" src={`${B}img/hero-2576.jpg?v=5`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
       </picture>
 
-      <article className="hs" style={A(76, 50, 416, 360)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
+      <article className="hs wide" style={A(76, 46, 1890, 380)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
         onMouseEnter={() => pauseStory(true)} onMouseLeave={() => pauseStory(false)} onFocus={() => pauseStory(true)} onBlur={() => pauseStory(false)}>
         <a href="#news" className="hs-img" key={story} style={{ backgroundImage: `url('${s.image}')` }} aria-hidden="true" tabIndex={-1} />
-        <div className="hs-tx" key={'t' + story} aria-live="polite"><small>{s.kicker}</small><h2><a href="#news">{s.title}</a></h2></div>
+        <div className="hs-tx" key={'t' + story} aria-live="polite"><small>{s.kicker} · {s.time}</small><h2><a href="#news">{s.title}</a></h2><p>{s.excerpt}</p></div>
         <div className="hs-dots" role="tablist" aria-label="בחירת כתבה">
           {STORIES.map((x, i) => (
             <button key={i} role="tab" aria-selected={i === story} className={i === story ? 'on' : ''} aria-label={`כתבה ${i + 1}: ${x.title}`} onClick={() => setStory(i)} />
@@ -172,9 +172,9 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       <HeroPhone />
       {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
       <i className="hero-band" aria-hidden="true" style={A(0, 0, 2576, 462)} />
-      <img className="hero-ov" src={`${B}img/n-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(1070, 50, 795, 303)} />
+      <img className="hero-ov" src={`${B}img/n-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(2004, 66, 360, 137)} />
       <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2398, 68, 142, 132)} />
-      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(1070, 50, 795, 303)} />
+      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(2004, 66, 360, 137)} />
 
       <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>
         <button className={'dw-d' + (pop === 'zm' ? ' on' : '')} onClick={open('zm')} aria-expanded={pop === 'zm'} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, לכל זמני היום`}>
