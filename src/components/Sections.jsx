@@ -1,0 +1,696 @@
+import { useEffect, useRef, useState } from 'react';
+import * as C from '../data/content.js';
+import { fmt, usePlayer } from '../lib/player.jsx';
+import { useInView, useLocalStorage } from '../lib/hooks.js';
+import { Check, Chev, Next, Pause, Play, Prev, Share, WhatsApp } from './icons.jsx';
+import { SearchBox } from './Search.jsx';
+import { bg, CountUp, Hd, Modal, Scaler } from './ui.jsx';
+
+const PlayBtn = ({ on, label, onClick, className = 'pbtn2' }) => (
+  <button type="button" className={className + (on ? ' on' : '')} aria-pressed={on} aria-label={(on ? 'השהיית ' : 'השמעת ') + label}
+    onClick={(e) => { e.preventDefault(); e.stopPropagation(); onClick(); }}>{on ? <Pause /> : <Play />}</button>
+);
+
+/* ---------- search ---------- */
+export function SearchSection() {
+  return <section className="blk bsr" id="search" aria-label="חיפוש"><div className="in"><SearchBox /></div></section>;
+}
+
+/* ---------- everything comes out of the box ---------- */
+export function BoxSection() {
+  const [ref, seen] = useInView({ threshold: 0.25 });
+  return (
+    <section className={'blk bx' + (seen ? ' run' : '')} id="box" ref={ref} aria-label="הכל יוצא מהתיבה">
+      <Scaler w={1240} h={900}>
+        <div className="st">
+          <h2>הכל יוצא מהתיבה</h2>
+          <div className="sub">חדשות, תורה, מוזיקה, וידאו ועוד, כולם נפתחים מכאן</div>
+          <div className="glow" />
+          <svg className="bxs bk" viewBox="0 0 600 500" aria-hidden="true"><rect x="74" y="150" width="452" height="64" rx="10" fill="#0A1F7A" /></svg>
+          <svg className="bxs lidl" viewBox="0 0 600 500" aria-hidden="true"><g className="lid"><rect x="56" y="132" width="488" height="50" rx="16" fill="#FF6130" /><rect x="56" y="168" width="488" height="14" rx="7" fill="#E04A1C" /></g></svg>
+          <svg className="bxs bf" viewBox="0 0 600 500" aria-hidden="true"><rect x="56" y="184" width="488" height="262" rx="34" fill="#FF9610" /><path d="M404 440 L440 440 L418 492 Z" fill="#FF9610" /><path d="M196 268 L404 268 L372 322 L228 322 Z" fill="#fff" /></svg>
+          {C.BOX_CARDS.map((f) => (
+            <span key={f.label} className="fc img" style={{ ...bg(f.image), '--x': f.x + 'px', '--y': f.y + 'px', '--z': f.z + 'px', '--ry': f.ry + 'deg', '--rx': f.rx + 'deg', '--d': f.d + 's' }}><em>{f.label}</em></span>
+          ))}
+        </div>
+      </Scaler>
+    </section>
+  );
+}
+
+/* ---------- "what are you looking for today?" collage ---------- */
+export function CollageSection() {
+  return (
+    <section className="blk b1" id="explore" aria-label="מה מחפשים היום?">
+      <Scaler w={1240} h={780}>
+        <div className="cg">
+          {C.COLLAGE.map((p, i) => (
+            <a key={i} className="cp img" href={p.href} style={{ left: p.l, top: p.t, width: p.w, height: p.h, ...bg(p.image) }} aria-label={p.label}><em>{p.label}</em></a>
+          ))}
+          <h2 className="ct1">מה מחפשים</h2><h2 className="ct2">היום?</h2>
+          <svg className="ring" style={{ left: 60, top: 300 }} viewBox="0 0 230 90" fill="none" stroke="#fff" strokeWidth="2" aria-hidden="true"><ellipse cx="115" cy="45" rx="110" ry="40" /><ellipse cx="115" cy="45" rx="60" ry="40" /><ellipse cx="115" cy="45" rx="110" ry="14" /></svg>
+          <div className="sm" style={{ left: 40, top: 700 }}>התיבה מחברת אותך לכל מה שחשוב:<br />חדשות, תורה, מוזיקה ומשפחה, במקום אחד.</div>
+          <div className="sm" style={{ right: 40, top: 30, fontSize: 17 }}>התיבה · עולם התוכן</div>
+        </div>
+      </Scaler>
+    </section>
+  );
+}
+
+/* ---------- news bento ---------- */
+export function NewsSection() {
+  const N = C.NEWS;
+  const [tick, setTick] = useState(0);
+  useEffect(() => { const t = setInterval(() => setTick((x) => (x + 1) % C.FLASH.length), 4000); return () => clearInterval(t); }, []);
+  return (
+    <section className="blk b0" id="news" aria-label="חדשות">
+      <div className="in">
+        <div className="bn" data-reveal>
+          <div className="t1"><small>{N.live.kicker}</small><b>{N.live.title}</b><i className="live-dot" /></div>
+          <a className="t2" href="#news"><small>{N.urgent.kicker}</small><h3>{N.urgent.title}</h3><s /></a>
+          <div className="t3" aria-live="polite"><small>{N.count.kicker}</small><b>{N.count.title}</b><span className="t3-tick" key={tick}>{C.FLASH[tick].time} · {C.FLASH[tick].text}</span></div>
+          <a className="t4 img" href="#news" style={bg(N.lead.image)}><span className="tg">{N.lead.tag}</span><div className="cap"><h3>{N.lead.title}</h3><small>{N.lead.cat}</small></div></a>
+          <a className="t5" href="#news"><small>{N.feature.cat}</small><h3>{N.feature.title}</h3><p>{N.feature.text}</p></a>
+          <a className="t6 img" href="#news" style={bg(N.side1.image)}><div><small>{N.side1.cat}</small><h3>{N.side1.title}</h3></div></a>
+          <a className="t7 img" href="#news" style={bg(N.side2.image)}><div><small>{N.side2.cat}</small><h3>{N.side2.title}</h3></div></a>
+          <a className="t8" href="#news"><span>{N.more}</span>לכל החדשות<i><Chev /></i></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- stats ---------- */
+export function StatsSection() {
+  const [ref, seen] = useInView({ threshold: 0.25 });
+  return (
+    <section className="blk bs2" id="stats" aria-label="התיבה במספרים" ref={ref}>
+      <div className="in">
+        <p className="sx-k" data-reveal>התיבה במספרים</p>
+        <ul className="sx">
+          {C.STATS.map((s, i) => (
+            <li key={i} data-reveal style={{ '--d': i * 0.1 + 's' }}>
+              <span className="sx-img img" style={bg(s.image)} aria-hidden="true" />
+              <b className="sx-n"><bdi>{s.text || <CountUp value={s.value} decimals={s.decimals} suffix={s.suffix} run={seen} />}</bdi> {s.unit}</b>
+              <span className="sx-d">{s.desc}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="tr0" data-reveal><i><Check /></i>כל תוכן בתיבה עובר ועדת תוכן, ורק אחר כך עולה לאוויר</div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- shorts + viewer ---------- */
+function ShortsViewer({ start, onClose }) {
+  const [i, setI] = useState(start);
+  const [paused, setPaused] = useState(false);
+  const s = C.SHORTS[i];
+  const next = () => (i + 1 < C.SHORTS.length ? setI(i + 1) : onClose());
+  useEffect(() => {
+    const k = (e) => { if (e.key === 'ArrowLeft') next(); if (e.key === 'ArrowRight') setI(Math.max(0, i - 1)); if (e.key === ' ') { e.preventDefault(); setPaused((p) => !p); } };
+    document.addEventListener('keydown', k);
+    return () => document.removeEventListener('keydown', k);
+  }, [i]);
+  return (
+    <Modal label="צפייה בשורטס" onClose={onClose} className="shorts-modal">
+      <div className={'sv' + (paused ? ' paused' : '')}>
+        <div className="sv-bars">{C.SHORTS.map((_, j) => <i key={j} className={j < i ? 'done' : j === i ? 'now' : ''}>{j === i && <b key={i} onAnimationEnd={next} />}</i>)}</div>
+        <div className="sv-img" key={i} style={bg(s.image)} />
+        <div className="sv-cap"><small>שורטס · {s.dur}</small><h3>{s.title}</h3></div>
+        <button className="sv-nav sv-prev" onClick={() => setI(Math.max(0, i - 1))} aria-label="הקודם" />
+        <button className="sv-nav sv-next" onClick={next} aria-label="הבא" />
+        <button className="sv-pp" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'המשך' : 'השהיה'}>{paused ? <Play /> : <Pause />}</button>
+      </div>
+    </Modal>
+  );
+}
+
+function ShortsArc({ onOpen }) {
+  const stage = useRef(null);
+  const cards = useRef([]);
+  const st = useRef({ pos: 0, target: 0, drag: null, moved: 0, hover: false, vis: false });
+  const N = C.SHORTS.length;
+  useEffect(() => {
+    const el = stage.current; if (!el) return;
+    const S = st.current;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf, last = performance.now(), idle = 0, geo;
+    const measure = () => {
+      const vw = el.clientWidth;
+      const s = Math.min(1, Math.max(vw / 1500, (vw * 0.56) / 280));
+      const W = 280 * s, G = 18 * s, R = 1050 * s;
+      geo = { W, R, step: 2 * Math.asin((W + G) / 2 / R), px: W + G };
+      el.style.setProperty('--sw', W + 'px');
+      el.style.perspective = 1500 * s + 'px';
+    };
+    measure();
+    const ro = new ResizeObserver(measure); ro.observe(el);
+    const io = new IntersectionObserver(([e]) => { S.vis = e.isIntersecting; }); io.observe(el);
+    const tick = (now) => {
+      const dt = Math.min(64, now - last); last = now;
+      if (!S.drag && !S.hover && S.vis && !reduce) { idle += dt; if (idle > 3200) { idle = 0; S.target = Math.round(S.target) + 1; } } else idle = 0;
+      if (!S.drag) S.pos += (S.target - S.pos) * (reduce ? 1 : 1 - Math.pow(0.0025, dt / 1000));
+      const { R, step } = geo;
+      cards.current.forEach((c, i) => {
+        if (!c) return;
+        let rel = ((i - S.pos) % N + N) % N; if (rel >= N / 2) rel -= N;
+        const th = -rel * step;
+        const x = R * Math.sin(th), z = R * (1 - Math.cos(th));
+        const a = Math.abs(rel);
+        c.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px),-50%,${z.toFixed(1)}px) rotateY(${(-th * 180 / Math.PI).toFixed(2)}deg)`;
+        c.style.opacity = a > N / 2 - 1 ? Math.max(0, N / 2 - a) : 1;
+        c.style.zIndex = 100 - Math.round(a * 10);
+        c.style.setProperty('--dim', Math.min(0.55, a * 0.16).toFixed(3));
+        c.classList.toggle('on', a < 0.5);
+        c.tabIndex = a < 0.5 ? 0 : -1;
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    const down = (e) => { S.drag = { x: e.clientX, p: S.pos }; S.moved = 0; };
+    const move = (e) => { if (!S.drag) return; const dx = e.clientX - S.drag.x; S.moved = Math.max(S.moved, Math.abs(dx)); S.pos = S.drag.p - dx / geo.px; };
+    const up = () => { if (!S.drag) return; S.drag = null; S.target = Math.round(S.pos); };
+    el.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); el.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
+  }, []);
+  const go = (d) => { const S = st.current; S.target = Math.round(S.target) + d; };
+  const click = (i) => (e) => {
+    e.preventDefault(); const S = st.current;
+    if (S.moved > 6) return;
+    let rel = ((i - S.pos) % N + N) % N; if (rel >= N / 2) rel -= N;
+    if (Math.abs(rel) < 0.5) onOpen(i); else S.target = Math.round(S.pos + rel);
+  };
+  return (
+    <div className="arc" onMouseEnter={() => { st.current.hover = true; }} onMouseLeave={() => { st.current.hover = false; }}
+      onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(1); if (e.key === 'ArrowRight') go(-1); }}>
+      <div className="arc-stage" ref={stage}>
+        {C.SHORTS.map((s, i) => (
+          <a key={i} ref={(el) => { cards.current[i] = el; }} className="arc-card" href="#shorts" onClick={click(i)} aria-label={`${s.title}, ${s.dur}`} draggable="false">
+            <span className="arc-img" style={bg(s.image)} />
+            <span className="arc-play" aria-hidden="true"><Play /></span>
+            <span className="arc-cap"><h3>{s.title}</h3><em>{s.dur}</em></span>
+          </a>
+        ))}
+      </div>
+      <div className="arc-nav">
+        <button onClick={() => go(-1)} aria-label="השורט הקודם" className="r"><Chev color="#fff" /></button>
+        <button onClick={() => go(1)} aria-label="השורט הבא"><Chev color="#fff" /></button>
+      </div>
+    </div>
+  );
+}
+
+export function ShortsSection() {
+  const [open, setOpen] = useState(null);
+  return (
+    <section className="blk Bl b2" id="shorts" aria-label="שורטס">
+      <div className="in">
+        <Hd title="Shorts" more="עוד שורטס" href="#shorts" />
+      </div>
+      <ShortsArc onOpen={setOpen} />
+      {open != null && <ShortsViewer start={open} onClose={() => setOpen(null)} />}
+    </section>
+  );
+}
+
+/* ---------- VOD ---------- */
+export function VodSection() {
+  const p = usePlayer();
+  return (
+    <section className="blk vx" id="vod" aria-label="VOD">
+      <div className="in">
+        <Hd title="VOD" more="לכל התכנים" href="#vod" />
+        <div className="vx-g">
+          {C.VOD.list.map((v, i) => {
+            const key = 'vod' + i; const on = p.isOn(key);
+            const go = (e) => { e.preventDefault(); p.toggle({ key, title: v.title, sub: v.sub, len: v.sec }); };
+            return (
+              <a key={i} href="#vod" className={'vx-c' + (on ? ' on' : '')} onClick={go} data-reveal style={{ '--d': i * 0.08 + 's' }} aria-label={`${on ? 'השהיית' : 'צפייה ב'}${v.title}, ${v.len}`}>
+                <span className="vx-img img" style={bg(v.image)} />
+                <span className="vx-tx"><small>{v.sub} · {v.len}</small><b>{v.title}</b></span>
+                <span className="vx-notch" aria-hidden="true"><i className="c1" /><i className="c2" />
+                  <span className="vx-btn"><i>{on ? <Pause /> : <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>}</i></span>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- podcasts ---------- */
+export function PodcastsSection() {
+  const p = usePlayer();
+  const [cat, setCat] = useState('הכל');
+  const [likes, setLikes] = useLocalStorage('hateiva-pod-likes', []);
+  const cats = ['הכל', ...Object.keys(C.POD_CATS).filter((c) => C.PODCASTS.some((x) => x.cat === c))];
+  const list = C.PODCASTS.map((x, i) => ({ ...x, i })).filter((x) => cat === 'הכל' || x.cat === cat);
+  const ribbon = [...C.PODCASTS, ...C.PODCASTS];
+  return (
+    <section className="blk pz" id="podcasts" aria-label="פודקאסטים">
+      <div className="in">
+        <h2 className="pz-t" data-reveal>ספריית הפודקאסטים<br />של הציבור החרדי</h2>
+        <p className="pz-s" data-reveal>שיחות, סיפורים ושיעורים להאזנה בדרך, בבית ובמטבח. הכל בתיבה.</p>
+      </div>
+      <div className="pz-rb">
+        <b className="pz-rb-h">יוצרים<br />נבחרים <span aria-hidden="true">←</span></b>
+        <div className="pz-rb-m"><div className="pz-rb-tr">
+          {ribbon.map((x, j) => (
+            <button key={j} tabIndex={j < C.PODCASTS.length ? 0 : -1} aria-hidden={j >= C.PODCASTS.length} onClick={() => setCat(x.cat)}>
+              <i className="img" style={bg(x.image)} /><span>#{x.show}</span>
+            </button>
+          ))}
+        </div></div>
+      </div>
+      <div className="in">
+        <div className="pz-hd">
+          <h3>פרקים אהובים</h3>
+          <div className="pz-cats" role="tablist" aria-label="סינון לפי קטגוריה">
+            {cats.map((c) => <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? 'on' : ''} style={{ '--c': C.POD_CATS[c] || '#fff' }} onClick={() => setCat(c)}>{c}</button>)}
+          </div>
+        </div>
+        <div className="pz-g">
+          {list.map((x) => {
+            const key = 'pod' + x.i; const on = p.isOn(key); const liked = likes.includes(x.i);
+            const item = { key, title: `${x.show} | ${x.ep}`, sub: x.cat, len: parseInt(x.len) * 60 };
+            return (
+              <article key={x.i} className={'pz-c' + (on ? ' on' : '')} style={{ '--c': C.POD_CATS[x.cat] }}>
+                <div className="pz-top">
+                <a href="#podcasts" className="pz-cv" onClick={(e) => { e.preventDefault(); p.toggle(item); }} aria-label={`${on ? 'השהיית' : 'האזנה ל'}${x.show}, ${x.ep}`}>
+                  <span className="pz-img img" style={bg(x.image)} />
+                  <span className="pz-tag">{x.cat}</span>
+                  <span className="pz-brand">התיבה</span>
+                  <span className="pz-name">{x.show}</span>
+                  <span className="pz-pl" aria-hidden="true">{on ? <Pause /> : <Play />}</span>
+                  {p.isCurrent(key) && <span className="pz-prog"><i style={{ width: `${(p.pos / item.len) * 100}%` }} /></span>}
+                </a>
+                <button className={'pz-like' + (liked ? ' on' : '')} aria-pressed={liked} aria-label={liked ? 'הסרה מהאהובים' : 'הוספה לאהובים'}
+                  onClick={() => setLikes((l) => (l.includes(x.i) ? l.filter((k) => k !== x.i) : [...l, x.i]))}>
+                  <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" /></svg>
+                </button>
+                </div>
+                <div className="pz-tx">
+                  <h4>{x.show} | {x.ep}</h4>
+                  <p>{x.text}</p>
+                  <div className="pz-ft"><button onClick={() => setCat(x.cat)}>{x.cat}</button><span>{x.len}</span></div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- torah ---------- */
+export function TorahSection({ day }) {
+  const p = usePlayer(); const f = C.TORAH.featured; const key = 'torah-f';
+  const item = { key, title: f.title.join(' '), sub: f.rav, len: 38 * 60 };
+  const quick = [
+    { kicker: 'דף יומי', title: day.daf ? `מסכת ${day.daf}` : 'הדף היומי', text: 'שיעור קצר של 12 דקות' },
+    { kicker: 'פרשת השבוע', title: day.parasha ? `פרשת ${day.parasha}` : 'פרשת השבוע', text: 'סיכום, שיחה ושאלות לשולחן שבת' },
+    C.TORAH.extra,
+  ];
+  return (
+    <section className="blk bt" id="torah" aria-label="תורה">
+      <div className="in">
+        <Hd title="תורה" more="לכל התורה" href="#torah" />
+        <div className="tg2">
+          <a className="tf img" href="#torah" style={bg(f.image)} data-reveal onClick={(e) => { e.preventDefault(); p.toggle(item); }}>
+            <PlayBtn on={p.isOn(key)} label={item.title} onClick={() => p.toggle(item)} />
+            <div><small>{f.meta}</small><h3>{f.title[0]}<br />{f.title[1]}</h3><p>{f.rav}</p></div>
+          </a>
+          <div className="tq">
+            {quick.map((q, i) => <a key={i} href="#torah" data-reveal style={{ '--d': i * 0.08 + 's' }}><small>{q.kicker}</small><h4>{q.title}</h4><p>{q.text}</p></a>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- classifieds + public space ---------- */
+const PINS = ['#FF5A36', '#254DED', '#18C45A', '#FF9610', '#E83FB8'];
+export function BoardSection({ onPost }) {
+  const [cat, setCat] = useState('הכל');
+  const count = (c) => (c === 'הכל' ? C.CLASSIFIEDS.length : C.CLASSIFIEDS.filter((n) => n.cat === c).length);
+  const list = C.CLASSIFIEDS.map((n, i) => ({ ...n, i })).filter((n) => cat === 'הכל' || n.cat === cat).slice(0, 7);
+  return (
+    <>
+      <section className="blk b5 cork" id="board" aria-label="פרסמתי ומכרתי">
+        <div className="in">
+          <Hd title="פרסמתי ומכרתי" more="לכל המודעות" href="#board" />
+          <div className="ck-tabs" role="tablist" aria-label="סינון מודעות">
+            {['הכל', ...C.BOARD_CATS].map((c, j) => (
+              <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? 'on' : ''} style={{ '--r': `${(j % 3 - 1) * 2}deg` }} onClick={() => setCat(c)}>{c}<em>{count(c)}</em></button>
+            ))}
+          </div>
+          <div className="ck-g">
+            <div className="ck-n ck-cta" style={{ '--r': '-2deg', '--pin': '#FF9610' }}>
+              <i className="pin" aria-hidden="true" />
+              <h3>יש לכם מה למכור?</h3><p>מודעה בחינם, ובדקה אחת היא על הלוח.</p>
+              <button className="btnW" onClick={onPost}>פרסמו מודעה</button>
+            </div>
+            {list.map((n, k) => (
+              <a key={n.i} className="ck-n" href="#board" style={{ '--r': `${[1.6, -1.2, 2.2, -2, 1, -1.6, 2.4][k % 7]}deg`, '--pin': PINS[n.i % 5], '--d': k * 0.05 + 's' }}>
+                <i className="pin" aria-hidden="true" />
+                {n.badge && <span className={'ck-b' + (n.badge === 'חדש' ? '' : ' dn')}>{n.badge}</span>}
+                <div className="im img" style={bg(n.image)} />
+                <small className="ck-cat">{n.cat}</small>
+                <h3>{n.title}</h3><p>{n.text}</p>
+                <div className="ft"><span className="pr">{n.price}</span><span className="lc">{n.city}</span></div>
+                <span className="ck-wa" role="button" aria-label={`וואטסאפ למפרסם: ${n.title}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}><WhatsApp /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="blk Bl b5b" id="public" aria-label="שטח ציבורי">
+        <div className="in"><Hd title="שטח ציבורי" more="לכל הכתבות" href="#public" /></div>
+        <div className="ps">
+          <div className="pf">
+            {[0, 1, 2, 3, 4].map((k) => {
+              const items = [...C.PUBLIC_ARTICLES.slice((k * 2) % 8), ...C.PUBLIC_ARTICLES.slice(0, (k * 2) % 8)];
+              const row = items.map((a, j) => <a key={j} className="pc img" href="#public" style={bg(C.pick(k + j))} tabIndex={-1}><span><small>{a.cat}</small><b>{a.title}</b></span></a>);
+              return <div key={k} className={'pr' + (k % 2)}>{row}{row.map((r, j) => ({ ...r, key: 'd' + j }))}</div>;
+            })}
+          </div>
+        </div>
+        <ul className="sr-only">{C.PUBLIC_ARTICLES.map((a, i) => <li key={i}><a href="#public">{a.cat}: {a.title}</a></li>)}</ul>
+      </section>
+    </>
+  );
+}
+
+/* ---------- music device ---------- */
+function Knob({ label, initial = 0 }) {
+  const [rot, setRot] = useState(initial);
+  const start = useRef(null);
+  const set = (v) => setRot(Math.max(-135, Math.min(135, v)));
+  return (
+    <span className="kn">
+      <em>{label}</em>
+      <i role="slider" tabIndex={0} aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(((rot + 135) / 270) * 100)}
+        style={{ transform: `rotate(${rot}deg)` }}
+        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); start.current = { y: e.clientY, r: rot }; }}
+        onPointerMove={(e) => start.current && set(start.current.r + (start.current.y - e.clientY) * 1.6)}
+        onPointerUp={() => (start.current = null)}
+        onWheel={(e) => set(rot - Math.sign(e.deltaY) * 12)}
+        onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') set(rot + 13.5); if (e.key === 'ArrowDown' || e.key === 'ArrowRight') set(rot - 13.5); }} />
+    </span>
+  );
+}
+
+export function MusicSection() {
+  const p = usePlayer();
+  const [t, setT] = useState(0);
+  const tr = C.TRACKS[t];
+  const key = 'trk' + t;
+  const item = (j) => ({ key: 'trk' + j, title: C.TRACKS[j].title, sub: C.TRACKS[j].artist, len: C.TRACKS[j].len, start: j === 0 ? 84 : 0 });
+  const on = p.isOn(key);
+  const pos = p.isCurrent(key) ? p.pos : (t === 0 ? 84 : 0);
+  const pick = (j) => { setT(j); p.toggle(item(j)); };
+  return (
+    <section className="blk b6" id="music" aria-label="תיבת הנגינה">
+      <div className="in">
+        <div className="mg2">
+          <div data-reveal>
+            <h2>תיבת<br />הנגינה</h2>
+            <p>קטעי אולפן וניגונים לשבת, במקום אחד.</p>
+            <a className="lk lk2" href="#music">לכל הנגינה<i><Chev /></i></a>
+          </div>
+          <div className={'dev' + (on ? ' on' : '')} data-reveal>
+            <div className="scr">
+              <div className="sc1">
+                <div className="cv img" style={bg(C.IMG.music)}>{on && <span className="cv-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>}</div>
+                <div className="si">
+                  <small>{on ? 'עכשיו מתנגן' : 'מוכן לניגון'} · תוכנית הנגינה</small>
+                  <h3>{tr.title}</h3><p>{tr.artist} · {fmt(tr.len)}</p>
+                  <div className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={pos} aria-valuemin={0} aria-valuemax={tr.len}><i style={{ width: `${(pos / tr.len) * 100}%` }} /></div>
+                  <div className="tm"><span>{fmt(pos)}</span><span>{fmt(tr.len)}</span></div>
+                </div>
+              </div>
+              <div className="tl" role="list">
+                {C.TRACKS.map((x, j) => (
+                  <button key={j} role="listitem" className={j === t ? 'on' : ''} onClick={() => pick(j)} aria-label={`השמעת ${x.title}`}>
+                    <b>{x.n}</b><span>{x.title}</span><em>{fmt(x.len)}</em>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="ctl">
+              <Knob label="בס" />
+              <Knob label="עוצמה" initial={40} />
+              <Knob label="גבוהים" initial={-30} />
+              <div className="dp-row">
+                <button className="dp-s" onClick={() => pick((t + 1) % C.TRACKS.length)} aria-label="הניגון הבא"><Prev /></button>
+                <button className="dp" onClick={() => p.toggle(item(t))} aria-label={on ? 'השהיה' : 'נגן'}>{on ? <Pause /> : <Play />}</button>
+                <button className="dp-s" onClick={() => pick((t + C.TRACKS.length - 1) % C.TRACKS.length)} aria-label="הניגון הקודם"><Next /></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- galleries + lightbox ---------- */
+export function GallerySection() {
+  const [lb, setLb] = useState(null); // {g, i}
+  const pics = (g) => [C.GALLERIES[g].image, ...Object.values(C.IMG).filter((x) => x !== C.GALLERIES[g].image)];
+  useEffect(() => {
+    if (!lb) return;
+    const k = (e) => { if (e.key === 'ArrowLeft') setLb((l) => ({ ...l, i: (l.i + 1) % 8 })); if (e.key === 'ArrowRight') setLb((l) => ({ ...l, i: (l.i + 7) % 8 })); };
+    document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k);
+  }, [lb]);
+  return (
+    <section className="blk W b7" id="galleries" aria-label="גלריות">
+      <div className="in">
+        <Hd title="גלריות" more="לכל הגלריות" href="#galleries" />
+        <div className="gg2">
+          {C.GALLERIES.map((g, i) => (
+            <a key={i} className="gt2 img" style={bg(g.image)} href="#galleries" data-reveal onClick={(e) => { e.preventDefault(); setLb({ g: i, i: 0 }); }}>
+              <span>{g.title}</span><em>{g.count} תמונות</em>
+            </a>
+          ))}
+        </div>
+      </div>
+      {lb && (
+        <Modal label={`גלריה: ${C.GALLERIES[lb.g].title}`} onClose={() => setLb(null)} className="lb-modal">
+          <div className="lb">
+            <img key={lb.i} src={pics(lb.g)[lb.i]} alt={`${C.GALLERIES[lb.g].title}, תמונה ${lb.i + 1}`} />
+            <div className="lb-bar">
+              <button onClick={() => setLb({ ...lb, i: (lb.i + 7) % 8 })} aria-label="התמונה הקודמת"><Chev color="#fff" /></button>
+              <span>{C.GALLERIES[lb.g].title} · {lb.i + 1} / 8</span>
+              <button onClick={() => setLb({ ...lb, i: (lb.i + 1) % 8 })} aria-label="התמונה הבאה" className="flip"><Chev color="#fff" /></button>
+            </div>
+            <div className="lb-thumbs">{pics(lb.g).map((u, j) => <button key={j} className={j === lb.i ? 'on' : ''} style={{ backgroundImage: `url(${u})` }} onClick={() => setLb({ ...lb, i: j })} aria-label={`תמונה ${j + 1}`} />)}</div>
+          </div>
+        </Modal>
+      )}
+    </section>
+  );
+}
+
+/* ---------- kids ---------- */
+export function KidsSection() {
+  const p = usePlayer();
+  return (
+    <section className="blk kw" id="kids" aria-label="עולם הילדים">
+      <div className="kw-hero img" style={bg(C.KIDS_BANNER)}>
+        <div className="in"><h2 className="kw-t" data-reveal>עולם הילדים</h2><p className="kw-s" data-reveal>סיפורים, ניגונים וסרטונים מתוקים, באישור ועדת התוכן</p></div>
+        <i className="kw-stars" aria-hidden="true" />
+      </div>
+      <div className="in">
+        <div className="kw-g">
+          {C.KIDS.map((k, i) => {
+            const key = 'kid-' + i; const on = p.isOn(key);
+            const play = (e) => { e.preventDefault(); p.toggle({ key, title: k.video, sub: k.title, len: k.sec }); };
+            return (
+              <article key={i} className="kw-c" style={{ '--c': k.color, '--d': i * 0.1 + 's' }} data-reveal>
+                <h3>{k.title}</h3>
+                <a href="#kids" className={'kw-v' + (on ? ' on' : '')} onClick={play} aria-label={`${on ? 'השהיית' : 'צפייה ב'}${k.video}`}>
+                  <span className="kw-img img" style={bg(k.image)} />
+                  <span className="kw-vt">{k.video}</span>
+                  <span className="kw-pl" aria-hidden="true">{on ? <Pause /> : <Play />}</span>
+                  <span className="kw-len">{k.len}</span>
+                </a>
+                <a href="#kids" className="kw-more">{k.count} <Chev color="currentColor" /></a>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- recipes ---------- */
+const LEVELS = ['קל', 'בינוני', 'מאתגר'];
+export function RecipesSection() {
+  const track = useRef(null);
+  const go = (d) => { const t = track.current; if (!t) return; const c = t.querySelector('.rx-c'); t.scrollBy({ left: -d * ((c?.offsetWidth || 400) + 24), behavior: 'smooth' }); };
+  return (
+    <section className="blk rx" id="recipes" aria-label="מתכונים">
+      <div className="in">
+        <div className="rx-hd" data-reveal>
+          <h2>חדש על המגש!</h2>
+          <p>כל מה שעלה השבוע למטבח</p>
+        </div>
+        <div className="rx-wrap">
+          <button className="rx-ar r" onClick={() => go(-1)} aria-label="המתכון הקודם"><svg viewBox="0 0 40 24"><path d="M2 12h34M26 3l10 9-10 9" /></svg></button>
+          <div className="rx-tr" ref={track} tabIndex={0} aria-label="מתכונים חדשים, אפשר לגלול">
+            {C.RECIPES.map((r, i) => (
+              <a key={i} className="rx-c" href="#recipes" style={{ '--d': i * 0.08 + 's' }}>
+                <div className="rx-ph"><span className="img" style={bg(r.image)} /><em>{r.tag}</em></div>
+                <h3>{r.title}</h3>
+                <span className="rx-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z" /><circle cx="12" cy="12" r="3.4" /></svg>{r.views} צפיות</span>
+                <div className="rx-ft">
+                  <span className="rx-s"><b>הכנה</b><small>{r.prep}</small></span>
+                  <span className="rx-s"><b>כולל</b><small>{r.total}</small></span>
+                  <span className="rx-lv" aria-label={`רמת קושי: ${LEVELS[r.level - 1]}`}><i>{[0, 1, 2, 3].map((k) => <s key={k} className={k < r.level + (r.level > 1 ? 1 : 0) ? 'on' : ''} />)}</i><small>{LEVELS[r.level - 1]}</small></span>
+                  <span className="rx-go"><i><Chev color="currentColor" /></i><small>למתכון</small></span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <button className="rx-ar l" onClick={() => go(1)} aria-label="המתכון הבא"><svg viewBox="0 0 40 24"><path d="M38 12H4M14 3 4 12l10 9" /></svg></button>
+        </div>
+        <div className="rx-more"><a className="lk" href="#recipes">לכל המתכונים</a></div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- events & jobs ---------- */
+export function EventsSection() {
+  return (
+    <section className="blk be" id="events" aria-label="אירועים ודרושים">
+      <div className="in">
+        <div className="eg">
+          <div><h2 className="sb" data-reveal>אירועים ושמחות</h2>
+            <div className="er">{C.EVENTS.map((e, i) => (
+              <a key={i} href="#events" data-reveal style={{ '--d': i * 0.06 + 's' }}><div className="dt"><b>{e.d}</b><small>{e.m}</small></div><div><h3>{e.title}</h3><p>{e.place}</p></div><em>{e.city}</em></a>
+            ))}</div>
+          </div>
+          <div><h2 className="sb" data-reveal>דרושים</h2>
+            <div className="er">{C.JOBS.map((e, i) => (
+              <a key={i} href="#events" data-reveal style={{ '--d': i * 0.06 + 's' }}><div className="dt blue"><b>{e.d}</b><small>משרה</small></div><div><h3>{e.title}</h3><p>{e.place}</p></div><em>{e.city}</em></a>
+            ))}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- poll ---------- */
+export function PollSection() {
+  const [vote, setVote] = useLocalStorage(C.POLL.id, -1);
+  const opts = C.POLL.options.map(([l, v], i) => [l, v + (vote === i ? 1 : 0)]);
+  const tot = opts.reduce((a, o) => a + o[1], 0);
+  const voted = vote >= 0;
+  return (
+    <section className="blk W b9" id="poll" aria-label="סקר השבוע">
+      <div className="in">
+        <Hd title="סקר השבוע" more="לכל הסקרים" href="#poll" />
+        <div className="pg2">
+          <div className="gc pb" data-reveal><h3>{C.POLL.question}</h3><p>{voted ? `תודה! הצבעתם יחד עם ${tot.toLocaleString('he-IL')} גולשים.` : C.POLL.sub}</p></div>
+          <div role="radiogroup" aria-label={C.POLL.question}>
+            {opts.map(([label, v], i) => {
+              const pct = Math.round((v / tot) * 100);
+              return (
+                <button key={i} role="radio" aria-checked={vote === i} className={'opt' + (vote === i ? ' mine' : '')} onClick={() => setVote(i)} data-reveal style={{ '--d': i * 0.06 + 's' }}>
+                  <i style={{ width: voted ? pct + '%' : 0 }} />
+                  <span><b>{label}{vote === i && <small> · הבחירה שלך</small>}</b><em>{voted ? pct + '%' : ''}</em></span>
+                </button>
+              );
+            })}
+            {voted && <button className="poll-reset" onClick={() => setVote(-1)}>שינוי הצבעה</button>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- newsletter ---------- */
+export function NewsletterSection() {
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState('idle'); // idle | error | done
+  const submit = (e) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setState('error'); return; }
+    // TODO: connect to the mailing-list provider
+    setState('done');
+  };
+  return (
+    <section className="blk bn2" id="newsletter" aria-label="ניוזלטר">
+      <div className="in">
+        <div className="ng">
+          <div data-reveal><h2>הטוב ביותר שלנו, כל בוקר אצלכם</h2><p>תקציר קצר של החדשות, השיעורים והניגונים. בלי רעש ובלי ספאם.</p></div>
+          <div className="nf" data-reveal>
+            {state === 'done' ? (
+              <div className="em done" role="status"><i><Check /></i>נרשמתם! המייל הראשון יגיע מחר בבוקר.</div>
+            ) : (
+              <form className="em" onSubmit={submit} noValidate>
+                <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setState('idle'); }} placeholder="כתובת המייל שלכם" aria-label="כתובת מייל" aria-invalid={state === 'error'} aria-describedby="nl-msg" autoComplete="email" dir="auto" />
+                <button type="submit">הרשמה</button>
+              </form>
+            )}
+            <small id="nl-msg" className={state === 'error' ? 'err' : ''}>{state === 'error' ? 'נראה שכתובת המייל לא תקינה. בדקו ונסו שוב.' : 'אפשר לבטל בכל רגע. מייל אחד ביום.'}</small>
+            <a className="wa" href="#newsletter"><i><WhatsApp /></i>הצטרפו לערוץ הוואטסאפ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- advertise ---------- */
+export function AdvertiseSection({ onContact }) {
+  return (
+    <section className="blk bd" id="advertise" aria-label="פרסמו אצלנו">
+      <div className="in">
+        <div className="dg">
+          <div data-reveal><h2>הקהל שלכם<br />נמצא כאן</h2><p>פרסמו בתיבה והגיעו לציבור החרדי בסביבה נקייה ובטוחה, שבה כל פרסומת עוברת סינון תוכן.</p><button className="btnO" onClick={onContact}>קבלו הצעה</button></div>
+          <div className="dc">
+            {C.ADS.map((a, i) => (
+              <div key={i} data-reveal style={{ '--d': i * 0.08 + 's' }}>
+                <div className="dc-t"><b>{a.title}</b><span>{a.text}</span></div>{a.badge && <em>{a.badge}</em>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- lead form (advertise / classifieds) ---------- */
+export function LeadForm({ title, sub, fields, onClose }) {
+  const [done, setDone] = useState(false);
+  return (
+    <Modal label={title} onClose={onClose} className="lead-modal">
+      {done ? (
+        <div className="lead-done" role="status"><i><Check /></i><h2>תודה, קיבלנו!</h2><p>נחזור אליכם בהקדם.</p><button className="btnO" onClick={onClose}>סגירה</button></div>
+      ) : (
+        <form className="lead" onSubmit={(e) => { e.preventDefault(); if (e.currentTarget.checkValidity()) setDone(true); else e.currentTarget.reportValidity(); }}>
+          <h2>{title}</h2><p>{sub}</p>
+          {fields.map(([name, label, type = 'text', req = true]) => (
+            <label key={name}><span>{label}{req && ' *'}</span>
+              {type === 'textarea' ? <textarea name={name} required={req} rows={3} /> : <input name={name} type={type} required={req} dir={type === 'tel' || type === 'email' ? 'ltr' : 'rtl'} />}
+            </label>
+          ))}
+          <button className="btnO" type="submit">שליחה</button>
+        </form>
+      )}
+    </Modal>
+  );
+}

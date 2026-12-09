@@ -1,0 +1,102 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Hero from './components/Hero.jsx';
+import MobileHero from './components/MobileHero.jsx';
+import { MenuDrawer, MiniPlayer, StickyHeader } from './components/Chrome.jsx';
+import { SearchModal } from './components/Search.jsx';
+import * as S from './components/Sections.jsx';
+import BoxScene from './components/BoxScene.jsx';
+import Footer from './components/Footer.jsx';
+import Accessibility, { A11yToolbar } from './components/Accessibility.jsx';
+import { useMedia, useNow, useRevealAll } from './lib/hooks.js';
+import { useWeather } from './lib/weather.js';
+
+function useRoute() {
+  const get = () => (location.hash === '#accessibility' ? '/accessibility' : '/');
+  const [r, setR] = useState(get);
+  useEffect(() => { const on = () => setR(get()); addEventListener('hashchange', on); return () => removeEventListener('hashchange', on); }, []);
+  return r;
+}
+
+const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+const placeholderDay = (d) => ({ city: 'ירושלים', weekday: DAYS[d.getDay()], hebDate: '', hebDayMonth: '', zmanim: [], next: { n: '', t: '' }, sunset: '', candles: '', havdalah: '', parasha: '', holiday: '', chanukahCandle: '', daf: '' });
+
+export default function App() {
+  const route = useRoute();
+  const now = useNow(60000);
+  const [calc, setCalc] = useState(null);
+  useEffect(() => { import('./lib/jewishTime.js').then((m) => setCalc(() => m.jewishDay)); }, []);
+  const day = useMemo(() => (calc ? calc(now) : placeholderDay(now)), [calc, now.getHours(), now.getMinutes()]);
+  const weather = useWeather();
+  const mobile = useMedia('(max-width: 760px)');
+  const [menu, setMenu] = useState(false);       // desktop dropdown inside hero
+  const [drawer, setDrawer] = useState(false);   // full menu drawer
+  const [search, setSearch] = useState(false);
+  const [lead, setLead] = useState(null);
+  const [stuck, setStuck] = useState(false);
+  const heroEnd = useRef(null);
+
+  useRevealAll(route + mobile);
+
+  useEffect(() => {
+    const el = heroEnd.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el); return () => io.disconnect();
+  }, [route]);
+
+  useEffect(() => {
+    const k = (e) => {
+      if (e.key === '/' && !/input|textarea/i.test(document.activeElement?.tagName)) { e.preventDefault(); setSearch(true); }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearch(true); }
+    };
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k);
+  }, []);
+
+  useEffect(() => { if (route !== '/') scrollTo(0, 0); }, [route]);
+
+  const LEADS = {
+    ad: { title: 'פרסום בתיבה', sub: 'השאירו פרטים ונחזור עם הצעה מותאמת.', fields: [['name', 'שם מלא'], ['business', 'שם העסק'], ['phone', 'טלפון', 'tel'], ['note', 'במה תרצו לפרסם?', 'textarea', false]] },
+    post: { title: 'פרסום מודעה בלוח', sub: 'מודעה בחינם. כל מודעה עוברת בדיקה לפני שהיא עולה.', fields: [['title', 'כותרת המודעה'], ['price', 'מחיר', 'text', false], ['city', 'עיר'], ['phone', 'טלפון ליצירת קשר', 'tel'], ['text', 'תיאור', 'textarea', false]] },
+  };
+
+  return (
+    <>
+      <a className="skip" href="#main">דילוג לתוכן הראשי</a>
+      <StickyHeader show={stuck || route !== '/'} onSearch={() => setSearch(true)} onMenu={() => setDrawer(true)} day={day} />
+      {route === '/accessibility' ? (
+        <main id="main" className="page"><Accessibility /></main>
+      ) : (
+        <>
+          {mobile
+            ? <MobileHero day={day} weather={weather} onOpenMenu={() => setDrawer(true)} />
+            : <Hero day={day} weather={weather} menuOpen={false} setMenuOpen={setMenu} onOpenMenu={() => setDrawer(true)} />}
+          <div ref={heroEnd} aria-hidden="true" />
+          <main id="main" className="rest">
+            <S.SearchSection />
+            <BoxScene />
+            <S.NewsSection />
+            <S.StatsSection />
+            <S.ShortsSection />
+            <S.VodSection />
+            <S.PodcastsSection />
+            <S.TorahSection day={day} />
+            <S.BoardSection onPost={() => setLead('post')} />
+            <S.MusicSection />
+            <S.GallerySection />
+            <S.KidsSection />
+            <S.RecipesSection />
+            <S.EventsSection />
+            <S.PollSection />
+            <S.NewsletterSection />
+            <S.AdvertiseSection onContact={() => setLead('ad')} />
+          </main>
+        </>
+      )}
+      <Footer />
+      <MenuDrawer open={drawer} onClose={() => setDrawer(false)} onSearch={() => setSearch(true)} day={day} />
+      {search && <SearchModal onClose={() => setSearch(false)} />}
+      {lead && <S.LeadForm {...LEADS[lead]} onClose={() => setLead(null)} />}
+      <MiniPlayer />
+      <A11yToolbar />
+    </>
+  );
+}

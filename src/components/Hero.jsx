@@ -1,0 +1,205 @@
+import { useEffect, useRef, useState } from 'react';
+import { CATEGORIES, CHANNELS, FLASH, IMG, RAV, SHIURIM, STORIES } from '../data/content.js';
+import { usePlayer } from '../lib/player.jsx';
+import { useDismiss } from '../lib/hooks.js';
+import { Bolt, Pause } from './icons.jsx';
+
+const B = import.meta.env.BASE_URL;
+// The hero is the designer's artwork (2576×1449). Live parts are hotspots in % of that image.
+const W = 2576, H = 1449;
+const A = (x, y, w, h) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%` });
+
+const CARDS = [[545, 828], [1164, 1461], [1785, 2084]];
+const BUBBLES = [[548, 'בית ההוראה · שאל את הרב', 'rav'], [1023, 'פרשת השבוע', 'parasha'], [1481, 'דף יומי', 'daf'], [1939, 'הלכה יומית', 'halacha']];
+// new labels painted over the artwork's bubbles (the artwork says "שיעורי היום" in all three)
+const BUB_ICON = {
+  parasha: <svg viewBox="0 0 48 48"><path d="M10 8h24a5 5 0 0 1 5 5v27H15a5 5 0 0 1-5-5z" /><path d="M10 35a5 5 0 0 1 5-5h24M16 15h16M16 21h12" /><circle cx="10" cy="8" r="3" /><circle cx="39" cy="40" r="3" /></svg>,
+  daf: <svg viewBox="0 0 48 48"><path d="M24 12c-4-3-10-4-17-3v28c7-1 13 0 17 3 4-3 10-4 17-3V9c-7-1-13 0-17 3z" /><path d="M24 12v28M12 16h7M12 22h7M12 28h7M29 16h7M29 22h7M29 28h7" /></svg>,
+  halacha: <svg viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="36" rx="4" /><path d="M17 14h14M17 20h14M17 26h9" /><path d="M29 31l3 3 6-7" /></svg>,
+};
+const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: [548, 610, 520], shiur: [1023, 600, 520], parasha: [1023, 640, 520], daf: [1481, 640, 520], halacha: [1939, 640, 520] };
+
+export function useStoryRotation(len, ms = 7000) {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => setI((x) => (x + 1) % len), ms);
+    return () => clearInterval(t);
+  }, [paused, len, ms]);
+  return [i, setI, setPaused];
+}
+
+export function Intro({ show }) {
+  if (!show) return null;
+  return (
+    <div className="intro" aria-hidden="true">
+      <div className="ia">
+        <div className="i-box" /><div className="i-slot" />
+        <div className="i-wm"><img alt="" src={`${B}img/intro-wm.webp`} /><img className="wb" alt="" src={`${B}img/intro-wm-blue.webp`} /></div>
+        <div className="i-tag"><img alt="" src={`${B}img/intro-tag.webp`} /></div>
+      </div>
+    </div>
+  );
+}
+
+const FLASH_IMG = [IMG.jerusalem, null, IMG.music, null, IMG.books, null, IMG.sufganiyot, null];
+function HeroPhone() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => { const t = setInterval(() => setNow(new Date()), 30000); return () => clearInterval(t); }, []);
+  const hh = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  const feed = FLASH.map((f, i) => (
+    <a key={i} className={'hp-n' + (f.hot ? ' hot' : '')} href="#news" tabIndex={-1}>
+      {FLASH_IMG[i] && <span className="hp-im" style={{ backgroundImage: `url(${FLASH_IMG[i]})` }} />}
+      <span className="hp-m"><b>{f.hot ? 'מבזק' : 'עדכון'}</b><time>{f.time}</time></span>
+      <span className="hp-t">{f.text}</span>
+    </a>
+  ));
+  return (
+    <div className="hp" style={A(70, 446, 428, 934)}>
+      <div className="hp-body">
+        <i className="hp-btn b1" /><i className="hp-btn b2" /><i className="hp-btn b3" />
+        <div className="hp-scr">
+          <div className="hp-sb"><span>{hh}</span><i className="hp-island" /><span className="hp-ic"><i /><i /><i /><i /></span></div>
+          <div className="hp-hd"><span><Bolt />מבזקים ועדכונים</span><span className="hp-live"><i />חי</span></div>
+          <div className="hp-feed" aria-label="מבזקים ועדכונים">
+            <div className="hp-tr">{feed}{feed.map((n) => ({ ...n, key: 'd' + n.key }))}</div>
+          </div>
+          <ul className="sr-only">{FLASH.map((f, i) => <li key={i}><a href="#news">{f.time} {f.text}</a></li>)}</ul>
+          <a className="hp-all" href="#news">לכל העדכונים</a>
+          <i className="hp-home" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DwPanel({ on, rows }) {
+  return (
+    <div className={'dw-x' + (on ? ' on' : '')} aria-hidden={!on}>
+      <div>{rows.map((r, i) => <div className={'r' + (r.hl ? ' hl' : '')} key={i} style={{ '--i': i }}><span>{r.n}</span><b>{r.t}</b></div>)}</div>
+    </div>
+  );
+}
+
+export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }) {
+  const [pop, setPop] = useState(null);
+  const [intro, setIntro] = useState(() => { try { return !sessionStorage.getItem('teiva-intro'); } catch { return false; } });
+  const [story, setStory, pauseStory] = useStoryRotation(STORIES.length);
+  const player = usePlayer();
+  const popRef = useRef(null);
+  const menuRef = useRef(null);
+  const dwRef = useRef(null);
+  useDismiss(!!pop && pop !== 'wx' && pop !== 'zm', () => setPop(null), popRef);
+  useDismiss(pop === 'wx' || pop === 'zm', () => setPop(null), dwRef);
+  useDismiss(menuOpen, () => setMenuOpen(false), menuRef);
+
+  useEffect(() => { if (intro) { try { sessionStorage.setItem('teiva-intro', '1'); } catch { /* storage blocked */ } const t = setTimeout(() => setIntro(false), 5600); return () => clearTimeout(t); } }, [intro]);
+
+  const replay = (e) => { e.preventDefault(); setIntro(false); requestAnimationFrame(() => setIntro(true)); };
+  const open = (k) => (e) => { e.stopPropagation(); setMenuOpen(false); setPop((p) => (p === k ? null : k)); };
+
+  const POPS = {
+    wx: { title: `מזג האוויר ב${weather.city}`, rows: weather.rows },
+    zm: { title: `יום ${day.weekday}, ${day.hebDate}`, rows: [
+      { n: `הזמן הקרוב: ${day.next.n}`, t: day.next.t, hl: true },
+      ...(day.chanukahCandle ? [{ n: day.chanukahCandle, t: day.sunset, hl: true }] : []),
+      ...day.zmanim,
+      { n: 'כניסת שבת', t: day.candles }, { n: 'צאת השבת', t: day.havdalah },
+      { n: 'פרשת השבוע', t: day.parasha }, ...(day.daf ? [{ n: 'דף יומי', t: day.daf }] : []),
+    ] },
+    rav: { title: 'בית ההוראה', rows: RAV },
+    shiur: { title: 'שיעורי היום', rows: SHIURIM.map((s) => ({ n: `${s.name} · ${s.rav}`, t: s.time })) },
+    parasha: { title: `פרשת ${day.parasha || 'השבוע'}`, rows: [
+      { n: 'דבר תורה קצר על הפרשה', t: '3 דק׳ קריאה', hl: true }, { n: 'שיעור על הפרשה', t: 'שמע · 25 דק׳' },
+      { n: 'סיפור לשולחן השבת', t: 'לילדים' }, { n: 'כניסת שבת', t: day.candles }, { n: 'צאת השבת', t: day.havdalah },
+    ] },
+    daf: { title: `דף יומי${day.daf ? ': ' + day.daf : ''}`, rows: [
+      { n: 'שיעור הדף בשמע', t: '45 דק׳', hl: true }, { n: 'שיעור הדף בווידאו', t: '40 דק׳' },
+      { n: 'סיכום הדף בקצרה', t: '5 דק׳ קריאה' }, { n: 'חזרה על הדף של אתמול', t: 'שמע' },
+    ] },
+    halacha: { title: 'הלכה יומית', rows: [
+      ...(day.chanukahCandle ? [{ n: 'הלכות חנוכה: ' + day.chanukahCandle, t: 'היום', hl: true }] : []),
+      { n: 'ההלכה של היום', t: '2 דק׳ קריאה', hl: !day.chanukahCandle }, { n: 'שאלה ותשובה מבית ההוראה', t: 'חדש' },
+      { n: 'לכל ההלכות בנושא', t: 'ארכיון' },
+    ] },
+  };
+  const dwOpen = pop === 'wx' || pop === 'zm';
+  const P = pop && !dwOpen && POPS[pop];
+  const s = STORIES[story];
+
+  return (
+    <header className="stage hero-desk" id="top">
+      <picture>
+        <source type="image/webp" srcSet={`${B}img/hero-1440.webp 1440w, ${B}img/hero-2576.webp 2576w`} sizes="100vw" />
+        <img className="bgimg" src={`${B}img/hero-2576.webp`} alt="התיבה, עולם התוכן של הציבור החרדי" fetchPriority="high" draggable="false" />
+      </picture>
+
+      <article className="hs" style={A(76, 50, 416, 360)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
+        onMouseEnter={() => pauseStory(true)} onMouseLeave={() => pauseStory(false)} onFocus={() => pauseStory(true)} onBlur={() => pauseStory(false)}>
+        <a href="#news" className="hs-img" key={story} style={{ backgroundImage: `url('${s.image}')` }} aria-hidden="true" tabIndex={-1} />
+        <div className="hs-tx" key={'t' + story} aria-live="polite"><small>{s.kicker}</small><h2><a href="#news">{s.title}</a></h2></div>
+        <div className="hs-dots" role="tablist" aria-label="בחירת כתבה">
+          {STORIES.map((x, i) => (
+            <button key={i} role="tab" aria-selected={i === story} className={i === story ? 'on' : ''} aria-label={`כתבה ${i + 1}: ${x.title}`} onClick={() => setStory(i)} />
+          ))}
+        </div>
+        <span className="hs-notch" aria-hidden="true"><i className="c1" /><i className="c2" /></span>
+        <a className="hs-btn" href="#news" aria-label="לכתבה המלאה"><span>לכתבה</span><i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></i></a>
+      </article>
+
+      <HeroPhone />
+      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(930, 36, 1074, 410)} />
+
+      <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>
+        <button className={'dw-d' + (pop === 'zm' ? ' on' : '')} onClick={open('zm')} aria-expanded={pop === 'zm'} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, לכל זמני היום`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /></svg>
+          <small>יום {day.weekday}</small><b>{day.hebDayMonth}</b><em>{day.next.n} {day.next.t}</em>
+        </button>
+        <DwPanel on={pop === 'zm'} rows={POPS.zm.rows} />
+        <i className="dw-sep" />
+        <button className={'dw-w' + (pop === 'wx' ? ' on' : '')} onClick={open('wx')} aria-expanded={pop === 'wx'} aria-label={`מזג האוויר: ${weather.now}, לתחזית המלאה`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+          <b>{weather.now}</b><small>{weather.city}</small>
+        </button>
+        <DwPanel on={pop === 'wx'} rows={POPS.wx.rows} />
+        {dwOpen && <button className="dw-close" onClick={() => setPop(null)} aria-label="סגירה">×</button>}
+      </div>
+
+      {CHANNELS.map((c, i) => {
+        const [cx, circ] = CARDS[i];
+        const key = 'ch' + c.id; const on = player.isOn(key);
+        return [
+          <a key={'l' + i} className="lnk" href="#vod" aria-label={`${c.name}, לכל שידורי הערוץ`} style={A(cx, 740, 585, 393)} />,
+          <button key={'b' + i} className={'pbtn' + (on ? ' on' : '')} aria-pressed={on} aria-label={`${on ? 'השהיית' : 'השמעת'} ${c.name}`}
+            onClick={() => player.toggle({ key, title: c.name, sub: c.program, live: true })} style={A(circ - 66, 780, 132, 132)}>
+            {on && <span className="pp"><Pause /></span>}
+          </button>,
+          on && <span key={'n' + i} className="onair" style={A(cx + 40, 1060, 505, 50)}><i />משודר עכשיו: {c.program}</span>,
+        ];
+      })}
+
+      {BUBBLES.map(([x, t, k], i) => (
+        <button key={i} className={'hit' + (BUB_ICON[k] ? ' bub' : '')} onClick={open(k)} aria-expanded={pop === k} aria-label={t} style={A(x, 1222, 425, 140)}>
+          {BUB_ICON[k] && <span className="bub-in" aria-hidden="true"><b>{t}</b><i>{BUB_ICON[k]}</i></span>}
+        </button>
+      ))}
+
+      <button className="hit" onClick={(e) => { e.stopPropagation(); setPop(null); onOpenMenu(); }} aria-expanded={menuOpen} aria-controls="main-menu" aria-label="תפריט" style={A(2405, 75, 128, 115)} />
+      {menuOpen && (
+        <nav className="menu" id="main-menu" ref={menuRef} aria-label="תפריט ראשי" style={A(1960, 200, 440, 560)}>
+          {CATEGORIES.map((c) => <a key={c.label} href={c.href} onClick={() => setMenuOpen(false)}>{c.label}</a>)}
+        </nav>
+      )}
+
+      {P && (
+        <div className="pop" role="dialog" aria-label={P.title} ref={popRef}
+          style={{ left: `${(POP_AT[pop][0] / W) * 100}%`, top: `${(POP_AT[pop][1] / H) * 100}%`, width: `${(POP_AT[pop][2] / W) * 100}%` }}>
+          <h3><span>{P.title}</span><button onClick={() => setPop(null)} aria-label="סגירה">×</button></h3>
+          {P.rows.map((r, i) => <div className={'r' + (r.hl ? ' hl' : '')} key={i}><span>{r.n}</span><b>{r.t}</b></div>)}
+        </div>
+      )}
+      <Intro show={intro} />
+    </header>
+  );
+}

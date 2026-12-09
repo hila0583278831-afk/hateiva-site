@@ -1,0 +1,15 @@
+/* Brand fonts (supplied by the designer; make sure the web licence covers the domain). */
+@font-face{font-family:'Anael';src:url('/fonts/fb-anael-serif-bold.woff2') format('woff2');font-weight:700 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+0020-0040,U+005B-0060,U+007B-007E,U+2010-2027}
+@font-face{font-family:'TelAviv';src:url('/fonts/telaviv-brutalist-bold.woff2') format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Ping';src:url('/fonts/ping-hl-bold.woff2') format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:'Ploni';src:url('/fonts/ploni-bold.woff2') format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:'Camping';src:url('/fonts/camping-bold.woff2') format('woff2');font-weight:700 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+:root{
+  --f-display:'TelAviv','Anael','Heebo',system-ui,sans-serif;
+  --f-head:'Anael','Ping','Heebo',system-ui,sans-serif;
+  --f-ui:'Ping','Heebo',system-ui,sans-serif;
+  --f-strong:'Ploni','Heebo',system-ui,sans-serif;
+  --f-body:'Heebo',system-ui,sans-serif;
+  --f-kids:'Camping','Anael','Heebo',system-ui,sans-serif;
+  --blue:#254DED;--deep:#0A1F7A;--orange:#FF9610;--red:#FF6130;--cream:#F4EFE6;--sky:#DCE5FF;--muted:#5a6aa8;
+}

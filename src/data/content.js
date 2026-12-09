@@ -1,0 +1,246 @@
+// כל התוכן של עמוד הבית במקום אחד.
+// כשיחובר CMS, מחליפים את הקובץ הזה בקריאה ל-API באותו מבנה.
+// כל התמונות, הנתונים והטקסטים כאן הם דוגמה (placeholder).
+
+const img = (n) => `${import.meta.env.BASE_URL}img/g${n}.webp`;
+export const IMG = {
+  chanukah: img(1), shabbat: img(2), sufganiyot: img(3), jerusalem: img(4),
+  studio: img(5), music: img(6), market: img(7), books: img(8),
+};
+const POOL = [IMG.chanukah, IMG.shabbat, IMG.sufganiyot, IMG.jerusalem, IMG.studio, IMG.music, IMG.market, IMG.books];
+export const pick = (i) => POOL[((i % 8) + 8) % 8];
+
+export const CATEGORIES = [
+  { label: 'חדשות', href: '#news' },
+  { label: 'מוזיקה', href: '#music' },
+  { label: 'תורה', href: '#torah' },
+  { label: 'משפחה', href: '#kids' },
+  { label: 'VOD', href: '#vod' },
+  { label: 'פודקאסטים', href: '#podcasts' },
+  { label: 'מתכונים', href: '#recipes' },
+  { label: 'מקומי', href: '#events' },
+  { label: 'צרכנות', href: '#board' },
+];
+
+export const STORIES = [
+  { kicker: 'הכתבה הראשית', title: 'שבוע של חנוכה בבית הכנסת הגדול: אלפים הדליקו יחד', excerpt: 'מעמד הדלקה מרגש, ניגונים עד השעות הקטנות ותורים ארוכים בכניסה.', image: IMG.chanukah, time: 'לפני שעתיים' },
+  { kicker: 'משפחה', title: 'איך מכינים את הבית לחנוכה בלי לאבד את הראש', excerpt: 'מדריך קצר למשפחה: מה קונים, מה מכינים מראש, ומה אפשר לדחות.', image: IMG.sufganiyot, time: 'לפני 3 שעות' },
+  { kicker: 'תורה', title: 'הדף היומי: הסיום הגדול מתקרב', excerpt: 'כל מה שצריך לדעת על האירוע, ההגעה והשידור החי.', image: IMG.books, time: 'לפני 4 שעות' },
+  { kicker: 'מוזיקה', title: 'הסינגל החדש שכולם מזמזמים', excerpt: 'שיחה עם היוצר, ומאחורי הקלעים של ההקלטה.', image: IMG.music, time: 'הבוקר' },
+];
+
+export const FLASH = [
+  { text: 'הגשם חוזר: צפי לממטרים בשעות הבוקר ברחבי הארץ', time: '00:01', hot: true },
+  { text: 'הסינגל החדש עלה לרשת. שמעו כאן', time: '23:56' },
+  { text: 'חמישה טיפים לערב שקט עם הילדים', time: '23:30' },
+  { text: 'מבצעי סוף העונה: מה באמת כדאי לקנות עכשיו', time: '22:40', hot: true },
+  { text: 'הדף היומי: הסיום הגדול בשבוע הבא', time: '22:05' },
+  { text: 'עדכון תנועה: עומסים בכניסה לירושלים', time: '21:30' },
+  { text: 'מה מבשלים לשישי הקרוב? שלושה רעיונות מהירים', time: '20:50' },
+  { text: 'שיעור חדש בפרשת השבוע עלה לאתר', time: '20:10' },
+];
+
+export const CHANNELS = [
+  { id: 1, name: 'ערוץ התיבה', program: 'אורח השבוע: שיחה על חינוך ילדים', card: 'n-c1' },
+  { id: 2, name: 'תיבת הנגינה', program: 'תוכנית הבוקר: סינגלים חדשים', card: 'n-c2' },
+  { id: 3, name: 'קול התורה', program: 'שיעור בפרשת השבוע', card: 'n-c3' },
+];
+
+export const SHIURIM = [
+  { name: 'הדף היומי', rav: 'הרב לוי', time: '06:15' },
+  { name: 'פרשת השבוע', rav: 'הרב כהן', time: '13:00' },
+  { name: 'הלכה יומית', rav: 'הרב מזרחי', time: '18:30' },
+  { name: 'משנה ברורה', rav: 'הרב אלבז', time: '21:00' },
+];
+
+export const RAV = [
+  { n: 'שאלות פתוחות השבוע', t: '12' },
+  { n: 'הלכות חנוכה', t: '3 תשובות' },
+  { n: 'ברכות ותפילה', t: '5 תשובות' },
+  { n: 'שלחו שאלה לרב', t: '‹' },
+];
+
+export const WEATHER = { city: 'ירושלים', now: '14°', rows: [
+  { n: 'עכשיו', t: '14° מעונן חלקית' }, { n: 'מחר', t: '12° גשם קל' },
+  { n: 'מחרתיים', t: '11° גשם' }, { n: 'שישי', t: '13° מעונן' },
+] };
+
+export const POPULAR_SEARCHES = ['הלכות חנוכה', 'דף יומי', 'מוזיקה לשבת', 'מתכוני שישי', 'סיפורים לילדים'];
+
+export const BOX_CARDS = [
+  ['חדשות', IMG.jerusalem], ['תורה', IMG.books], ['מוזיקה', IMG.music], ['פודקאסטים', IMG.studio],
+  ['VOD', IMG.shabbat], ['מתכונים', IMG.sufganiyot], ['גלריות', IMG.chanukah], ['לוח מודעות', IMG.market],
+].map(([label, image]) => ({ label, image }));
+
+export const COLLAGE = [
+  { l: 70, t: 40, w: 190, h: 230, image: IMG.shabbat, label: 'משפחה', href: '#kids' },
+  { l: 330, t: 20, w: 170, h: 205, image: IMG.jerusalem, label: 'חדשות', href: '#news' },
+  { l: 560, t: 50, w: 230, h: 270, image: IMG.music, label: 'מוזיקה', href: '#music' },
+  { l: 870, t: 30, w: 190, h: 235, image: IMG.books, label: 'תורה', href: '#torah' },
+  { l: 1050, t: 320, w: 170, h: 215, image: IMG.studio, label: 'VOD', href: '#vod' },
+  { l: 150, t: 480, w: 190, h: 230, image: IMG.sufganiyot, label: 'מתכונים', href: '#recipes' },
+  { l: 470, t: 520, w: 190, h: 215, image: IMG.market, label: 'לוח', href: '#board' },
+  { l: 800, t: 500, w: 190, h: 235, image: IMG.chanukah, label: 'גלריות', href: '#galleries' },
+];
+
+export const NEWS = {
+  live: { kicker: 'עדכון חי', title: 'מהחדשות' },
+  urgent: { kicker: 'חדשות · לפני שעה', title: 'הפגנת החירום מחר: מה צריך לדעת לפני שיוצאים' },
+  count: { kicker: 'עכשיו באתר', title: '12 עדכונים חדשים' },
+  lead: { tag: 'כתבה ראשית', title: 'המשא ומתן נמשך: מה יוחלט הערב', cat: 'פוליטי', image: IMG.jerusalem },
+  feature: { cat: 'כלכלה', title: 'מה באמת כדאי לקנות לפני החגים', text: 'בדקנו מחירים בעשר רשתות והשווינו, כדי שלא תצטרכו.' },
+  side1: { cat: 'חברה', title: 'קהילה זה לא רק בית כנסת', image: IMG.market },
+  side2: { cat: 'משפחה', title: 'ערב שישי בלי מסכים: ניסינו חודש', image: IMG.shabbat },
+  more: 'חדשות · כלכלה · חברה · קהילה',
+};
+
+export const STATS = [
+  { value: 1.2, suffix: 'M', decimals: 1, unit: 'גולשים', label: 'גולשים בחודש', desc: 'בכל חודש, מכל קצוות הציבור החרדי בארץ ובעולם', image: IMG.jerusalem },
+  { value: 340, unit: 'שעות', label: 'שעות תוכן חדשות בכל חודש', desc: 'תוכן חדש בכל חודש: שיעורים, חדשות, מוזיקה וסרטונים', image: IMG.studio },
+  { value: 85, unit: 'יוצרים', label: 'יוצרים ומגישים', desc: 'רבנים, מגישים, אומנים ועיתונאים שיוצרים איתנו', image: IMG.books },
+  { text: '24/7', unit: 'שידור', label: 'שידור ללא הפסקה', desc: 'רדיו ושידור חי שלא נעצרים, גם בלילה ובחגים', image: IMG.music },
+];
+
+export const SHORTS = [
+  { title: '30 שניות של חיזוק', dur: '00:30', image: IMG.books },
+  { title: 'הטיפ של הרב', dur: '00:44', image: IMG.chanukah },
+  { title: 'מאחורי הקלעים באולפן', dur: '01:14', image: IMG.studio },
+  { title: 'המעשייה של ליל שישי', dur: '01:08', image: IMG.shabbat },
+  { title: 'ניגון בן דקה', dur: '01:00', image: IMG.music },
+  { title: 'שאלה קטנה, תשובה קצרה', dur: '00:40', image: IMG.jerusalem },
+  { title: 'ערב שירה בשכונה', dur: '00:20', image: IMG.market },
+  { title: 'סופגניות בשלוש דקות', dur: '00:52', image: IMG.sufganiyot },
+];
+
+const vimg = (n) => `${import.meta.env.BASE_URL}img/v-${n}.webp`;
+export const VOD = {
+  featured: { title: ['פרשת השבוע', 'עם הרב'], meta: 'שידור חדש · 24 דק׳', image: IMG.books },
+  list: [
+    { title: 'פרשת השבוע עם הרב', sub: 'שידור חדש', len: '24 דק׳', sec: 1440, image: vimg('book') },
+    { title: 'ילדים בעידן הדיגיטלי', sub: 'סדרה תיעודית', len: '41 דק׳', sec: 2460, image: vimg('tablet') },
+    { title: 'מסע בעקבות מסורת', sub: 'פרק 3 מתוך 8', len: '52 דק׳', sec: 3120, image: vimg('lamp') },
+    { title: 'שישי בצהריים: האירוח', sub: 'תוכנית אירוח', len: '33 דק׳', sec: 1980, image: vimg('cup') },
+  ],
+};
+
+const pimg = (n) => `${import.meta.env.BASE_URL}img/p-${n}.webp`;
+export const POD_CATS = { 'מוזיקה': '#FF9610', 'אקטואליה': '#E83FB8', 'יהדות': '#254DED', 'משפחה': '#FF5A36', 'חינוך': '#12B886', 'כלכלה': '#0FA3B1', 'היסטוריה': '#B5532E', 'בריאות': '#5CB82E', 'ילדים': '#7B4DFF' };
+export const PODCASTS = [
+  { show: 'חדר אומנים', ep: 'פרק 14: הניגון שנולד בדרך', text: 'שיחות עם אומנים על ניגון, במה ומה שקורה מאחורי הקלעים', cat: 'מוזיקה', len: '42 דק׳', image: pimg('music') },
+  { show: 'מפגש', ep: 'פרק 31: האיש שמאחורי הכותרת', text: 'שיחות בלי מסכות עם האנשים שמאחורי החדשות של השבוע', cat: 'אקטואליה', len: '38 דק׳', image: pimg('news') },
+  { show: 'מותר בפיך', ep: 'פרק 9: מה באמת קורה במטבח התעשייתי', text: 'מבט מקצועי על כשרות, השגחה ומה שמגיע לצלחת שלנו', cat: 'יהדות', len: '29 דק׳', image: pimg('kosher') },
+  { show: 'על השולחן', ep: 'פרק 22: ערב שבת עם ילדים קטנים', text: 'שיחות פתוחות על בית, הורות וחינוך, בגובה העיניים', cat: 'משפחה', len: '35 דק׳', image: pimg('table') },
+  { show: 'קול הלב', ep: 'פרק 47: המכתב שחיכה עשרים שנה', text: 'סיפורים אמיתיים שנשארים איתך הרבה אחרי שהפרק נגמר', cat: 'חינוך', len: '27 דק׳', image: pimg('story') },
+  { show: 'דקה לפני שבת', ep: 'פרשת השבוע בשש דקות', text: 'חיזוק קצר ומרומם לפני שנכנסים לשבת', cat: 'יהדות', len: '6 דק׳', image: pimg('shabbat') },
+  { show: 'כסף חכם', ep: 'פרק 18: לחסוך בלי להרגיש', text: 'כלכלת המשפחה בשפה פשוטה: תקציב, חיסכון וזכויות', cat: 'כלכלה', len: '31 דק׳', image: pimg('money') },
+  { show: 'דפי היסטוריה', ep: 'פרק 12: ירושלים של פעם', text: 'סיפורים מרתקים מעברו של עם ישראל ומקהילותיו', cat: 'היסטוריה', len: '44 דק׳', image: pimg('history') },
+  { show: 'בריאות בבית', ep: 'פרק 8: ארוחת בוקר שמחזיקה', text: 'טיפים קצרים ומעשיים לאורח חיים בריא לכל המשפחה', cat: 'בריאות', len: '18 דק׳', image: pimg('health') },
+  { show: 'הנרות הקטנים', ep: 'סיפור לפני השינה: הירח והכוכב', text: 'סיפורים מתוקים לילדים לפני השינה', cat: 'ילדים', len: '12 דק׳', image: pimg('kids') },
+];
+
+export const TORAH = {
+  featured: { meta: 'שיעור היום · 38 דק׳', title: ['הלכות חנוכה:', 'מה שכולם שואלים'], rav: 'הרב יוסף כהן', image: IMG.chanukah },
+  // daf and parasha are filled in live from the Hebrew calendar
+  extra: { kicker: 'שאל את הרב', title: '12 שאלות חדשות השבוע', text: 'הלכות ברכות, תפילה ומועדים' },
+};
+
+export const BOARD_CATS = ['נדל"ן', 'יד שנייה', 'ספרים', 'דרושים', 'שירותים'];
+export const CLASSIFIEDS = [
+  { cat: 'נדל"ן', title: 'דירת 4 חדרים להשכרה', text: 'קומה שנייה, מרוהטת חלקית, קרוב לבתי כנסת', price: '₪4,800', city: 'בני ברק', image: IMG.jerusalem, badge: 'חדש' },
+  { cat: 'ספרים', title: 'סט ספרי קודש מהודר', text: 'שלם, במצב כמעט חדש', price: '₪1,200', city: 'ירושלים', image: IMG.books },
+  { cat: 'יד שנייה', title: 'פסנתר חשמלי', text: 'שנתיים שימוש, כולל מעמד וכיסא', price: '₪1,900', city: 'אשדוד', image: IMG.music, badge: 'מחיר ירד' },
+  { cat: 'שירותים', title: 'הובלות קטנות בכל הארץ', text: 'אמין, מהיר ובמחיר הוגן. זמין גם בערב', price: 'מ-₪250', city: 'ארצי', image: IMG.market },
+  { cat: 'יד שנייה', title: 'שולחן סלון נפתח ל-12', text: 'עץ מלא, כולל 8 כיסאות', price: '₪2,400', city: 'מודיעין עילית', image: IMG.shabbat, badge: 'חדש' },
+  { cat: 'דרושים', title: 'דרוש עובד לחנות ספרים', text: 'משרה מלאה, אווירה טובה, ניסיון יתרון', price: 'לפי ניסיון', city: 'ביתר עילית', image: IMG.studio },
+  { cat: 'נדל"ן', title: 'יחידת דיור קטנה', text: 'כניסה פרטית, משופצת, מתאים לזוג צעיר', price: '₪3,100', city: 'ירושלים', image: IMG.chanukah },
+  { cat: 'ספרים', title: 'ש"ס וילנא מהדורה ותיקה', text: 'כריכת עור, שמור היטב', price: '₪2,900', city: 'בני ברק', image: IMG.sufganiyot, badge: 'מחיר ירד' },
+];
+
+export const PUBLIC_ARTICLES = [
+  ['חברה', 'קהילה זה לא רק בית כנסת'], ['עסקים', 'מה למדתי מעשר שנים בעסק'],
+  ['משפחה', 'ערב שישי בלי מסכים'], ['דעות', 'למה אנחנו ממהרים כל כך'],
+  ['בריאות', 'שלושה הרגלים לבוקר רגוע'], ['חינוך', 'איך מדברים עם נער על מסכים'],
+  ['קהילה', 'שכנים שמצאו דרך אחרת'], ['תרבות', 'הספר שכולם מדברים עליו'],
+].map(([cat, title], i) => ({ cat, title, image: pick(i + 3) }));
+
+export const TRACKS = [
+  { n: '01', title: 'הסינגל החדש', artist: 'הרכב האולפן', len: 222 },
+  { n: '02', title: 'ניגון של שבת', artist: 'מקהלת התיבה', len: 255 },
+  { n: '03', title: 'מחרוזת שמחה', artist: 'תזמורת הקהילה', len: 368 },
+  { n: '04', title: 'בקול רך', artist: 'הרכב האולפן', len: 200 },
+];
+
+export const GALLERIES = [
+  { title: 'אירועים ושמחות', count: 86, image: IMG.jerusalem },
+  { title: 'חג ומועד', count: 57, image: IMG.chanukah },
+  { title: 'שולחן שבת', count: 42, image: IMG.shabbat },
+];
+
+const kimg = (n) => `${import.meta.env.BASE_URL}img/kids-${n}.webp`;
+export const KIDS_BANNER = kimg('banner');
+export const KIDS = [
+  { title: 'סיפורי תנ"ך', color: '#254DED', video: 'דוד הרועה והכינור', len: '08:12', sec: 492, count: '24 פרקים', image: kimg('tanach') },
+  { title: 'סיפורי צדיקים', color: '#18C45A', video: 'הצדיק והחמור הנאמן', len: '06:40', sec: 400, count: '31 פרקים', image: kimg('tzadik') },
+  { title: 'חיות לילדים', color: '#FF3D8B', video: 'הגור והפיל בג׳ונגל', len: '05:25', sec: 325, count: '18 פרקים', image: kimg('animals') },
+];
+
+const rimg = (n) => `${import.meta.env.BASE_URL}img/r-${n}.webp`;
+export const RECIPES = [
+  { tag: 'מתכוני שבת', title: 'חלות מתוקות עם סוכריות צבעוניות, בדיוק כמו שהילדים אוהבים', views: 350, prep: '40 דק׳', total: '190 דק׳', level: 2, image: rimg('challah') },
+  { tag: 'ארוחת צהריים', title: 'קציצות עוף ברוטב עגבניות ואורז עם אפונה וגזר: ארוחה שלמה ב-15 דקות', views: 445, prep: '15 דק׳', total: '35 דק׳', level: 1, image: rimg('meatballs') },
+  { tag: 'מרקים לחורף', title: 'מרק כתום קרמי: בטטה, דלעת וגזר בלחיצת כפתור', views: 411, prep: '10 דק׳', total: '40 דק׳', level: 1, image: rimg('soup') },
+  { tag: 'מתכוני שבת', title: 'קוגל תפוחי אדמה זהוב ופריך, המתכון של סבתא', views: 528, prep: '20 דק׳', total: '120 דק׳', level: 2, image: rimg('kugel') },
+  { tag: 'חנוכה', title: 'סופגניות ביתיות אווריריות במילוי ריבה', views: 892, prep: '30 דק׳', total: '150 דק׳', level: 3, image: IMG.sufganiyot },
+  { tag: 'סלטים', title: 'סלט ירקות צבעוני מהשוק עם רוטב לימון', views: 267, prep: '20 דק׳', total: '20 דק׳', level: 1, image: IMG.market },
+];
+
+export const EVENTS = [
+  { d: '28', m: 'כסלו', title: 'הדלקת נרות קהילתית', place: 'אולם הקהילה, 17:00', city: 'בני ברק' },
+  { d: '01', m: 'טבת', title: 'שיעור פתוח בפרשת השבוע', place: 'בית המדרש המרכזי, 21:00', city: 'ירושלים' },
+  { d: '03', m: 'טבת', title: 'יריד ספרים שנתי', place: 'כיכר העיר, כל היום', city: 'אשדוד' },
+  { d: '06', m: 'טבת', title: 'ערב חיזוק לבני נוער', place: 'אולם הישיבה, 19:30', city: 'בית שמש' },
+];
+
+export const JOBS = [
+  { d: '01', title: 'רכז/ת קהילה', place: 'משרה מלאה, צוות נעים', city: 'ירושלים' },
+  { d: '02', title: 'מנהל/ת חשבונות', place: 'חצי משרה, גמיש', city: 'בני ברק' },
+  { d: '03', title: 'עורך/ת וידאו', place: 'פרילנס, פרויקטים קצרים', city: 'מרכז' },
+  { d: '04', title: 'מורה לחינוך מיוחד', place: 'משרה חלקית', city: 'אלעד' },
+];
+
+export const POLL = {
+  id: 'poll-2026-w50',
+  question: 'איזה תוכן אתם מחפשים הכי הרבה?',
+  sub: 'הצביעו, ותראו איפה כולם.',
+  options: [['שיעורי תורה', 380], ['מוזיקה', 270], ['חדשות', 210], ['מתכונים', 140]],
+};
+
+export const ADS = [
+  { title: 'באנר ראשי בעמוד הבית', text: 'המקום הבולט ביותר באתר, בחשיפה יומית', badge: 'הכי מבוקש' },
+  { title: 'חסות לתוכנית', text: 'שם העסק שלכם בתחילת כל פרק' },
+  { title: 'תוכן שיווקי', text: 'כתבה או סרטון בהפקה משותפת' },
+];
+
+export const FOOTER = [
+  { title: 'תכנים', links: ['חדשות', 'שורטס', 'VOD', 'פודקאסטים', 'תורה'] },
+  { title: 'התיבה', links: ['אודות', 'צור קשר', 'פרסמו אצלנו', 'שאלות נפוצות', 'דרושים אצלנו'] },
+  { title: 'מידע משפטי', links: ['תקנון ותנאי שימוש', 'מדיניות פרטיות', ['הצהרת נגישות', '#accessibility'], 'כללי תוכן'] },
+];
+
+// אינדקס לחיפוש באתר (בעתיד: מנוע חיפוש בצד השרת)
+export const SEARCH_INDEX = [
+  ...STORIES.map((s) => ({ type: s.kicker, title: s.title, href: '#news' })),
+  ...FLASH.map((s) => ({ type: 'מבזק', title: s.text, href: '#news' })),
+  ...SHORTS.map((s) => ({ type: 'שורטס', title: s.title, href: '#shorts' })),
+  ...VOD.list.map((s) => ({ type: 'VOD', title: s.title, href: '#vod' })),
+  ...PODCASTS.map((s) => ({ type: 'פודקאסט', title: s.show + ': ' + s.ep, href: '#podcasts' })),
+  ...SHIURIM.map((s) => ({ type: 'שיעור', title: `${s.name} · ${s.rav}`, href: '#torah' })),
+  { type: 'שיעור', title: 'הלכות חנוכה: מה שכולם שואלים', href: '#torah' },
+  ...TRACKS.map((s) => ({ type: 'ניגון', title: s.title, href: '#music' })),
+  ...RECIPES.map((s) => ({ type: 'מתכון', title: s.title, href: '#recipes' })),
+  ...KIDS.map((s) => ({ type: 'ילדים', title: `${s.title}: ${s.video}`, href: '#kids' })),
+  ...CLASSIFIEDS.map((s) => ({ type: 'לוח', title: s.title, href: '#board' })),
+  ...PUBLIC_ARTICLES.map((s) => ({ type: s.cat, title: s.title, href: '#public' })),
+  ...EVENTS.map((s) => ({ type: 'אירוע', title: s.title, href: '#events' })),
+  ...JOBS.map((s) => ({ type: 'דרושים', title: s.title, href: '#events' })),
+];
