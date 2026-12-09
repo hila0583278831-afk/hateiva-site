@@ -269,10 +269,18 @@ export function PodcastsSection() {
       <div className="in">
         <div className="pz-hd">
           <h3>פרקים אהובים</h3>
-          <div className="pz-cats" role="tablist" aria-label="סינון לפי קטגוריה">
-            {cats.map((c) => <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? 'on' : ''} style={{ '--c': C.POD_CATS[c] || '#fff' }} onClick={() => setCat(c)}>{c}</button>)}
-          </div>
+          <span className="pz-n">{list.length} פרקים</span>
         </div>
+        <div className="pz-lay">
+        <aside className="pz-side">
+          <small>קטגוריות</small>
+          <div className="pz-cats" role="tablist" aria-label="סינון לפי קטגוריה" aria-orientation="vertical">
+            {cats.map((c) => {
+              const n = c === 'הכל' ? C.PODCASTS.length : C.PODCASTS.filter((x) => x.cat === c).length;
+              return <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? 'on' : ''} style={{ '--c': C.POD_CATS[c] || '#fff' }} onClick={() => setCat(c)}><i aria-hidden="true" /><span>{c}</span><em>{n}</em></button>;
+            })}
+          </div>
+        </aside>
         <div className="pz-g">
           {list.map((x) => {
             const key = 'pod' + x.i; const on = p.isOn(key); const liked = likes.includes(x.i);
@@ -301,6 +309,7 @@ export function PodcastsSection() {
               </article>
             );
           })}
+        </div>
         </div>
       </div>
     </section>
