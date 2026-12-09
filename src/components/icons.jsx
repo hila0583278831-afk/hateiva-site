@@ -4,7 +4,7 @@ export const Play = () => (
 export const Pause = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5h3.4v14h-3.4z" fill="currentColor" /></svg>
 );
-export const Chev = ({ color = '#FF7A00' }) => (
+export const Chev = ({ color = '#FF6130' }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" fill="none" stroke={color} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 export const Share = () => (
@@ -13,7 +13,7 @@ export const Share = () => (
 export const Check = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
-export const Mag = ({ color = '#FF9610' }) => (
+export const Mag = ({ color = '#FF6130' }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke={color} strokeWidth="3" /><path d="M15.5 15.5L21 21" stroke={color} strokeWidth="3" strokeLinecap="round" /></svg>
 );
 export const WhatsApp = () => (

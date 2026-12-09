@@ -167,27 +167,27 @@ export default function BoxScene() {
             <svg className="bx2-svg" viewBox={`0 0 ${AW} ${AH}`} aria-hidden="true">
               <defs>
                 <radialGradient id="bxShadow"><stop offset="0" stopColor="#0A1F7A" stopOpacity=".42" /><stop offset="1" stopColor="#0A1F7A" stopOpacity="0" /></radialGradient>
-                <linearGradient id="bxFront" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stopColor="#FFB547" /><stop offset=".45" stopColor="#FF9610" /><stop offset="1" stopColor="#EE7A00" /></linearGradient>
+                <linearGradient id="bxFront" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stopColor="#FF8A5C" /><stop offset=".45" stopColor="#FF6130" /><stop offset="1" stopColor="#EE7A00" /></linearGradient>
                 <linearGradient id="bxSide" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stopColor="#E7700A" /><stop offset="1" stopColor="#B4520A" /></linearGradient>
-                <linearGradient id="bxTop" x1="0" y1="1" x2=".8" y2="0"><stop offset="0" stopColor="#FFC676" /><stop offset=".55" stopColor="#FFAA3E" /><stop offset="1" stopColor="#F59222" /></linearGradient>
+                <linearGradient id="bxTop" x1="0" y1="1" x2=".8" y2="0"><stop offset="0" stopColor="#FFC676" /><stop offset=".55" stopColor="#FF8A5C" /><stop offset="1" stopColor="#FF6130" /></linearGradient>
                 <linearGradient id="bxSlot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#010626" /><stop offset="1" stopColor="#0a1f7a" /></linearGradient>
                 <linearGradient id="bxShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".42" /><stop offset=".35" stopColor="#fff" stopOpacity="0" /></linearGradient>
                 <linearGradient id="bxAO" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stopColor="#7a2e00" stopOpacity="0" /><stop offset="1" stopColor="#7a2e00" stopOpacity=".28" /></linearGradient>
                 <linearGradient id="bxEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#9a3f00" stopOpacity="0" /><stop offset="1" stopColor="#9a3f00" stopOpacity=".28" /></linearGradient>
-                <radialGradient id="bxGlow"><stop offset="0" stopColor="#FFF1C4" stopOpacity="1" /><stop offset=".4" stopColor="#FFC45C" stopOpacity=".55" /><stop offset="1" stopColor="#FF9610" stopOpacity="0" /></radialGradient>
+                <radialGradient id="bxGlow"><stop offset="0" stopColor="#FFF1C4" stopOpacity="1" /><stop offset=".4" stopColor="#FFC45C" stopOpacity=".55" /><stop offset="1" stopColor="#FF6130" stopOpacity="0" /></radialGradient>
                 <linearGradient id="bxBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#FFE08F" stopOpacity=".85" /><stop offset="1" stopColor="#FFE08F" stopOpacity="0" /></linearGradient>
                 <filter id="bxBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16" /></filter>
                 <filter id="bxSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
                 <clipPath id="bxBodyClip"><path d={bodyHull} /></clipPath>
                 <clipPath id="bxLidClip"><path d={lidHull} /></clipPath>
-                <linearGradient id="bxLidFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFB347" /><stop offset="1" stopColor="#F08400" /></linearGradient>
+                <linearGradient id="bxLidFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FF8A5C" /><stop offset="1" stopColor="#F08400" /></linearGradient>
                 <linearGradient id="bxLidSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#D96A06" /><stop offset="1" stopColor="#A9500C" /></linearGradient>
                 <linearGradient id="bxBevelH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#FFF3DC" stopOpacity=".85" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
                 <linearGradient id="bxBevelV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#FFD08A" stopOpacity="0" /><stop offset=".45" stopColor="#FFD08A" stopOpacity=".7" /><stop offset="1" stopColor="#8a3a00" stopOpacity=".0" /></linearGradient>
                 <linearGradient id="bxLidShadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6a2800" stopOpacity=".45" /><stop offset="1" stopColor="#6a2800" stopOpacity="0" /></linearGradient>
               </defs>
               {ORB && <g className="bx2-ring">
-                <ellipse cx={ORB.cx} cy={ORB.cy} rx={ORB.rx} ry={ORB.ry} fill="none" stroke="#FF9610" strokeOpacity=".28" strokeWidth="2" strokeDasharray="2 12" strokeLinecap="round" />
+                <ellipse cx={ORB.cx} cy={ORB.cy} rx={ORB.rx} ry={ORB.ry} fill="none" stroke="#FF6130" strokeOpacity=".28" strokeWidth="2" strokeDasharray="2 12" strokeLinecap="round" />
                 <ellipse cx={ORB.cx} cy={ORB.cy} rx={ORB.rx - 70} ry={ORB.ry - 34} fill="none" stroke="#254DED" strokeOpacity=".1" strokeWidth="1.5" />
               </g>}
               {/* floor shadow */}

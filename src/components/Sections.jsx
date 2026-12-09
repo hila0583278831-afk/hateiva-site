@@ -28,7 +28,7 @@ export function BoxSection() {
           <div className="glow" />
           <svg className="bxs bk" viewBox="0 0 600 500" aria-hidden="true"><rect x="74" y="150" width="452" height="64" rx="10" fill="#0A1F7A" /></svg>
           <svg className="bxs lidl" viewBox="0 0 600 500" aria-hidden="true"><g className="lid"><rect x="56" y="132" width="488" height="50" rx="16" fill="#FF6130" /><rect x="56" y="168" width="488" height="14" rx="7" fill="#E04A1C" /></g></svg>
-          <svg className="bxs bf" viewBox="0 0 600 500" aria-hidden="true"><rect x="56" y="184" width="488" height="262" rx="34" fill="#FF9610" /><path d="M404 440 L440 440 L418 492 Z" fill="#FF9610" /><path d="M196 268 L404 268 L372 322 L228 322 Z" fill="#fff" /></svg>
+          <svg className="bxs bf" viewBox="0 0 600 500" aria-hidden="true"><rect x="56" y="184" width="488" height="262" rx="34" fill="#FF6130" /><path d="M404 440 L440 440 L418 492 Z" fill="#FF6130" /><path d="M196 268 L404 268 L372 322 L228 322 Z" fill="#fff" /></svg>
           {C.BOX_CARDS.map((f) => (
             <span key={f.label} className="fc img" style={{ ...bg(f.image), '--x': f.x + 'px', '--y': f.y + 'px', '--z': f.z + 'px', '--ry': f.ry + 'deg', '--rx': f.rx + 'deg', '--d': f.d + 's' }}><em>{f.label}</em></span>
           ))}
@@ -344,7 +344,7 @@ export function TorahSection({ day }) {
 }
 
 /* ---------- classifieds + public space ---------- */
-const PINS = ['#FF5A36', '#254DED', '#18C45A', '#FF9610', '#E83FB8'];
+const PINS = ['#FF6130', '#254DED', '#18C45A', '#FF6130', '#E83FB8'];
 export function BoardSection({ onPost }) {
   const [cat, setCat] = useState('הכל');
   const count = (c) => (c === 'הכל' ? C.CLASSIFIEDS.length : C.CLASSIFIEDS.filter((n) => n.cat === c).length);
@@ -360,7 +360,7 @@ export function BoardSection({ onPost }) {
             ))}
           </div>
           <div className="ck-g">
-            <div className="ck-n ck-cta" style={{ '--r': '-2deg', '--pin': '#FF9610' }}>
+            <div className="ck-n ck-cta" style={{ '--r': '-2deg', '--pin': '#FF6130' }}>
               <i className="pin" aria-hidden="true" />
               <h3>יש לכם מה למכור?</h3><p>מודעה בחינם, ובדקה אחת היא על הלוח.</p>
               <button className="btnW" onClick={onPost}>פרסמו מודעה</button>

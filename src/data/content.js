@@ -124,7 +124,7 @@ export const VOD = {
 };
 
 const pimg = (n) => `${import.meta.env.BASE_URL}img/p-${n}.webp`;
-export const POD_CATS = { 'מוזיקה': '#FF9610', 'אקטואליה': '#E83FB8', 'יהדות': '#254DED', 'משפחה': '#FF5A36', 'חינוך': '#12B886', 'כלכלה': '#0FA3B1', 'היסטוריה': '#B5532E', 'בריאות': '#5CB82E', 'ילדים': '#7B4DFF' };
+export const POD_CATS = { 'מוזיקה': '#FF6130', 'אקטואליה': '#E83FB8', 'יהדות': '#254DED', 'משפחה': '#C2255C', 'חינוך': '#12B886', 'כלכלה': '#0FA3B1', 'היסטוריה': '#B5532E', 'בריאות': '#5CB82E', 'ילדים': '#7B4DFF' };
 export const PODCASTS = [
   { show: 'חדר אומנים', ep: 'פרק 14: הניגון שנולד בדרך', text: 'שיחות עם אומנים על ניגון, במה ומה שקורה מאחורי הקלעים', cat: 'מוזיקה', len: '42 דק׳', image: pimg('music') },
   { show: 'מפגש', ep: 'פרק 31: האיש שמאחורי הכותרת', text: 'שיחות בלי מסכות עם האנשים שמאחורי החדשות של השבוע', cat: 'אקטואליה', len: '38 דק׳', image: pimg('news') },
@@ -197,10 +197,10 @@ export const RECIPES = [
 ];
 
 export const EVENTS = [
-  { d: '01', m: 'טבת', title: 'הדלקת נרות קהילתית', place: 'אולם הקהילה', time: '17:00', city: 'בני ברק', tag: 'חנוכה', image: IMG.chanukah, color: '#FF9610' },
+  { d: '01', m: 'טבת', title: 'הדלקת נרות קהילתית', place: 'אולם הקהילה', time: '17:00', city: 'בני ברק', tag: 'חנוכה', image: IMG.chanukah, color: '#FF6130' },
   { d: '04', m: 'טבת', title: 'שיעור פתוח בפרשת השבוע', place: 'בית המדרש המרכזי', time: '21:00', city: 'ירושלים', tag: 'שיעור', image: IMG.books, color: '#254DED' },
   { d: '06', m: 'טבת', title: 'יריד ספרים שנתי', place: 'כיכר העיר', time: 'כל היום', city: 'אשדוד', tag: 'יריד', image: IMG.market, color: '#18A957' },
-  { d: '08', m: 'טבת', title: 'ערב חיזוק לבני נוער', place: 'אולם הישיבה', time: '19:30', city: 'בית שמש', tag: 'חיזוק', image: IMG.shabbat, color: '#FF5A36' },
+  { d: '08', m: 'טבת', title: 'ערב חיזוק לבני נוער', place: 'אולם הישיבה', time: '19:30', city: 'בית שמש', tag: 'חיזוק', image: IMG.shabbat, color: '#FF6130' },
   { d: '12', m: 'טבת', title: 'ערב ניגונים קהילתי', place: 'היכל התרבות', time: '20:00', city: 'מודיעין עילית', tag: 'מוזיקה', image: IMG.music, color: '#7B4DFF' },
   { d: '15', m: 'טבת', title: 'כנס הורים: חינוך בבית', place: 'מרכז הקהילה', time: '20:30', city: 'אלעד', tag: 'כנס', image: IMG.jerusalem, color: '#0FA3B1' },
 ];

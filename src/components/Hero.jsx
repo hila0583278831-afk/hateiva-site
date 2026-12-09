@@ -149,6 +149,9 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       </article>
 
       <HeroPhone />
+      {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
+      <img className="hero-ov" src={`${B}img/hero-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(930, 36, 1074, 410)} />
+      <img className="hero-ov" src={`${B}img/hero-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2398, 68, 142, 132)} />
       <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(930, 36, 1074, 410)} />
 
       <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>

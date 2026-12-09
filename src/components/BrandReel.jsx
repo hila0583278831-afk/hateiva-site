@@ -22,7 +22,7 @@ const PICS = [IMG.books, IMG.chanukah, IMG.music, `${B}img/kids-tzadik.webp`, IM
 const SCENES = ['סימן אחד', 'חלון לעולם', 'שפה אחת', 'כל התוכן', '', 'מה חדש?', 'בכל מסך', 'התיבה'];
 const POSTS = [
   { src: IMG.music, c: '#18A957', k: 'תיבת הניגינה', t: 'הסינגל החדש שכולם מזמזמים' },
-  { src: IMG.chanukah, c: '#FF6A2B', k: 'הכתבה הראשית', t: 'אלפים הדליקו יחד בבית הכנסת הגדול' },
+  { src: IMG.chanukah, c: '#FF6130', k: 'הכתבה הראשית', t: 'אלפים הדליקו יחד בבית הכנסת הגדול' },
   { src: `${B}img/kids-animals.webp`, c: '#254DED', k: 'עולם הילדים', t: 'סיפור חדש לפני השינה' },
 ]
 const APPS = [
@@ -39,7 +39,7 @@ const seg = (p, a, b) => ease(clamp((p - a) / (b - a)));
 // opacity of a scene living between a and b, with short cross-fades at both ends
 const live = (p, a, b, f = 0.012) => clamp(Math.min((p - a) / f + 1, (b - p) / f + 1));
 
-function Mark({ fill = '#FF6A2B', style, className }) {
+function Mark({ fill = '#FF6130', style, className }) {
   return (
     <svg className={className} viewBox="0 0 100 100" style={style} aria-hidden="true">
       <path d={MARK} fill={fill} fillRule="evenodd" />
@@ -52,7 +52,7 @@ function MarkPhoto({ src, id, style, frame = 'none', slot = 1 }) {
     <svg viewBox="0 0 100 100" style={style} aria-hidden="true">
       <defs><clipPath id={id} clipPathUnits="objectBoundingBox"><path d={slot === 1 ? MARK_BOX : toBox(markK(slot))} clipRule="evenodd" /></clipPath></defs>
       <g clipPath={`url(#${id})`}>
-        <rect width="100" height="100" fill="#FF6A2B" />
+        <rect width="100" height="100" fill="#FF6130" />
         <image href={src} x="-10" y="-10" width="120" height="120" preserveAspectRatio="xMidYMid slice" />
       </g>
       {frame !== 'none' && <path d={MARK} fill="none" stroke={frame} strokeWidth="1.2" fillRule="evenodd" />}
@@ -194,7 +194,7 @@ export default function BrandReel() {
                 <i className="br-notch" />
                 <div className="br-scr">
                   <div className="br-app">
-                    <div className="br-app-h"><Mark fill="#FF6A2B" className="br-av" /><b>התיבה</b></div>
+                    <div className="br-app-h"><Mark fill="#FF6130" className="br-av" /><b>התיבה</b></div>
                     <span className="br-app-img" style={{ backgroundImage: `url(${APPS[i].src})` }} />
                     <span className="br-app-tx"><small>{APPS[i].k}</small><b>{APPS[i].t}</b></span>
                     <span className="br-app-l"><i /><i /><i /></span>
