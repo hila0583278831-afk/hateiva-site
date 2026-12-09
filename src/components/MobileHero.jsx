@@ -97,7 +97,7 @@ export default function MobileHero({ day, weather, onOpenMenu }) {
       </div>
 
       <section className="mh-flash" aria-label="מבזקים ועדכונים">
-        <div className="fh"><span><Bolt />מבזקים ועדכונים</span></div>
+        <div className="fh" role="button" tabIndex={0} aria-label="פתיחת כל המבזקים" onClick={openFlash} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFlash(); } }}><span><Bolt />מבזקים ועדכונים</span></div>
         <ul>
           {FLASH.slice(0, 5).map((f, i) => (
             <li key={i}><a href="#news"><time>{f.time}</time><span>{f.hot && <em>חם</em>}{f.text}</span></a></li>

@@ -1160,3 +1160,7 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .pc2 .pc-by em{font-size:12.5px}
 .pc2 .pc-by time{font-size:11px}
 @media (max-width:760px){.pf{transform:rotateX(40deg);width:1400px;margin-left:-380px}.pc.pc2{width:240px;height:118px}.pc2 .pc-img{width:76px}.pc2 b{font-size:14px}}
+/* flash header opens panel */
+.hp-hd,.mh-flash .fh{cursor:pointer;transition:filter .2s}
+.hp-hd:hover,.mh-flash .fh:hover{filter:brightness(1.08)}
+.hp-hd:focus-visible,.mh-flash .fh:focus-visible{outline:2px solid #fff;outline-offset:-4px}

@@ -78,7 +78,7 @@ function HeroPhone() {
         <i className="hp-btn b1" /><i className="hp-btn b2" /><i className="hp-btn b3" />
         <div className="hp-scr">
           <div className="hp-sb"><span>{hh}</span><i className="hp-island" /><span className="hp-ic"><i /><i /><i /><i /></span></div>
-          <div className="hp-hd"><span><Bolt />מבזקים ועדכונים</span><span className="hp-live"><i />חי</span></div>
+          <div className="hp-hd" role="button" tabIndex={0} aria-label="פתיחת כל המבזקים" onClick={openFlash} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFlash(); } }}><span><Bolt />מבזקים ועדכונים</span><span className="hp-live"><i />חי</span></div>
           <div className="hp-feed" aria-label="מבזקים ועדכונים">
             <div className="hp-tr">{feed}{feed.map((n) => ({ ...n, key: 'd' + n.key }))}</div>
           </div>
