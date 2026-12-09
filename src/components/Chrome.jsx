@@ -9,7 +9,7 @@ export function StickyHeader({ show, onSearch, onMenu, day }) {
   return (
     <div className={'sticky' + (show ? ' show' : '')} aria-hidden={!show} inert={!show ? '' : undefined}>
       <div className="sticky-in">
-        <a href="#top" className="sticky-logo" aria-label="התיבה, לראש העמוד"><img src={`${B}img/logo-color.webp`} alt="התיבה" /></a>
+        <a href="#top" className="sticky-logo" aria-label="התיבה, לראש העמוד"><img src={`${B}img/logo-color.webp?v=5`} alt="התיבה" /></a>
         <nav className="sticky-nav" aria-label="קטגוריות">
           {CATEGORIES.slice(0, 7).map((c) => <a key={c.label} href={c.href}>{c.label}</a>)}
         </nav>
@@ -50,7 +50,7 @@ export function MenuDrawer({ open, onClose, onSearch, day }) {
       <div className="fm-top">
         <button className="fm-x" onClick={onClose} aria-label="סגירת התפריט" autoFocus><Close /></button>
         <button className="fm-search" onClick={() => { onClose(); onSearch(); }}><Mag />חיפוש באתר</button>
-        <img className="fm-logo" src={`${B}img/logo-color.webp`} alt="התיבה" />
+        <img className="fm-logo" src={`${B}img/logo-color.webp?v=5`} alt="התיבה" />
       </div>
       <nav className="fm-nav" id="main-menu" aria-label="תפריט ראשי">
         {CATEGORIES.map((c, i) => <a key={c.label} href={c.href} onClick={onClose} style={{ '--i': i }}>{c.label}</a>)}

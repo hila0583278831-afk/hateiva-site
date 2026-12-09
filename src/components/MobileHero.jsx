@@ -44,7 +44,7 @@ export default function MobileHero({ day, weather, onOpenMenu }) {
       <div className="mh-bar">
         <button className="mh-ham" onClick={onOpenMenu} aria-label="תפריט" aria-controls="main-menu"><img src={`${B}img/n-ham.webp`} alt="" /></button>
         <a href="#top" className="mh-logo" onClick={(e) => { e.preventDefault(); setIntro(false); requestAnimationFrame(() => setIntro(true)); }}>
-          <img src={`${B}img/n-logo.webp`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" />
+          <img src={`${B}img/n-logo.webp?v=5`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" />
         </a>
         <div className="mh-side">
           <button className="mh-date" onClick={() => setSheet('zm')} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, זמני היום`}>

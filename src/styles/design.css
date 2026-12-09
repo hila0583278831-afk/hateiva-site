@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none} button{font-family:inherit;cursor:pointer}
 .intro .ia{position:absolute;left:50%;top:50%;width:59.7cqw;aspect-ratio:860/520;transform:translate(-50%,-50%);container-type:inline-size}
 .intro .ia>*{position:absolute;left:50%;top:50%}
 .intro img{display:block;width:100%;height:auto}
-.i-box{width:46cqw;height:30cqw;margin:-15cqw 0 0 -23cqw;background:#FF980D;border-radius:4cqw;animation:ibox 2.1s cubic-bezier(.7,0,.2,1) forwards}
+.i-box{width:46cqw;height:30cqw;margin:-15cqw 0 0 -23cqw;background:#FF6130;border-radius:4cqw;animation:ibox 2.1s cubic-bezier(.7,0,.2,1) forwards}
 .i-slot{width:12cqw;height:3.2cqw;margin:-12.2cqw 0 0 -6cqw;background:#fff;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);animation:islot 2.1s ease forwards}
 .i-wm{width:62cqw;margin:-10.8cqw 0 0 -31cqw;animation:iwm 2.1s cubic-bezier(.7,0,.2,1) forwards}
 .i-wm .wb{position:absolute;left:0;top:0;opacity:0;animation:iwb 2.1s cubic-bezier(.7,0,.2,1) forwards}

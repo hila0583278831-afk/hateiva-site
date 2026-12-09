@@ -44,8 +44,8 @@ export function Intro({ show }) {
     <div className="intro" aria-hidden="true">
       <div className="ia">
         <div className="i-box" /><div className="i-slot" />
-        <div className="i-wm"><img alt="" src={`${B}img/intro-wm.webp`} /><img className="wb" alt="" src={`${B}img/intro-wm-blue.webp`} /></div>
-        <div className="i-tag"><img alt="" src={`${B}img/intro-tag.webp`} /></div>
+        <div className="i-wm"><img alt="" src={`${B}img/intro-wm.webp?v=5`} /><img className="wb" alt="" src={`${B}img/intro-wm-blue.webp?v=5`} /></div>
+        <div className="i-tag"><img alt="" src={`${B}img/intro-tag.webp?v=5`} /></div>
       </div>
     </div>
   );
@@ -175,7 +175,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       <HeroPhone />
       {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
       <i className="hero-band" aria-hidden="true" style={A(0, 0, 2576, 462)} />
-      <img className="hero-ov" src={`${B}img/n-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(2140, 90, 270, 88)} />
+      <img className="hero-ov" src={`${B}img/n-logo.webp?v=5`} alt="" aria-hidden="true" draggable="false" style={A(2140, 90, 270, 88)} />
       <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2452, 93, 88, 82)} />
       <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(2140, 90, 270, 88)} />
 
