@@ -5,6 +5,7 @@ import { MenuDrawer, MiniPlayer, StickyHeader } from './components/Chrome.jsx';
 import { SearchModal } from './components/Search.jsx';
 import * as S from './components/Sections.jsx';
 import BoxScene from './components/BoxScene.jsx';
+import BrandReel from './components/BrandReel.jsx';
 import Footer from './components/Footer.jsx';
 import Accessibility, { A11yToolbar } from './components/Accessibility.jsx';
 import { useMedia, useNow, useRevealAll } from './lib/hooks.js';
@@ -73,6 +74,7 @@ export default function App() {
           <main id="main" className="rest">
             <S.SearchSection />
             <BoxScene />
+            <BrandReel />
             <S.NewsSection />
             <S.StatsSection />
             <S.ShortsSection />
