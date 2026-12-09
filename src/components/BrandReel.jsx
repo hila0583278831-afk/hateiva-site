@@ -101,7 +101,6 @@ export default function BrandReel() {
 
   // 7: phones: a big blue mark covers each screen, then slides away and reveals the app
   const phones = [0, 1, 2].map((i) => seg(p, 0.74 + i * 0.02, 0.78 + i * 0.02));
-  const slide = seg(p, 0.79, 0.86);
 
   // 8: the logo on blue
   const end = seg(p, 0.88, 0.94);
@@ -186,7 +185,7 @@ export default function BrandReel() {
                     <span className="br-app-tx"><small>{APPS[i].k}</small><b>{APPS[i].t}</b></span>
                     <span className="br-app-l"><i /><i /><i /></span>
                   </div>
-                  <Mark fill="#254DED" className="br-phm" style={{ transform: `translateX(${lerp(0, i === 0 ? -240 : 240, slide)}%) scale(2.6)` }} />
+                  <span className="br-cover" style={{ clipPath: `inset(0 0 ${seg(p, 0.79 + i * 0.018, 0.84 + i * 0.018) * 100}% 0)` }}><Mark fill="#fff" className="br-cmk" /></span>
                 </div>
               </div>
             ))}

@@ -965,3 +965,5 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .t4 .cap h3{font-size:30px;max-width:330px;text-shadow:0 2px 14px rgba(5,10,40,.25)}
 .t4 .cap small{color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:4px 12px;border-radius:99px}
 .fin-ad{background:var(--chan)}
+.br-cover{position:absolute;inset:0;z-index:3;background:#254DED;display:grid;place-items:center;will-change:clip-path}
+.br-cmk{width:34%;height:auto}
