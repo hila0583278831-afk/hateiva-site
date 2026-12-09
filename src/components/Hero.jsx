@@ -11,6 +11,8 @@ const W = 2576, H = 1449;
 const A = (x, y, w, h) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%` });
 
 const CARDS = [[545, 828], [1164, 1461], [1785, 2084]];
+// presenters are their own cut-out images so filters that blur photos only touch them; card, titles and buttons are live layers
+const PRES = [[545, 536, 585, 417], [1165, 504, 585, 460], [1785, 506, 586, 460]];
 const BUBBLES = [[545, 'בית ההוראה', 'rav', 'שאלו את הרב'], [1009, 'פרשת השבוע', 'parasha', 'שיעורים ודברי תורה'], [1473, 'דף יומי', 'daf', 'בשמע ובווידאו'], [1937, 'הלכה יומית', 'halacha', 'הלכה אחת בכל יום']];
 // new labels painted over the artwork's bubbles (the artwork says "שיעורי היום" in all three)
 const BUB_ICON = {
@@ -153,8 +155,8 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
   return (
     <header className="stage hero-desk" id="top">
       <picture>
-        <source type="image/webp" srcSet={`${B}img/hero-1440.webp?v=6 1440w, ${B}img/hero-2576.webp?v=6 2576w`} sizes="100vw" />
-        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=6`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
+        <source type="image/webp" srcSet={`${B}img/hero-1440.webp?v=7 1440w, ${B}img/hero-2576.webp?v=7 2576w`} sizes="100vw" />
+        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=7`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
       </picture>
 
       <article className="hs wide" style={A(76, 46, 1890, 380)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
@@ -199,10 +201,13 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         const [cx, circ] = CARDS[i];
         const key = 'ch' + c.id; const on = player.isOn(key);
         return [
+          <i key={'c' + i} className="chc" aria-hidden="true" style={A(cx, 740, 585, 393)} />,
+          <img key={'p' + i} className="chp" src={`${B}img/pres-${i + 1}.webp?v=1`} alt="" aria-hidden="true" draggable="false" style={A(...PRES[i])} />,
+          <div key={'t' + i} className="ch-t" aria-hidden="true" style={A(cx, 935, 585, 185)}><b>{c.name}</b><span>לכל שידורי הערוץ ‹</span></div>,
           <a key={'l' + i} className="lnk" href="#vod" aria-label={`${c.name}, לכל שידורי הערוץ`} style={A(cx, 740, 585, 393)} />,
           <button key={'b' + i} className={'pbtn' + (on ? ' on' : '')} aria-pressed={on} aria-label={`${on ? 'השהיית' : 'השמעת'} ${c.name}`}
             onClick={() => player.toggle({ key, title: c.name, sub: c.program, live: true })} style={A(circ - 66, 780, 132, 132)}>
-            {on && <span className="pp"><Pause /></span>}
+            <span className={'pp' + (on ? '' : ' chev')}>{on ? <Pause /> : <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>}</span>
           </button>,
           <button key={'n' + i} className={'onair now' + (on ? ' on' : '')} onClick={() => player.toggle({ key, title: c.name, sub: c.program, live: true })} aria-label={`עכשיו ב${c.name}: ${c.program}`} style={A(cx + 6, 1146, 470, 52)}><i />{c.program}</button>,
         ];

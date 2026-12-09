@@ -1194,3 +1194,26 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .bub-in svg{stroke:#FF6130}
 .bub-in b{font-family:'PolinLocal',var(--f-head)}
 .bub-in b small{font-family:'PolinLocal',var(--f-ui)}
+/* floating hamburger = exactly the hero hamburger (88x82 of the 2576 artwork) */
+@media (min-width:761px){
+.sticky-in{margin:calc(93 / 2576 * 100vw) calc(36 / 2576 * 100vw) 0 0}
+.sticky-btn.o{width:calc(88 / 2576 * 100vw);height:calc(70 / 2576 * 100vw);min-width:0;min-height:0;padding:0;display:grid;place-items:center;border-radius:2px;box-shadow:0 .4vw 1vw rgba(254,96,45,.3)}
+.sticky-btn.o:before{display:block;width:calc(46 / 2576 * 100vw);height:calc(27 / 2576 * 100vw);background:linear-gradient(#fff,#fff) 0 0/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/100% 2px no-repeat}
+.sticky-btn.o:after{bottom:calc(-12 / 2576 * 100vw);right:22%;width:calc(16 / 2576 * 100vw);height:calc(14 / 2576 * 100vw)}
+}
+/* hero channel cards as live layers */
+.chc{position:absolute;display:block;border-radius:1.55cqw;background:linear-gradient(90deg,#B5E9F5 0%,#96D7F0 14%,#5CB6E5 28%,#1690D6 42%,#0163B8 55%,#003C93 69%,#032068 83%,#010D3E 100%);pointer-events:none}
+.chc:after{content:'';position:absolute;left:84%;bottom:-1.4cqw;width:1.9cqw;height:1.9cqw;background:#021A55;clip-path:polygon(0 0,100% 0,30% 100%)}
+.chp{position:absolute;display:block;pointer-events:none;user-select:none}
+.pbtn .pp.chev{background:#fff;color:#FF6130;box-shadow:0 .3cqw .9cqw rgba(10,31,122,.25)}
+.pbtn .pp.chev svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.pbtn:not(.on):hover{background:transparent}
+.ch-t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35cqw;color:#fff;pointer-events:none;text-align:center;text-shadow:0 .15cqw .6cqw rgba(5,7,26,.35)}
+.ch-t b{font:800 3.6cqw/1 var(--f-head);white-space:nowrap}
+.ch-t span{font:600 1.2cqw/1 var(--f-ui)}
+.hero-mid>*{position:absolute;box-sizing:border-box}
+/* public wall: calmer (Hila: clean and gentle) - slight tilt, slow drift, all rows one direction */
+.pf{transform:rotateX(22deg)}
+.pr0{animation-duration:120s}
+.pr1{animation-duration:150s;animation-direction:normal}
+@media (max-width:760px){.pf{transform:rotateX(18deg)}}
