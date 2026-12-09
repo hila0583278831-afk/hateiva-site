@@ -173,9 +173,9 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       <HeroPhone />
       {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
       <i className="hero-band" aria-hidden="true" style={A(0, 0, 2576, 462)} />
-      <img className="hero-ov" src={`${B}img/n-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(2110, 88, 250, 95)} />
+      <img className="hero-ov" src={`${B}img/n-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(2096, 90, 270, 88)} />
       <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2398, 68, 142, 132)} />
-      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(2110, 88, 250, 95)} />
+      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(2096, 90, 270, 88)} />
 
       <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>
         <button className={'dw-d' + (pop === 'zm' ? ' on' : '')} onClick={open('zm')} aria-expanded={pop === 'zm'} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, לכל זמני היום`}>
