@@ -156,10 +156,10 @@ export default function BoxScene() {
   const caption = ['חדשות, תורה, מוזיקה, וידאו ועוד', 'כל נושא נכנס דרך החריץ…', 'הכל במקום אחד. בתיבה.'][phase];
 
   return (
-    <section className="blk bx2" id="box" ref={sec} aria-label="כל העולם שלך בתיבה אחת">
+    <section className="blk bx2" id="box" ref={sec} aria-label="כל הערוצים בתיבה אחת">
       <div className="bx2-sticky">
         <div className="bx2-head">
-          <h2>כל העולם שלך,<br /><span>בתיבה אחת</span></h2>
+          <h2>כל הערוצים,<br /><span>בתיבה אחת</span></h2>
           <p aria-live="polite" key={phase}>{caption}</p>
         </div>
         <div className="bx2-stage" ref={stage}>
