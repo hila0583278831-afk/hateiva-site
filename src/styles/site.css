@@ -1020,3 +1020,33 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .vx-s{margin:4px 0 0;font:500 19px/1.5 var(--f-ui);color:#5a6aa8}
 @media (max-width:760px){.vx-s{font-size:16px}.vx-badge{height:34px;font-size:15px}}
 .t2 h3{max-width:none}
+/* ===== Design system: 5 colors + one type scale (Dec 9) ===== */
+:root{--sys-blue:#254DED;--sys-night:#0A1F7A;--sys-orange:#FF6130;--sys-cream:#F4EFE6;--sys-white:#fff;
+  --sys-title:clamp(46px,6vw,76px);--sys-title-xl:clamp(60px,8vw,104px);
+  --sys-sub:500 20px/1.5 'Heebo',var(--f-body,sans-serif)}
+/* backgrounds, alternating light / dark */
+.bsr{background:var(--sys-white)}
+.bx2{background:var(--sys-cream)}
+.b0{background:var(--sys-night)}
+.bs2{background:var(--sys-white)}
+.Bl.b2{background:var(--sys-blue)}
+.vx{--vbg:var(--sys-white);background:var(--sys-white)}
+.pz{background:var(--sys-night)}
+.bt{background:var(--sys-cream)}
+.Bl.b5b{background:var(--sys-white)}
+.b6{background:var(--sys-orange)}
+.b7{background:var(--sys-white)}
+.kw{background:var(--sys-cream)}.kw-hero:after{background:var(--sys-cream)}
+.rx{background:var(--sys-white)}
+.ev2{background:var(--sys-cream)}
+.fin{background:var(--sys-night)}.fin-ad{--bg:var(--sys-night)}
+.fin-poll{box-shadow:none}
+/* section titles: same font, one size; light bg = blue, dark bg = white */
+.hb,.bx2-head h2,.rx-hd h2,.vx-t{font-size:var(--sys-title)!important;line-height:1}
+.vx-t{color:var(--sys-blue)}.vx-t em{color:var(--sys-night)}
+.pz-t,.mg2 h2{font-size:var(--sys-title-xl)!important}
+/* subtitles under titles */
+.bx2-head p,.vx-s,.pz-s,.mg2 p,.rx-hd p{font:var(--sys-sub)!important;color:#5a6aa8}
+.pz-s,.mg2 p{color:rgba(255,255,255,.75)}
+/* small kicker labels */
+.fin-k,.t2 small{font-family:var(--f-ui)}
