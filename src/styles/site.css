@@ -763,3 +763,6 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .hit.bub:hover{background:transparent}
 .hit.bub:hover .bub-in{background:#FFF7EC}
 .bx2-head{padding-top:clamp(96px,11.5vh,130px)}.bx2-head h2{font-size:clamp(38px,5vw,76px)}
+/* public space: white background under the tilted wall */
+.Bl.b5b{background:#fff;color:var(--deep)}
+.Bl.b5b .hb{color:#254DED}
