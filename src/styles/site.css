@@ -1164,3 +1164,6 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .hp-hd,.mh-flash .fh{cursor:pointer;transition:filter .2s}
 .hp-hd:hover,.mh-flash .fh:hover{filter:brightness(1.08)}
 .hp-hd:focus-visible,.mh-flash .fh:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+/* channels + bubbles layer, shrunk with the artwork (MID_S in Hero.jsx) */
+.hero-mid{position:absolute;inset:0;transform:translateY(calc(-90 / 1449 * 100%)) scale(.86);transform-origin:calc(1460 / 2576 * 100%) 100%;pointer-events:none;z-index:3}
+.hero-mid>*{pointer-events:auto}

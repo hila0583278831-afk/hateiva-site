@@ -18,7 +18,11 @@ const BUB_ICON = {
   daf: <svg viewBox="0 0 48 48"><path d="M24 12c-4-3-10-4-17-3v28c7-1 13 0 17 3 4-3 10-4 17-3V9c-7-1-13 0-17 3z" /><path d="M24 12v28M12 16h7M12 22h7M12 28h7M29 16h7M29 22h7M29 28h7" /></svg>,
   halacha: <svg viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="36" rx="4" /><path d="M17 14h14M17 20h14M17 26h9" /><path d="M29 31l3 3 6-7" /></svg>,
 };
-const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: [548, 610, 520], shiur: [2078, 846, 480], parasha: [1023, 640, 520], daf: [1481, 640, 520], halacha: [1939, 640, 520] };
+// channels + bubbles were shrunk in the artwork around (MID_X, H) by MID_S; the .hero-mid layer applies the same scale to their hotspots
+const MID_S = 0.86, MID_X = 1460;
+const MID_UP = 90;
+const mid = ([x, y, w]) => [MID_X + (x - MID_X) * MID_S, H + (y - H) * MID_S - MID_UP, w];
+const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: mid([548, 610, 520]), shiur: [2078, 846, 480], parasha: mid([1023, 640, 520]), daf: mid([1481, 640, 520]), halacha: mid([1939, 640, 520]) };
 
 export function useStoryRotation(len, ms = 7000) {
   const [i, setI] = useState(0);
@@ -148,8 +152,8 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
   return (
     <header className="stage hero-desk" id="top">
       <picture>
-        <source type="image/webp" srcSet={`${B}img/hero-1440.webp?v=3 1440w, ${B}img/hero-2576.webp?v=3 2576w`} sizes="100vw" />
-        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=3`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
+        <source type="image/webp" srcSet={`${B}img/hero-1440.webp?v=4 1440w, ${B}img/hero-2576.webp?v=4 2576w`} sizes="100vw" />
+        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=4`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
       </picture>
 
       <article className="hs" style={A(76, 50, 416, 360)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
@@ -168,9 +172,9 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       <HeroPhone />
       {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
       <i className="hero-band" aria-hidden="true" style={A(0, 0, 2576, 462)} />
-      <img className="hero-ov" src={`${B}img/n-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(930, 36, 1074, 410)} />
+      <img className="hero-ov" src={`${B}img/n-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(1070, 50, 795, 303)} />
       <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2398, 68, 142, 132)} />
-      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(930, 36, 1074, 410)} />
+      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(1070, 50, 795, 303)} />
 
       <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>
         <button className={'dw-d' + (pop === 'zm' ? ' on' : '')} onClick={open('zm')} aria-expanded={pop === 'zm'} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, לכל זמני היום`}>
@@ -189,6 +193,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
 
       <ShiurCard on={pop === 'shiur'} onOpen={open('shiur')} style={A(2372, 626, 186, 200)} />
 
+      <div className="hero-mid">
       {CHANNELS.map((c, i) => {
         const [cx, circ] = CARDS[i];
         const key = 'ch' + c.id; const on = player.isOn(key);
@@ -207,6 +212,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
           {BUB_ICON[k] && <span className="bub-in" aria-hidden="true"><b>{t}</b><i>{BUB_ICON[k]}</i></span>}
         </button>
       ))}
+      </div>
 
       <button className="hit" onClick={(e) => { e.stopPropagation(); setPop(null); onOpenMenu(); }} aria-expanded={menuOpen} aria-controls="main-menu" aria-label="תפריט" style={A(2405, 75, 128, 115)} />
       {menuOpen && (
