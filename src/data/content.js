@@ -173,7 +173,7 @@ export const TRACKS = [
 ];
 
 export const GALLERIES = [
-  { title: 'אירועים ושמחות', count: 86, image: IMG.jerusalem },
+  { title: 'נופי ירושלים', count: 86, image: IMG.jerusalem },
   { title: 'חג ומועד', count: 57, image: IMG.chanukah },
   { title: 'שולחן שבת', count: 42, image: IMG.shabbat },
 ];
