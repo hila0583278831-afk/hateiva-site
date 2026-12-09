@@ -67,7 +67,7 @@ export function NewsSection() {
       <div className="in">
         <div className="bn" data-reveal>
           <div className="t1"><small>{N.live.kicker}</small><b>{N.live.title}</b><i className="live-dot" /></div>
-          <a className="t2" href="#news"><small>{N.urgent.kicker}</small><h3>{N.urgent.title}</h3><s /></a>
+          <a className="t2" href="#news"><small>{N.urgent.kicker}</small><h3>{N.urgent.title}</h3></a>
           <div className="t3" aria-live="polite"><small>{N.count.kicker}</small><b>{N.count.title}</b><span className="t3-tick" key={tick}>{C.FLASH[tick].time} · {C.FLASH[tick].text}</span></div>
           <a className="t4 img" href="#news" style={bg(N.lead.image)}><span className="tg">{N.lead.tag}</span><div className="cap"><h3>{N.lead.title}</h3><small>{N.lead.cat}</small></div></a>
           <a className="t5" href="#news"><small>{N.feature.cat}</small><h3>{N.feature.title}</h3><p>{N.feature.text}</p></a>

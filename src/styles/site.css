@@ -1019,3 +1019,4 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .vx-t em{font-style:normal;color:#254DED;display:block}
 .vx-s{margin:4px 0 0;font:500 19px/1.5 var(--f-ui);color:#5a6aa8}
 @media (max-width:760px){.vx-s{font-size:16px}.vx-badge{height:34px;font-size:15px}}
+.t2 h3{max-width:none}
