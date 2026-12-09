@@ -152,8 +152,8 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
   return (
     <header className="stage hero-desk" id="top">
       <picture>
-        <source type="image/webp" srcSet={`${B}img/hero-1440.webp?v=4 1440w, ${B}img/hero-2576.webp?v=4 2576w`} sizes="100vw" />
-        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=4`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
+        <source type="image/webp" srcSet={`${B}img/hero-1440.webp?v=5 1440w, ${B}img/hero-2576.webp?v=5 2576w`} sizes="100vw" />
+        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=5`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
       </picture>
 
       <article className="hs" style={A(76, 50, 416, 360)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
