@@ -766,3 +766,17 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 /* public space: white background under the tilted wall */
 .Bl.b5b{background:#fff;color:var(--deep)}
 .Bl.b5b .hb{color:#254DED}
+/* no top bar: only the floating hamburger on the right, like the hero's */
+.sticky{left:auto;right:0;width:auto}
+.sticky-in{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;margin:22px 26px 0 0;max-width:none}
+.sticky-logo,.sticky-nav,.sticky-date,.sticky-btn:not(.o),.sticky .sbar,.sticky>div:not(.sticky-in){display:none!important}
+.sticky-btn.o{width:64px;height:58px;border-radius:6px;background:#FF5A2B;box-shadow:0 10px 26px rgba(255,90,43,.38);position:relative}
+.sticky-btn.o:after{content:'';position:absolute;bottom:-11px;inset-inline-start:10px;border:7px solid transparent;border-top:9px solid #FF5A2B;border-inline-end-width:0}
+.sticky-btn.o svg{width:30px;height:30px}
+@media (max-width:760px){.sticky-in{margin:14px 14px 0 0}.sticky-btn.o{width:52px;height:48px}}
+.sticky-btn.o{width:74px;height:64px;border-radius:3px;background:#FE602D;box-shadow:0 10px 24px rgba(254,96,45,.35)}
+.sticky-btn.o svg{display:none}
+.sticky-btn.o:before{content:'';width:40px;height:22px;background:linear-gradient(#fff,#fff) 0 0/100% 3px no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 3px no-repeat,linear-gradient(#fff,#fff) 0 100%/100% 3px no-repeat}
+.sticky-btn.o:after{bottom:-13px;left:auto;right:16px;inset-inline-start:auto;border:0;width:14px;height:14px;background:#FE602D;clip-path:polygon(0 0,100% 0,50% 100%)}
+.sticky-btn.o:hover{transform:translateY(-2px)}
+@media (max-width:760px){.sticky-btn.o{width:58px;height:50px}.sticky-btn.o:before{width:30px;height:17px}}
