@@ -1192,3 +1192,5 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .bub-in b small{font:600 .82cqw/1 var(--f-ui);color:#0A1F7A;opacity:.7}
 .bub-in i{flex:none;width:2.5cqw;height:2.5cqw}
 .bub-in svg{stroke:#FF6130}
+.bub-in b{font-family:'PolinLocal',var(--f-head)}
+.bub-in b small{font-family:'PolinLocal',var(--f-ui)}

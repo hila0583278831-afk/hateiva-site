@@ -5,11 +5,18 @@
 @font-face{font-family:'Ploni';src:url('/fonts/ploni-bold.woff2') format('woff2');font-weight:600 900;font-display:swap}
 @font-face{font-family:'Camping';src:url('/fonts/camping-bold.woff2') format('woff2');font-weight:700 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 :root{
-  --f-display:'TelAviv','Anael','Heebo',system-ui,sans-serif;
-  --f-head:'Anael','Ping','Heebo',system-ui,sans-serif;
-  --f-ui:'Ping','Heebo',system-ui,sans-serif;
-  --f-strong:'Ploni','Heebo',system-ui,sans-serif;
-  --f-body:'Heebo',system-ui,sans-serif;
+  --f-display:'PolinLocal','TelAviv','Anael','Heebo',system-ui,sans-serif;
+  --f-head:'PolinLocal','Anael','Ping','Heebo',system-ui,sans-serif;
+  --f-ui:'PolinLocal','Ping','Heebo',system-ui,sans-serif;
+  --f-strong:'PolinLocal','Ploni','Heebo',system-ui,sans-serif;
+  --f-body:'PolinLocal','Heebo',system-ui,sans-serif;
   --f-kids:'Camping','Anael','Heebo',system-ui,sans-serif;
   --blue:#254DED;--deep:#0A1F7A;--orange:#FF6130;--red:#FF6130;--cream:#F4EFE6;--sky:#DCE5FF;--muted:#5a6aa8;
 }
+/* Polin, trial: read only from fonts installed on the viewer's own computer (no font file is shipped). Others get the next font in the stack. */
+@font-face{font-family:'PolinLocal';src:local('Polin Bold'),local('Polin-Bold');font-weight:700}
+@font-face{font-family:'PolinLocal';src:local('Polin Semibold'),local('Polin-Semibold');font-weight:600}
+@font-face{font-family:'PolinLocal';src:local('Polin Extrabold'),local('Polin-Extrabold');font-weight:800}
+@font-face{font-family:'PolinLocal';src:local('Polin Regular'),local('Polin-Regular');font-weight:400}
+@font-face{font-family:'PolinLocal';src:local('Polin Medium'),local('Polin-Medium');font-weight:500}
+@font-face{font-family:'PolinLocal';src:local('Polin Black'),local('Polin-Black');font-weight:900}
