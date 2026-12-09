@@ -422,7 +422,15 @@ export function BoardSection({ onPost }) {
           <div className="pf">
             {[0, 1, 2, 3, 4].map((k) => {
               const items = [...C.PUBLIC_ARTICLES.slice((k * 2) % 8), ...C.PUBLIC_ARTICLES.slice(0, (k * 2) % 8)];
-              const row = items.map((a, j) => <a key={j} className="pc img" href="#public" style={bg(C.pick(k + j))} tabIndex={-1}><span><small>{a.cat}</small><b>{a.title}</b><em>מאת {a.author}</em></span></a>);
+              const row = items.map((a, j) => (
+                <a key={j} className="pc pc2" href="#public" tabIndex={-1}>
+                  <i className="pc-img img" style={bg(a.image, false)} />
+                  <span className="pc-body">
+                    <small>{a.cat}</small><b>{a.title}</b><p>{a.excerpt}</p>
+                    <span className="pc-by"><i>{a.author.split(' ').map((w) => w[0]).join('')}</i><em>{a.author}</em><time>{a.read} דק׳ קריאה</time></span>
+                  </span>
+                </a>
+              ));
               return <div key={k} className={'pr' + (k % 2)}>{row}{row.map((r, j) => ({ ...r, key: 'd' + j }))}</div>;
             })}
           </div>
