@@ -19,7 +19,7 @@ const markK = (k) => {
 };
 const toBox = (d) => d.replace(/-?\d+(\.\d+)?/g, (n) => String(+n / 100));
 const PICS = [IMG.books, IMG.chanukah, IMG.music, `${B}img/kids-tzadik.webp`, IMG.shabbat, `${B}img/r-challah.webp`];
-const SCENES = ['סימן אחד', 'חלון לעולם', 'שפה אחת', 'כל התוכן', 'מבט מקרוב', 'מה חדש?', 'בכל מסך', 'התיבה'];
+const SCENES = ['סימן אחד', 'חלון לעולם', 'שפה אחת', 'כל התוכן', '', 'מה חדש?', 'בכל מסך', 'התיבה'];
 const POSTS = [
   { src: IMG.music, c: '#18A957', k: 'תיבת הניגינה', t: 'הסינגל החדש שכולם מזמזמים' },
   { src: IMG.chanukah, c: '#FF6A2B', k: 'הכתבה הראשית', t: 'אלפים הדליקו יחד בבית הכנסת הגדול' },
@@ -80,7 +80,7 @@ export default function BrandReel() {
   }, []);
 
   // scene windows
-  const S = [[0, 0.1], [0.1, 0.24], [0.24, 0.35], [0.35, 0.49], [0.49, 0.61], [0.61, 0.73], [0.73, 0.87], [0.87, 1.01]];
+  const S = [[0, 0.1], [0.1, 0.24], [0.24, 0.35], [0.35, 0.49], [-1, -1], [0.49, 0.65], [0.65, 0.84], [0.84, 1.01]];
   const scene = S.findIndex(([a, b]) => p >= a && p < b);
   const o = S.map(([a, b]) => live(p, a, b));
 
@@ -111,14 +111,14 @@ export default function BrandReel() {
   const bigPic = p < 0.555 ? 0 : 1;
 
   // 6: social posts
-  const posts = [0, 1, 2].map((i) => seg(p, 0.62 + i * 0.02, 0.66 + i * 0.02));
+  const posts = [0, 1, 2].map((i) => seg(p, 0.486 + i * 0.022, 0.53 + i * 0.022));
 
   // 7: phones: a big blue mark covers each screen, then slides away and reveals the app
-  const phones = [0, 1, 2].map((i) => seg(p, 0.74 + i * 0.02, 0.78 + i * 0.02));
+  const phones = [0, 1, 2].map((i) => seg(p, 0.66 + i * 0.02, 0.7 + i * 0.02));
 
   // 8: the logo on blue
-  const end = seg(p, 0.88, 0.94);
-  const tag = seg(p, 0.92, 0.97);
+  const end = seg(p, 0.85, 0.92);
+  const tag = seg(p, 0.9, 0.96);
 
   return (
     <section className="br" id="brand" ref={sec} aria-label="כל העולם שלך, בתיבה אחת">
@@ -199,7 +199,7 @@ export default function BrandReel() {
                     <span className="br-app-tx"><small>{APPS[i].k}</small><b>{APPS[i].t}</b></span>
                     <span className="br-app-l"><i /><i /><i /></span>
                   </div>
-                  <span className="br-cover" style={{ clipPath: `inset(0 0 ${seg(p, 0.79 + i * 0.018, 0.84 + i * 0.018) * 100}% 0)` }}><Mark fill="#fff" className="br-cmk" /></span>
+                  <span className="br-cover" style={{ clipPath: `inset(0 0 ${seg(p, 0.73 + i * 0.022, 0.79 + i * 0.022) * 100}% 0)` }}><Mark fill="#fff" className="br-cmk" /></span>
                 </div>
               </div>
             ))}
@@ -215,7 +215,7 @@ export default function BrandReel() {
         </div>
 
         <div className="br-hud" aria-hidden="true">
-          <b>{String(Math.max(0, scene) + 1).padStart(2, '0')}</b><i style={{ '--w': `${p * 100}%` }} /><span>{SCENES[Math.max(0, scene)]}</span>
+          <b>{String(Math.max(0, scene) + (scene > 4 ? 0 : 1)).padStart(2, '0')}</b><i style={{ '--w': `${p * 100}%` }} /><span>{SCENES[Math.max(0, scene)]}</span>
         </div>
       </div>
     </section>
