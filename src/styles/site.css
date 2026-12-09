@@ -1008,3 +1008,14 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .sticky{visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 .sticky.show{visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .br-hud{display:none!important}
+/* VOD headline */
+.vx-hd{align-items:flex-end}
+.vx-hl{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.vx-badge{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 8px 0 18px;border-radius:20px;background:#0A1F7A;color:#fff;font:800 17px/1 var(--f-ui);letter-spacing:.16em}
+.vx-badge i{width:26px;height:26px;border-radius:50%;background:#FF6130;position:relative;flex:none}
+.vx-badge i:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border:6px solid transparent;border-left:9px solid #fff;border-right:0}
+.vx-badge b{direction:ltr}
+.vx-t{margin:0;font-family:var(--f-head);font-weight:700;font-size:clamp(44px,6vw,92px);line-height:.95;color:#0A1F7A}
+.vx-t em{font-style:normal;color:#254DED;display:block}
+.vx-s{margin:4px 0 0;font:500 19px/1.5 var(--f-ui);color:#5a6aa8}
+@media (max-width:760px){.vx-s{font-size:16px}.vx-badge{height:34px;font-size:15px}}

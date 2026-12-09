@@ -221,7 +221,14 @@ export function VodSection() {
   return (
     <section className="blk vx" id="vod" aria-label="VOD">
       <div className="in">
-        <Hd title="VOD" more="לכל התכנים" href="#vod" />
+        <div className="hd vx-hd" data-reveal>
+          <div className="vx-hl">
+            <span className="vx-badge" aria-hidden="true"><i /><b>VOD</b></span>
+            <h2 className="vx-t">צפייה <em>מתי שנוח לכם</em></h2>
+            <p className="vx-s">תוכניות, סדרות ושיעורים בווידאו. בוחרים, לוחצים, צופים.</p>
+          </div>
+          <a className="lk" href="#vod">לכל התכנים<i><Chev /></i></a>
+        </div>
         <div className="vx-g">
           {C.VOD.list.map((v, i) => {
             const key = 'vod' + i; const on = p.isOn(key);
