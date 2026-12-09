@@ -420,7 +420,7 @@ export function BoardSection({ onPost }) {
         </div>
         <div className="ps">
           <div className="pf">
-            {[0, 1, 2, 3, 4].map((k) => {
+            {[0, 1, 2, 3, 4, 5, 6].map((k) => {
               const items = [...C.PUBLIC_ARTICLES.slice((k * 2) % 8), ...C.PUBLIC_ARTICLES.slice(0, (k * 2) % 8)];
               const row = items.map((a, j) => (
                 <a key={j} className="pc pc2" href="#public" tabIndex={-1}>

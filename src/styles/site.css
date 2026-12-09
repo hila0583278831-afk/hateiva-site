@@ -1145,3 +1145,18 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .pc2 .pc-by time{margin-inline-start:auto;font:600 12px 'Heebo',sans-serif;color:#8a96c4}
 @media (max-width:760px){.pc.pc2{width:300px;height:160px}.pc2 .pc-img{width:96px}.pc2 b{font-size:17px}.pc2 p{display:none}.pc2 .pc-body{padding:12px 12px 10px}}
 @media (max-width:760px){.pub-tick{flex:1 1 100%}.pc2 .pc-by time{display:none}.pc2 .pc-by em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.pc2 .pc-by i{width:24px;height:24px;font-size:11px}}
+/* public wall: less tilt, smaller cards, more of them */
+.ps{perspective:2200px}
+.pf{transform:rotateX(42deg);gap:16px;width:2400px;margin-left:-480px}
+.pf>div{gap:16px}
+.pc.pc2{width:330px;height:150px;border-radius:14px 14px 14px 4px}
+.pc2 .pc-img{width:104px;border-radius:0 14px 14px 0}
+.pc2 .pc-body{padding:12px 14px 10px}
+.pc2 small{font-size:11px;margin-bottom:2px}
+.pc2 b{font-size:17px}
+.pc2 p{font-size:12.5px;margin-top:4px;-webkit-line-clamp:1}
+.pc2 .pc-by{padding-top:7px;gap:6px}
+.pc2 .pc-by i{width:22px;height:22px;font-size:10px}
+.pc2 .pc-by em{font-size:12.5px}
+.pc2 .pc-by time{font-size:11px}
+@media (max-width:760px){.pf{transform:rotateX(40deg);width:1400px;margin-left:-380px}.pc.pc2{width:240px;height:118px}.pc2 .pc-img{width:76px}.pc2 b{font-size:14px}}
