@@ -958,3 +958,10 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .br-pht{display:none}
 @media (max-width:760px){.br{height:720vh}.br-posts{gap:2vmin}.br-post{width:30vmin}.br-ph{width:29vmin}}
 .br-post{width:min(38vmin,340px)}.br-ph{width:min(27vmin,260px)}
+/* channel-card gradient (hero) reused: news lead card + advertise card */
+:root{--chan:linear-gradient(100deg,#9BDDF8 0%,#4FA3F2 28%,#2559E6 58%,#0A1F7A 100%)}
+.t4:before{background:var(--chan);-webkit-mask-image:linear-gradient(180deg,transparent 28%,#000 72%);mask-image:linear-gradient(180deg,transparent 28%,#000 72%)}
+.t4 .cap{background:none;color:#fff;padding:18px 22px 22px}
+.t4 .cap h3{font-size:30px;max-width:330px;text-shadow:0 2px 14px rgba(5,10,40,.25)}
+.t4 .cap small{color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:4px 12px;border-radius:99px}
+.fin-ad{background:var(--chan)}
