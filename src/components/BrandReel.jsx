@@ -13,10 +13,10 @@ const MARK_BOX = MARK.replace(/-?\d+(\.\d+)?/g, (n) => String(+n / 100));
 const PICS = [IMG.books, IMG.chanukah, IMG.music, `${B}img/kids-tzadik.webp`, IMG.shabbat, `${B}img/r-challah.webp`];
 const SCENES = ['סימן אחד', 'חלון לעולם', 'שפה אחת', 'כל התוכן', 'מבט מקרוב', 'מה חדש?', 'בכל מסך', 'התיבה'];
 const POSTS = [
-  { bg: '#FFB000', fg: '#071457', kind: 'text', k: 'מה חדש בתיבה?', t: 'השבוע: חנוכה, ניגונים ודף יומי' },
-  { kind: 'photo', src: IMG.chanukah, k: 'הכתבה הראשית', t: 'אלפים הדליקו יחד בבית הכנסת הגדול' },
-  { bg: '#18A957', fg: '#fff', kind: 'text', k: 'תיבת הניגינה', t: 'הסינגל החדש שכולם מזמזמים' },
-];
+  { src: IMG.music, c: '#18A957', k: 'תיבת הניגינה', t: 'הסינגל החדש שכולם מזמזמים' },
+  { src: IMG.chanukah, c: '#FF6A2B', k: 'הכתבה הראשית', t: 'אלפים הדליקו יחד בבית הכנסת הגדול' },
+  { src: `${B}img/kids-animals.webp`, c: '#254DED', k: 'עולם הילדים', t: 'סיפור חדש לפני השינה' },
+]
 const APPS = [
   { src: IMG.jerusalem, k: 'חדשות', t: 'המשא ומתן נמשך: מה יוחלט הערב' },
   { src: IMG.books, k: 'תורה', t: 'הדף היומי: הסיום הגדול מתקרב' },
@@ -161,10 +161,10 @@ export default function BrandReel() {
             {POSTS.map((po, i) => (
               <div key={i} className="br-post" style={{ opacity: posts[i], transform: `translateY(${(1 - posts[i]) * 60}px) rotate(${(i - 1) * 2 * (1 - posts[i])}deg)` }}>
                 <div className="br-post-h"><Mark fill="#254DED" className="br-av" /><b>התיבה</b><i>···</i></div>
-                <div className="br-post-b" style={{ background: po.bg, color: po.fg }}>
-                  {po.kind === 'photo'
-                    ? <><span className="br-post-img" style={{ backgroundImage: `url(${po.src})` }} /><span className="br-post-cap"><small>{po.k}</small><b>{po.t}</b></span></>
-                    : <><Mark fill={i === 0 ? '#FF6A2B' : '#0E7A3D'} className="br-post-mk" /><span className="br-post-tx"><small>{po.k}</small><b>{po.t}</b><em>hateiva.co.il</em></span></>}
+                <div className="br-post-b">
+                  <span className="br-post-img" style={{ backgroundImage: `url(${po.src})` }} />
+                  <Mark fill={po.c} className="br-post-badge" />
+                  <span className="br-post-cap"><small style={{ background: po.c }}>{po.k}</small><b>{po.t}</b></span>
                 </div>
                 <div className="br-post-f"><span>♡</span><span>◯</span><span>➤</span><span className="br-sv">▢</span></div>
               </div>
