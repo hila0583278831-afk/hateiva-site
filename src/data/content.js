@@ -152,6 +152,8 @@ export const CLASSIFIEDS = [
   { cat: 'שירותים', title: 'הובלות קטנות בכל הארץ', text: 'אמין, מהיר ובמחיר הוגן. זמין גם בערב', price: 'מ-₪250', city: 'ארצי', image: IMG.market },
   { cat: 'יד שנייה', title: 'שולחן סלון נפתח ל-12', text: 'עץ מלא, כולל 8 כיסאות', price: '₪2,400', city: 'מודיעין עילית', image: IMG.shabbat, badge: 'חדש' },
   { cat: 'דרושים', title: 'דרוש עובד לחנות ספרים', text: 'משרה מלאה, אווירה טובה, ניסיון יתרון', price: 'לפי ניסיון', city: 'ביתר עילית', image: IMG.studio },
+  { cat: 'דרושים', title: 'דרוש/ה רכז/ת קהילה', text: 'משרה מלאה, צוות נעים', price: 'משרה מלאה', city: 'ירושלים', image: IMG.jerusalem, badge: 'חדש' },
+  { cat: 'דרושים', title: 'מנהל/ת חשבונות', text: 'חצי משרה, שעות גמישות', price: 'חצי משרה', city: 'בני ברק', image: IMG.books },
   { cat: 'נדל"ן', title: 'יחידת דיור קטנה', text: 'כניסה פרטית, משופצת, מתאים לזוג צעיר', price: '₪3,100', city: 'ירושלים', image: IMG.chanukah },
   { cat: 'ספרים', title: 'ש"ס וילנא מהדורה ותיקה', text: 'כריכת עור, שמור היטב', price: '₪2,900', city: 'בני ברק', image: IMG.sufganiyot, badge: 'מחיר ירד' },
 ];
@@ -195,10 +197,12 @@ export const RECIPES = [
 ];
 
 export const EVENTS = [
-  { d: '28', m: 'כסלו', title: 'הדלקת נרות קהילתית', place: 'אולם הקהילה, 17:00', city: 'בני ברק' },
-  { d: '01', m: 'טבת', title: 'שיעור פתוח בפרשת השבוע', place: 'בית המדרש המרכזי, 21:00', city: 'ירושלים' },
-  { d: '03', m: 'טבת', title: 'יריד ספרים שנתי', place: 'כיכר העיר, כל היום', city: 'אשדוד' },
-  { d: '06', m: 'טבת', title: 'ערב חיזוק לבני נוער', place: 'אולם הישיבה, 19:30', city: 'בית שמש' },
+  { d: '01', m: 'טבת', title: 'הדלקת נרות קהילתית', place: 'אולם הקהילה', time: '17:00', city: 'בני ברק', tag: 'חנוכה', image: IMG.chanukah, color: '#FF9610' },
+  { d: '04', m: 'טבת', title: 'שיעור פתוח בפרשת השבוע', place: 'בית המדרש המרכזי', time: '21:00', city: 'ירושלים', tag: 'שיעור', image: IMG.books, color: '#254DED' },
+  { d: '06', m: 'טבת', title: 'יריד ספרים שנתי', place: 'כיכר העיר', time: 'כל היום', city: 'אשדוד', tag: 'יריד', image: IMG.market, color: '#18A957' },
+  { d: '08', m: 'טבת', title: 'ערב חיזוק לבני נוער', place: 'אולם הישיבה', time: '19:30', city: 'בית שמש', tag: 'חיזוק', image: IMG.shabbat, color: '#FF5A36' },
+  { d: '12', m: 'טבת', title: 'ערב ניגונים קהילתי', place: 'היכל התרבות', time: '20:00', city: 'מודיעין עילית', tag: 'מוזיקה', image: IMG.music, color: '#7B4DFF' },
+  { d: '15', m: 'טבת', title: 'כנס הורים: חינוך בבית', place: 'מרכז הקהילה', time: '20:30', city: 'אלעד', tag: 'כנס', image: IMG.jerusalem, color: '#0FA3B1' },
 ];
 
 export const JOBS = [
@@ -242,5 +246,5 @@ export const SEARCH_INDEX = [
   ...CLASSIFIEDS.map((s) => ({ type: 'לוח', title: s.title, href: '#board' })),
   ...PUBLIC_ARTICLES.map((s) => ({ type: s.cat, title: s.title, href: '#public' })),
   ...EVENTS.map((s) => ({ type: 'אירוע', title: s.title, href: '#events' })),
-  ...JOBS.map((s) => ({ type: 'דרושים', title: s.title, href: '#events' })),
+  ...JOBS.map((s) => ({ type: 'דרושים', title: s.title, href: '#board' })),
 ];

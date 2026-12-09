@@ -85,9 +85,7 @@ export default function App() {
             <S.KidsSection />
             <S.RecipesSection />
             <S.EventsSection />
-            <S.PollSection />
-            <S.NewsletterSection />
-            <S.AdvertiseSection onContact={() => setLead('ad')} />
+            <S.ClosingRow onContact={() => setLead('ad')} />
           </main>
         </>
       )}

@@ -570,20 +570,86 @@ export function RecipesSection() {
 
 /* ---------- events & jobs ---------- */
 export function EventsSection() {
+  const track = useRef(null);
+  const nudge = (dir) => track.current?.scrollBy({ left: dir * 340, behavior: 'smooth' });
   return (
-    <section className="blk be" id="events" aria-label="אירועים ודרושים">
+    <section className="blk ev2" id="events" aria-label="אירועים ושמחות">
       <div className="in">
-        <div className="eg">
-          <div><h2 className="sb" data-reveal>אירועים ושמחות</h2>
-            <div className="er">{C.EVENTS.map((e, i) => (
-              <a key={i} href="#events" data-reveal style={{ '--d': i * 0.06 + 's' }}><div className="dt"><b>{e.d}</b><small>{e.m}</small></div><div><h3>{e.title}</h3><p>{e.place}</p></div><em>{e.city}</em></a>
-            ))}</div>
+        <div className="ev2-hd">
+          <Hd title="אירועים ושמחות" more="פרסמו אירוע" href="#board" />
+          <div className="ev2-nav"><button onClick={() => nudge(1)} aria-label="אירועים קודמים"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></button><button onClick={() => nudge(-1)} aria-label="אירועים הבאים"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></button></div>
+        </div>
+      </div>
+      <div className="ev2-t" ref={track}>
+        {C.EVENTS.map((e, i) => (
+          <a key={i} className="ev2-c" href="#events" data-reveal style={{ '--c': e.color, '--d': i * 0.06 + 's' }}>
+            <span className="ev2-img img" style={bg(e.image)} />
+            <span className="ev2-cal" aria-hidden="true"><i className="r1" /><i className="r2" /><small>{e.m}</small><b>{e.d}</b></span>
+            <span className="ev2-tag">{e.tag}</span>
+            <span className="ev2-tx"><b>{e.title}</b><span>{e.place} · {e.time}</span></span>
+            <span className="ev2-ft"><em><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>{e.city}</em><i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></i></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- closing row: poll, newsletter, advertise ---------- */
+export function ClosingRow({ onContact }) {
+  const [vote, setVote] = useLocalStorage(C.POLL.id, -1);
+  const opts = C.POLL.options.map(([l, v], i) => [l, v + (vote === i ? 1 : 0)]);
+  const tot = opts.reduce((a, o) => a + o[1], 0);
+  const voted = vote >= 0;
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState('idle');
+  const submit = (e) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setState('error'); return; }
+    setState('done'); // TODO: connect to the mailing-list provider
+  };
+  return (
+    <section className="blk fin" id="poll" aria-label="סקר, ניוזלטר ופרסום">
+      <div className="in fin-g">
+        <div className="fin-c fin-poll" data-reveal>
+          <small className="fin-k">סקר השבוע</small>
+          <h3>{C.POLL.question}</h3>
+          <div role="radiogroup" aria-label={C.POLL.question} className="fin-opts">
+            {opts.map(([label, v], i) => {
+              const pct = Math.round((v / tot) * 100);
+              return (
+                <button key={i} role="radio" aria-checked={vote === i} className={'fo' + (vote === i ? ' mine' : '')} onClick={() => setVote(i)}>
+                  <i style={{ width: voted ? pct + '%' : 0 }} /><span>{label}</span>{voted && <em>{pct}%</em>}
+                </button>
+              );
+            })}
           </div>
-          <div><h2 className="sb" data-reveal>דרושים</h2>
-            <div className="er">{C.JOBS.map((e, i) => (
-              <a key={i} href="#events" data-reveal style={{ '--d': i * 0.06 + 's' }}><div className="dt blue"><b>{e.d}</b><small>משרה</small></div><div><h3>{e.title}</h3><p>{e.place}</p></div><em>{e.city}</em></a>
-            ))}</div>
-          </div>
+          <p className="fin-note">{voted ? <>הצבעתם יחד עם {tot.toLocaleString('he-IL')} גולשים · <button onClick={() => setVote(-1)}>שינוי</button></> : C.POLL.sub}</p>
+        </div>
+
+        <div className="fin-c fin-nl" id="newsletter" data-reveal style={{ '--d': '.08s' }}>
+          <small className="fin-k">ניוזלטר</small>
+          <h3>הטוב ביותר שלנו,<br />כל בוקר אצלכם</h3>
+          <p>תקציר קצר של החדשות, השיעורים והניגונים. בלי ספאם.</p>
+          {state === 'done' ? (
+            <div className="fin-done" role="status"><i><Check /></i>נרשמתם! המייל הראשון יגיע מחר בבוקר.</div>
+          ) : (
+            <form className="fin-f" onSubmit={submit} noValidate>
+              <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setState('idle'); }} placeholder="כתובת המייל שלכם" aria-label="כתובת מייל" aria-invalid={state === 'error'} autoComplete="email" dir="auto" />
+              <button type="submit">הרשמה</button>
+            </form>
+          )}
+          {state === 'error' && <small className="fin-err" role="alert">כתובת המייל לא תקינה. בדקו ונסו שוב.</small>}
+          <a className="fin-wa" href="#newsletter"><i><WhatsApp /></i>או הצטרפו לערוץ הוואטסאפ</a>
+        </div>
+
+        <div className="fin-c fin-ad" id="advertise" data-reveal style={{ '--d': '.16s' }}>
+          <small className="fin-k">פרסמו אצלנו</small>
+          <h3>הקהל שלכם<br />נמצא כאן</h3>
+          <p>הגיעו לציבור החרדי בסביבה נקייה, שבה כל פרסומת עוברת סינון תוכן.</p>
+          <ul>{C.ADS.slice(0, 3).map((a, i) => <li key={i}>{a.title}</li>)}</ul>
+          <span className="fin-notch" aria-hidden="true"><i className="c1" /><i className="c2" /></span>
+          <button className="fin-btn" onClick={onContact}><span>קבלו הצעה</span><i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></i></button>
         </div>
       </div>
     </section>
