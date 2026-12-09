@@ -6,6 +6,7 @@ import { SearchModal } from './components/Search.jsx';
 import * as S from './components/Sections.jsx';
 import BoxScene from './components/BoxScene.jsx';
 // import BrandReel from './components/BrandReel.jsx'; // hidden for now
+import FlashPanel from './components/FlashPanel.jsx';
 import Footer from './components/Footer.jsx';
 import Accessibility, { A11yToolbar } from './components/Accessibility.jsx';
 import { useMedia, useNow, useRevealAll } from './lib/hooks.js';
@@ -53,9 +54,11 @@ export default function App() {
   }, []);
 
   useEffect(() => { if (route !== '/') scrollTo(0, 0); }, [route]);
+  useEffect(() => { const w = () => setLead('write'); addEventListener('teiva-write', w); return () => removeEventListener('teiva-write', w); }, []);
 
   const LEADS = {
     ad: { title: 'פרסום בתיבה', sub: 'השאירו פרטים ונחזור עם הצעה מותאמת.', fields: [['name', 'שם מלא'], ['business', 'שם העסק'], ['phone', 'טלפון', 'tel'], ['note', 'במה תרצו לפרסם?', 'textarea', false]] },
+    write: { title: 'שלחו כתבה לשטח הציבורי', sub: 'אתם כותבים, אנחנו מפרסמים. כל כתבה עוברת עריכה ובדיקה לפני שהיא עולה.', fields: [['name', 'שם מלא'], ['phone', 'טלפון', 'tel'], ['title', 'כותרת הכתבה'], ['text', 'הכתבה', 'textarea']] },
     post: { title: 'פרסום מודעה בלוח', sub: 'מודעה בחינם. כל מודעה עוברת בדיקה לפני שהיא עולה.', fields: [['title', 'כותרת המודעה'], ['price', 'מחיר', 'text', false], ['city', 'עיר'], ['phone', 'טלפון ליצירת קשר', 'tel'], ['text', 'תיאור', 'textarea', false]] },
   };
 
@@ -94,6 +97,7 @@ export default function App() {
       <Footer />
       <MenuDrawer open={drawer} onClose={() => setDrawer(false)} onSearch={() => setSearch(true)} day={day} />
       {search && <SearchModal onClose={() => setSearch(false)} />}
+      <FlashPanel />
       {lead && <S.LeadForm {...LEADS[lead]} onClose={() => setLead(null)} />}
       <MiniPlayer />
       <A11yToolbar />

@@ -3,6 +3,7 @@ import { CATEGORIES, CHANNELS, FLASH, IMG, RAV, SHIURIM, STORIES } from '../data
 import { usePlayer } from '../lib/player.jsx';
 import { useDismiss } from '../lib/hooks.js';
 import { Bolt, Pause } from './icons.jsx';
+import { openFlash } from './FlashPanel.jsx';
 
 const B = import.meta.env.BASE_URL;
 // The hero is the designer's artwork (2576×1449). Live parts are hotspots in % of that image.
@@ -17,7 +18,7 @@ const BUB_ICON = {
   daf: <svg viewBox="0 0 48 48"><path d="M24 12c-4-3-10-4-17-3v28c7-1 13 0 17 3 4-3 10-4 17-3V9c-7-1-13 0-17 3z" /><path d="M24 12v28M12 16h7M12 22h7M12 28h7M29 16h7M29 22h7M29 28h7" /></svg>,
   halacha: <svg viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="36" rx="4" /><path d="M17 14h14M17 20h14M17 26h9" /><path d="M29 31l3 3 6-7" /></svg>,
 };
-const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: [548, 610, 520], shiur: [1023, 600, 520], parasha: [1023, 640, 520], daf: [1481, 640, 520], halacha: [1939, 640, 520] };
+const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: [548, 610, 520], shiur: [2078, 846, 480], parasha: [1023, 640, 520], daf: [1481, 640, 520], halacha: [1939, 640, 520] };
 
 export function useStoryRotation(len, ms = 7000) {
   const [i, setI] = useState(0);
@@ -40,6 +41,22 @@ export function Intro({ show }) {
         <div className="i-tag"><img alt="" src={`${B}img/intro-tag.webp`} /></div>
       </div>
     </div>
+  );
+}
+
+function ShiurCard({ on, onOpen, style }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setI((x) => (x + 1) % SHIURIM.length), 3800); return () => clearInterval(t);
+  }, []);
+  const s = SHIURIM[i];
+  return (
+    <button className={'shc' + (on ? ' on' : '')} style={style} onClick={onOpen} aria-expanded={on} aria-label={`שיעורי היום: ${s.name}, ${s.rav}, ${s.time}. לכל השיעורים`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z" /></svg>
+      <small>שיעורי היום</small>
+      <span key={i} className="shc-in"><b>{s.name}</b><em>{s.rav} · {s.time}</em></span>
+    </button>
   );
 }
 
@@ -66,7 +83,7 @@ function HeroPhone() {
             <div className="hp-tr">{feed}{feed.map((n) => ({ ...n, key: 'd' + n.key }))}</div>
           </div>
           <ul className="sr-only">{FLASH.map((f, i) => <li key={i}><a href="#news">{f.time} {f.text}</a></li>)}</ul>
-          <a className="hp-all" href="#news">לכל העדכונים</a>
+          <a className="hp-all" href="#news" onClick={(e) => { e.preventDefault(); openFlash(); }}>לכל העדכונים</a>
           <i className="hp-home" />
         </div>
       </div>
@@ -132,7 +149,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
     <header className="stage hero-desk" id="top">
       <picture>
         <source type="image/webp" srcSet={`${B}img/hero-1440.webp?v=3 1440w, ${B}img/hero-2576.webp?v=3 2576w`} sizes="100vw" />
-        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=3`} alt="התיבה, עולם התוכן של הציבור החרדי" fetchPriority="high" draggable="false" />
+        <img className="bgimg" src={`${B}img/hero-2576.jpg?v=3`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
       </picture>
 
       <article className="hs" style={A(76, 50, 416, 360)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
@@ -170,6 +187,8 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         {dwOpen && <button className="dw-close" onClick={() => setPop(null)} aria-label="סגירה">×</button>}
       </div>
 
+      <ShiurCard on={pop === 'shiur'} onOpen={open('shiur')} style={A(2372, 626, 186, 200)} />
+
       {CHANNELS.map((c, i) => {
         const [cx, circ] = CARDS[i];
         const key = 'ch' + c.id; const on = player.isOn(key);
@@ -179,7 +198,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
             onClick={() => player.toggle({ key, title: c.name, sub: c.program, live: true })} style={A(circ - 66, 780, 132, 132)}>
             {on && <span className="pp"><Pause /></span>}
           </button>,
-          on && <span key={'n' + i} className="onair" style={A(cx + 40, 1060, 505, 50)}><i />משודר עכשיו: {c.program}</span>,
+          <button key={'n' + i} className={'onair now' + (on ? ' on' : '')} onClick={() => player.toggle({ key, title: c.name, sub: c.program, live: true })} aria-label={`עכשיו ב${c.name}: ${c.program}`} style={A(cx + 6, 1146, 470, 52)}><i />{c.program}</button>,
         ];
       })}
 
