@@ -1007,3 +1007,4 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .hero-band{display:block;background:#fff;pointer-events:none}
 .sticky{visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 .sticky.show{visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.br-hud{display:none!important}
