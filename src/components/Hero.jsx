@@ -14,6 +14,7 @@ const CARDS = [[545, 828], [1164, 1461], [1785, 2084]];
 const BUBBLES = [[548, 'בית ההוראה · שאל את הרב', 'rav'], [1023, 'פרשת השבוע', 'parasha'], [1481, 'דף יומי', 'daf'], [1939, 'הלכה יומית', 'halacha']];
 // new labels painted over the artwork's bubbles (the artwork says "שיעורי היום" in all three)
 const BUB_ICON = {
+  rav: <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" /><path d="M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V29" /><circle cx="24" cy="34.5" r="1.2" /></svg>,
   parasha: <svg viewBox="0 0 48 48"><path d="M10 8h24a5 5 0 0 1 5 5v27H15a5 5 0 0 1-5-5z" /><path d="M10 35a5 5 0 0 1 5-5h24M16 15h16M16 21h12" /><circle cx="10" cy="8" r="3" /><circle cx="39" cy="40" r="3" /></svg>,
   daf: <svg viewBox="0 0 48 48"><path d="M24 12c-4-3-10-4-17-3v28c7-1 13 0 17 3 4-3 10-4 17-3V9c-7-1-13 0-17 3z" /><path d="M24 12v28M12 16h7M12 22h7M12 28h7M29 16h7M29 22h7M29 28h7" /></svg>,
   halacha: <svg viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="36" rx="4" /><path d="M17 14h14M17 20h14M17 26h9" /><path d="M29 31l3 3 6-7" /></svg>,
@@ -172,9 +173,9 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       <HeroPhone />
       {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
       <i className="hero-band" aria-hidden="true" style={A(0, 0, 2576, 462)} />
-      <img className="hero-ov" src={`${B}img/n-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(2004, 66, 360, 137)} />
+      <img className="hero-ov" src={`${B}img/n-logo.webp`} alt="" aria-hidden="true" draggable="false" style={A(2110, 88, 250, 95)} />
       <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2398, 68, 142, 132)} />
-      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(2004, 66, 360, 137)} />
+      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(2110, 88, 250, 95)} />
 
       <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>
         <button className={'dw-d' + (pop === 'zm' ? ' on' : '')} onClick={open('zm')} aria-expanded={pop === 'zm'} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, לכל זמני היום`}>
@@ -209,7 +210,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
 
       {BUBBLES.map(([x, t, k], i) => (
         <button key={i} className={'hit' + (BUB_ICON[k] ? ' bub' : '')} onClick={open(k)} aria-expanded={pop === k} aria-label={t} style={A(x, 1222, 425, 140)}>
-          {BUB_ICON[k] && <span className="bub-in" aria-hidden="true"><b>{t}</b><i>{BUB_ICON[k]}</i></span>}
+          {BUB_ICON[k] && <span className="bub-in" aria-hidden="true">{k === 'rav' ? <b className="two">בית ההוראה<small>שאל את הרב</small></b> : <b>{t}</b>}<i>{BUB_ICON[k]}</i></span>}
         </button>
       ))}
       </div>

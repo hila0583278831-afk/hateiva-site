@@ -1180,3 +1180,5 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .hs.wide .hs-dots button.on{width:1.6cqw}
 .hs.wide .hs-notch{width:13%;height:20%}
 .hs.wide .hs-btn{width:calc(13% - 1.25cqw);height:calc(20% - 1.3cqw);font-size:.85cqw}
+.bub-in b.two{display:flex;flex-direction:column;align-items:flex-start;gap:.3cqw}
+.bub-in b.two small{font:600 .95cqw/1 var(--f-ui);color:#0A1F7A}
