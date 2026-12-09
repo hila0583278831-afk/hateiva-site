@@ -21,7 +21,7 @@ export default function Footer() {
         </div>
         <div className="fb">
           <div>© {new Date().getFullYear()} התיבה. כל הזכויות שמורות.</div>
-          <a href="https://wa.me/972559653225" target="_blank" rel="noopener">עיצוב ובניית אתר: HILA IVGY</a>
+          <a className="fb-cr" dir="ltr" href="https://wa.me/972559653225" target="_blank" rel="noopener" aria-label="Website by HILA IVGY, chat on WhatsApp (opens in a new tab)"><span>WEBSITE BY</span><img src={`${B}img/hila-ivgy.png`} alt="HILA IVGY" /></a>
         </div>
       </div>
     </footer>

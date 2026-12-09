@@ -970,3 +970,8 @@ html.a11y-readable body,html.a11y-readable *{font-family:Arial,'Heebo',sans-seri
 .br-post-badge{position:absolute;top:1.6vmin;left:1.6vmin;width:5.4vmin;height:5.4vmin;z-index:2;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
 .br-post-cap small{color:#fff;align-self:flex-start;padding:.3vmin 1vmin;border-radius:99px}
 .br-wt.on{position:relative;will-change:transform}.br-wall{overflow:visible}
+/* designer credit */
+.fb a.fb-cr{display:inline-flex;align-items:center;gap:12px;text-decoration:none;opacity:.8;transition:opacity .3s}
+.fb a.fb-cr:hover{opacity:1}
+.fb-cr span{font:600 11px/1 var(--f-ui);letter-spacing:.24em;color:#5a6aa8}
+.fb-cr img{height:30px;width:auto;display:block}
