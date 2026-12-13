@@ -4,12 +4,11 @@
 @font-face{font-family:'Ping';src:url('/fonts/ping-hl-bold.woff2') format('woff2');font-weight:600 900;font-display:swap}
 @font-face{font-family:'Ploni';src:url('/fonts/ploni-bold.woff2') format('woff2');font-weight:600 900;font-display:swap}
 @font-face{font-family:'Camping';src:url('/fonts/camping-bold.woff2') format('woff2');font-weight:700 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
-/* Telem by Faigy Wilbush, licensed by Hila (web embedding allowed). Main font for the whole site. */
+/* Telem by Faigy Wilbush, licensed by Hila (web embedding allowed). Main font for the whole site. Every heading uses Bold (Hila 12-13), so 600-900 all map to the Bold file. */
 @font-face{font-family:'Telem';src:url('/fonts/telem-300.woff2') format('woff2');font-weight:300;font-display:swap}
 @font-face{font-family:'Telem';src:url('/fonts/telem-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Telem';src:url('/fonts/telem-500.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Telem';src:url('/fonts/telem-700.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Telem';src:url('/fonts/telem-900.woff2') format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:'Telem';src:url('/fonts/telem-700.woff2') format('woff2');font-weight:600 1000;font-display:swap}
 :root{
   --f-display:'Telem','TelAviv','Anael','Heebo',system-ui,sans-serif;
   --f-head:'Telem','Anael','Ping','Heebo',system-ui,sans-serif;
