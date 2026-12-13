@@ -2,8 +2,8 @@
 :root{
   --blue:#254DED;--night:#0A1F7A;--orange:#FF6130;--cream:#F4EFE6;--white:#fff;
   --ink:#0A1F7A;--muted:#5a6aa8;--line:#E3E6F2;
-  --h:'PolinLocal','Anael','Heebo',system-ui,sans-serif;
-  --t:'PolinLocal','Heebo',system-ui,sans-serif;
+  --h:'Telem','Anael','Telem','Heebo',system-ui,sans-serif;
+  --t:'Telem','Heebo',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:auto;scroll-padding-top:64px}
@@ -173,7 +173,7 @@ img{display:block;max-width:100%}
 
 /* kids */
 .m-kids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.m-kids b{display:block;font:700 26px 'Camping',var(--h);margin-top:12px}
+.m-kids b{display:block;font:700 26px 'Telem',var(--h);margin-top:12px}
 .m-kids span{color:var(--muted)}
 
 /* community */
