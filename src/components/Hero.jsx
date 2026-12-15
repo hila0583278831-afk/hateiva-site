@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CATEGORIES, CHANNELS, FLASH, IMG, RAV, SHIURIM, STORIES } from '../data/content.js';
+import { CATEGORIES, CHANNELS, FLASH, IMG, RAV, SHIURIM, STORIES as STORIES_V1, STORIES_V3 } from '../data/content.js';
 import { usePlayer } from '../lib/player.jsx';
 import { useDismiss } from '../lib/hooks.js';
 import { Bolt, Pause } from './icons.jsx';
@@ -7,6 +7,7 @@ import { openFlash } from './FlashPanel.jsx';
 
 const B = import.meta.env.BASE_URL;
 import { V3 } from '../lib/version.js';
+const STORIES = V3 ? STORIES_V3 : STORIES_V1;
 // The hero is the designer's artwork (2576×1449). Live parts are hotspots in % of that image.
 const W = 2576, H = 1449;
 const A = (x, y, w, h) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%` });
@@ -102,18 +103,18 @@ function HeroPhone() {
 
 // version 3: no phone (client), a quiet news board with its own flash content
 const BOARD = [
-  ['07:42', 'חדשות', 'שינויים בלוחות הזמנים של הקווים הבין עירוניים לקראת סוף השבוע'],
+  ['07:42', 'חדשות', 'שינויים בלוחות הזמנים של הקווים הבין עירוניים לקראת סוף השבוע', 'p-news'],
   ['07:20', 'קהילה', 'נפתחה ההרשמה לכולל הערב החדש בשכונת רמות'],
   ['06:58', 'מזג אוויר', 'אובך קל בבוקר, התבהרות בשעות הצהריים'],
-  ['06:31', 'תורה', 'סיום מסכת ברכות במעמד רבנים ואלפי לומדים'],
-  ['06:05', 'צרכנות', 'הוזלה במחירי מוצרי היסוד ברשתות השיווק'],
-  ['05:40', 'מקומי', 'עבודות תשתית ברחוב הראשי: הסדרי תנועה חדשים'],
+  ['06:31', 'תורה', 'סיום מסכת ברכות במעמד רבנים ואלפי לומדים', 'g8'],
+  ['06:05', 'צרכנות', 'הוזלה במחירי מוצרי היסוד ברשתות השיווק', 'g7'],
+  ['05:40', 'מקומי', 'עבודות תשתית ברחוב הראשי: הסדרי תנועה חדשים', 'g4'],
   ['05:12', 'חינוך', 'משרד החינוך פרסם את לוח החופשות המעודכן'],
   ['04:50', 'חסד', 'מבצע חלוקת סלי מזון לקראת החג יוצא לדרך'],
 ];
 function HeroBoard() {
-  const rows = BOARD.map(([t, c, x], i) => (
-    <a key={i} className="hb3-r" href="#news" tabIndex={-1}><time>{t}</time><span><small>{c}</small>{x}</span></a>
+  const rows = BOARD.map(([t, c, x, im], i) => (
+    <a key={i} className={'hb3-r' + (im ? ' im' : '')} href="#news" tabIndex={-1}><time>{t}</time><span>{im && <i className="hb3-im" style={{ backgroundImage: `url(${B}img/${im}.webp)` }} />}<small>{c}</small>{x}</span></a>
   ));
   return (
     <div className="hb3" style={A(70, 470, 428, 890)}>
@@ -252,13 +253,13 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         return [
           <i key={'c' + i} className="chc" aria-hidden="true" style={A(cx, 740, 585, 393)} />,
           <img key={'p' + i} className="chp" src={`${B}img/pres-${i + 1}.webp?v=1`} alt="" aria-hidden="true" draggable="false" style={A(...PRES[i])} />,
-          <div key={'t' + i} className="ch-t" aria-hidden="true" style={A(cx, 935, 585, 185)}><b>{c.name}</b><span>לכל שידורי הערוץ ‹</span></div>,
+          <div key={'t' + i} className="ch-t" aria-hidden="true" style={V3 ? A(cx, 880, 585, 185) : A(cx, 935, 585, 185)}><b>{c.name}</b><span>לכל שידורי הערוץ ‹</span></div>,
           <a key={'l' + i} className="lnk" href="#vod" aria-label={`${c.name}, לכל שידורי הערוץ`} style={A(cx, 740, 585, 393)} />,
           <button key={'b' + i} className={'pbtn' + (on ? ' on' : '')} aria-pressed={on} aria-label={`${on ? 'השהיית' : 'השמעת'} ${c.name}`}
             onClick={() => player.toggle({ key, title: c.name, sub: c.program, live: true })} style={A(circ - 66, 780, 132, 132)}>
             <span className={'pp' + (on ? '' : ' chev')}>{on ? <Pause /> : <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>}</span>
           </button>,
-          <button key={'n' + i} className={'onair now' + (on ? ' on' : '')} onClick={() => player.toggle({ key, title: c.name, sub: c.program, live: true })} aria-label={`עכשיו ב${c.name}: ${c.program}`} style={A(cx + 6, 1146, 470, 52)}><i />{c.program}</button>,
+          <button key={'n' + i} className={'onair now' + (on ? ' on' : '')} onClick={() => player.toggle({ key, title: c.name, sub: c.program, live: true })} aria-label={`עכשיו ב${c.name}: ${c.program}`} style={V3 ? A(cx + 60, 1068, 465, 46) : A(cx + 6, 1146, 470, 52)}><i />{c.program}</button>,
         ];
       })}
 

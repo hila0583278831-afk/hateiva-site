@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CHANNELS, FLASH, RAV, SHIURIM, STORIES } from '../data/content.js';
+import { CHANNELS, FLASH, RAV, SHIURIM, STORIES as STORIES_V1, STORIES_V3 } from '../data/content.js';
 import { usePlayer } from '../lib/player.jsx';
 import { Bolt, Close, Pause } from './icons.jsx';
 import { openFlash } from './FlashPanel.jsx';
@@ -7,6 +7,7 @@ import { Intro, useStoryRotation } from './Hero.jsx';
 
 const B = import.meta.env.BASE_URL;
 import { V3 } from '../lib/version.js';
+const STORIES = V3 ? STORIES_V3 : STORIES_V1;
 import { CatNav } from './icons.jsx';
 
 function Sheet({ title, rows, onClose }) {

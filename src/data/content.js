@@ -29,6 +29,14 @@ export const STORIES = [
   { kicker: 'מוזיקה', title: 'הסינגל החדש שכולם מזמזמים', excerpt: 'שיחה עם היוצר, ומאחורי הקלעים של ההקלטה.', image: IMG.music, time: 'הבוקר' },
 ];
 
+// version 3 main stories (client: Chanukah is over). Placeholder images until the new ones arrive.
+export const STORIES_V3 = [
+  { kicker: 'הכתבה הראשית', title: 'גמר "קול צעיר": שנים עשר זמרים, במה אחת וקהל של אלפים', excerpt: 'לילה של ניגונים, מקהלה שהרעידה את האולם וזוכה אחד שאף אחד לא ציפה לו. כל הרגעים מהגמר הגדול.', image: IMG.music, time: 'לפני שעה' },
+  { kicker: 'טיולים', title: 'ירושלים בחורף: סיור בסמטאות שלא הכרתם בעיר העתיקה', excerpt: 'מסלול קצר למשפחה.', image: IMG.jerusalem, time: 'לפני 3 שעות' },
+  { kicker: 'קהילה', title: 'ספרייה ענקית נפתחה: 40 אלף ספרי קודש תחת קורת גג אחת', excerpt: 'הצצה ראשונה למקום.', image: IMG.books, time: 'לפני 4 שעות' },
+  { kicker: 'מאחורי הקלעים', title: 'ככה נראה האולפן החדש של התיבה מבפנים', excerpt: 'סיור בין המיקרופונים.', image: IMG.studio, time: 'הבוקר' },
+];
+
 export const FLASH = [
   { text: 'הגשם חוזר: צפי לממטרים בשעות הבוקר ברחבי הארץ', time: '00:01', hot: true, cat: 'חדשות', media: 'image', image: IMG.jerusalem, likes: 42 },
   { text: 'הסינגל החדש עלה לרשת. שמעו כאן', time: '23:56', cat: 'מוזיקה', media: 'audio', likes: 128 },

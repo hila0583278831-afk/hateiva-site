@@ -98,3 +98,16 @@ html.v3 .hero-mid{transform:translateY(calc(-585 / 1449 * 100%)) scale(.72)}
 .hl3-row:focus-visible,.hl3-main:focus-visible{outline:.2cqw solid #FF6130;outline-offset:.2cqw}
 @keyframes hl3In{from{opacity:.3}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hl3-main{animation:none}}
+.hb3-im{display:block;width:100%;aspect-ratio:16/8;border-radius:.6cqw;background:#F4EFE6 center/cover no-repeat;margin-bottom:.5cqw}
+/* 12-15 (5): now-playing strip sits inside each channel card, white text, no box */
+html.v3 .onair.now{background:transparent;color:#fff;justify-content:center;text-align:center;border:.07cqw solid rgba(255,255,255,.45);border-radius:2cqw}
+html.v3 .onair.now:hover,html.v3 .onair.now.on{background:rgba(255,97,48,.9);border-color:transparent}
+/* 12-15 (6): smaller, narrower search */
+html.v3 .bsr{padding:30px 0 24px}
+html.v3 .bsr .sbox{max-width:760px;margin:0 auto}
+html.v3 .bsr .fld{height:58px!important;border-width:2px;border-radius:18px}
+html.v3 .bsr .fld input{font-size:18px!important}
+html.v3 .bsr .fld svg{width:22px;height:22px}
+html.v3 .bsr .lk{height:50px!important;font-size:16px!important;padding-inline:18px 8px}
+html.v3 .bsr .tg3{justify-content:center;font-size:14px}
+html.v3 .bsr .tg3{flex-wrap:nowrap;gap:8px}html.v3 .bsr .tg3 button,html.v3 .bsr .tg3 a{font-size:14px!important;padding:6px 14px!important;white-space:nowrap}

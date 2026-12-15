@@ -1,5 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { POPULAR_SEARCHES, SEARCH_INDEX } from '../data/content.js';
+import { POPULAR_SEARCHES as POP1, SEARCH_INDEX } from '../data/content.js';
+import { V3 } from '../lib/version.js';
+// version 3: no Chanukah searches (it's over)
+const POPULAR_SEARCHES = V3 ? ['הלכות שבת', 'דף יומי', 'מוזיקה לשבת', 'מתכוני שישי', 'סיפורים לילדים'] : POP1;
 import { Chev, Close, Mag } from './icons.jsx';
 
 // Hebrew-aware matching: ignore nikud, geresh/gershayim and final letters.
