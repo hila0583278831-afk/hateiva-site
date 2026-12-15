@@ -1,0 +1,43 @@
+/* Version 3 (client fixes 12-15): category icons replace the hamburger, in a top row beside the logo. */
+
+/* shared icon item */
+.v3-nav{display:flex;direction:rtl}
+.v3-nav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--sys-night,#0A1F7A);font-family:'Telem',var(--f-ui);font-weight:700;white-space:nowrap}
+.v3-nav i{display:flex;align-items:center;justify-content:center;background:var(--sys-cream,#F4EFE6);transition:background .2s}
+.v3-nav svg{fill:none;stroke:var(--sys-blue,#254DED);stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.v3-nav a:hover i,.v3-nav a:focus-visible i{background:#FF6130}
+.v3-nav a:hover svg,.v3-nav a:focus-visible svg{stroke:#fff}
+.v3-nav a:hover{color:#FF6130}
+
+/* desktop hero: row inside the artwork, sized in container units like the rest of the hero */
+.v3-top{position:absolute;display:flex;align-items:center;justify-content:flex-end;z-index:5}
+.v3-top .v3-nav{gap:1.15cqw}
+.v3-top .v3-nav a{gap:.45cqw;font-size:.86cqw;width:4.6cqw}
+.v3-top .v3-nav i{width:3.1cqw;height:3.1cqw;border-radius:1cqw 1cqw 1cqw .35cqw}
+.v3-top .v3-nav svg{width:1.45cqw;height:1.45cqw;stroke-width:1.7}
+
+/* sticky bar while scrolling: full white bar with logo + the same icons (no hamburger) */
+html.v3 .sticky{left:0;right:0;width:auto}
+html.v3 .sticky-in{max-width:1320px;margin:10px auto 0;display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border:0;border-radius:18px;padding:8px 18px;box-shadow:0 12px 34px rgba(10,31,122,.16)}
+html.v3 .sticky-logo{display:block!important}
+html.v3 .sticky-logo img{height:44px}
+html.v3 .sticky-btn:not(.o){display:grid!important}
+html.v3 .v3-sticky{flex:1;justify-content:center;gap:6px}
+html.v3 .v3-sticky a{gap:3px;font-size:12px;width:64px}
+html.v3 .v3-sticky i{width:36px;height:36px;border-radius:12px 12px 12px 4px}
+html.v3 .v3-sticky svg{width:19px;height:19px;stroke-width:1.8}
+
+/* mobile: hamburger gone, logo takes its place, icons in a scrolling strip under it */
+html.v3 .mh-bar{grid-template-columns:1fr 74px}
+.v3-mob{gap:10px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 4px;padding:0 16px 4px}
+.v3-mob::-webkit-scrollbar{display:none}
+.v3-mob a{flex:none;gap:5px;font-size:12px;width:58px}
+.v3-mob i{width:48px;height:48px;border-radius:15px 15px 15px 5px}
+.v3-mob svg{width:23px;height:23px;stroke-width:1.7}
+@media (max-width:760px){
+  html.v3 .sticky-in{margin:8px 8px 0;padding:6px 10px;gap:10px;border-radius:14px}
+  html.v3 .sticky-logo img{height:32px}
+  html.v3 .v3-sticky{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  html.v3 .v3-sticky a{flex:none;width:56px}
+}
+@media (max-width:380px){html.v3 .mh-bar{grid-template-columns:1fr 66px}}

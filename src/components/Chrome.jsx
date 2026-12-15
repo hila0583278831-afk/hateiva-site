@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { CATEGORIES } from '../data/content.js';
 import { fmt, usePlayer } from '../lib/player.jsx';
-import { Burger, Close, Mag, Pause, Play } from './icons.jsx';
+import { Burger, CatNav, Close, Mag, Pause, Play } from './icons.jsx';
+import { V3 } from '../lib/version.js';
 
 const B = import.meta.env.BASE_URL;
 
@@ -10,12 +11,12 @@ export function StickyHeader({ show, onSearch, onMenu, day }) {
     <div className={'sticky' + (show ? ' show' : '')} aria-hidden={!show} inert={!show ? '' : undefined}>
       <div className="sticky-in">
         <a href="#top" className="sticky-logo" aria-label="התיבה, לראש העמוד"><img src={`${B}img/logo-color.webp?v=5`} alt="התיבה" /></a>
-        <nav className="sticky-nav" aria-label="קטגוריות">
+        {V3 ? <CatNav className="v3-nav v3-sticky" /> : <nav className="sticky-nav" aria-label="קטגוריות">
           {CATEGORIES.slice(0, 7).map((c) => <a key={c.label} href={c.href}>{c.label}</a>)}
-        </nav>
+        </nav>}
         <div className="sticky-date" title={day.hebDate}><b>{day.hebDayMonth}</b><span>{day.chanukahCandle || (day.parasha && `פרשת ${day.parasha}`)}</span></div>
         <button className="sticky-btn" onClick={onSearch} aria-label="חיפוש (מקש /)"><Mag color="#254DED" /></button>
-        <button className="sticky-btn o" onClick={onMenu} aria-label="תפריט"><Burger /></button>
+        {!V3 && <button className="sticky-btn o" onClick={onMenu} aria-label="תפריט"><Burger /></button>}
       </div>
       <ScrollBar />
     </div>

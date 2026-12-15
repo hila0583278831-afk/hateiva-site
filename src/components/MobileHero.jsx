@@ -6,6 +6,8 @@ import { openFlash } from './FlashPanel.jsx';
 import { Intro, useStoryRotation } from './Hero.jsx';
 
 const B = import.meta.env.BASE_URL;
+import { V3 } from '../lib/version.js';
+import { CatNav } from './icons.jsx';
 
 function Sheet({ title, rows, onClose }) {
   useEffect(() => {
@@ -42,7 +44,7 @@ export default function MobileHero({ day, weather, onOpenMenu }) {
   return (
     <header className="mhero" id="top">
       <div className="mh-bar">
-        <button className="mh-ham" onClick={onOpenMenu} aria-label="תפריט" aria-controls="main-menu"><img src={`${B}img/n-ham.webp`} alt="" /></button>
+        {!V3 && <button className="mh-ham" onClick={onOpenMenu} aria-label="תפריט" aria-controls="main-menu"><img src={`${B}img/n-ham.webp`} alt="" /></button>}
         <a href="#top" className="mh-logo" onClick={(e) => { e.preventDefault(); setIntro(false); requestAnimationFrame(() => setIntro(true)); }}>
           <img src={`${B}img/n-logo.webp?v=5`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" />
         </a>
@@ -56,6 +58,7 @@ export default function MobileHero({ day, weather, onOpenMenu }) {
         </div>
       </div>
 
+      {V3 && <CatNav className="v3-nav v3-mob" />}
       <div className="mh-times" aria-label="זמנים">
         <div><small>הזמן הקרוב</small><b>{day.next.t}</b><span>{day.next.n}</span></div>
         {day.chanukahCandle

@@ -6,6 +6,8 @@ import { Bolt, Pause } from './icons.jsx';
 import { openFlash } from './FlashPanel.jsx';
 
 const B = import.meta.env.BASE_URL;
+import { V3 } from '../lib/version.js';
+import { CatNav } from './icons.jsx';
 // The hero is the designer's artwork (2576×1449). Live parts are hotspots in % of that image.
 const W = 2576, H = 1449;
 const A = (x, y, w, h) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%` });
@@ -159,7 +161,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         <img className="bgimg" src={`${B}img/hero-2576.jpg?v=7`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
       </picture>
 
-      <article className="hs wide" style={A(76, 46, 1890, 380)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
+      <article className="hs wide" style={V3 ? A(540, 184, 1426, 330) : A(76, 46, 1890, 380)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
         onMouseEnter={() => pauseStory(true)} onMouseLeave={() => pauseStory(false)} onFocus={() => pauseStory(true)} onBlur={() => pauseStory(false)}>
         <a href="#news" className="hs-img" key={story} style={{ backgroundImage: `url('${s.image}')` }} aria-hidden="true" tabIndex={-1} />
         <div className="hs-tx" key={'t' + story} aria-live="polite"><small>{s.kicker} · {s.time}</small><h2><a href="#news">{s.title}</a></h2><p>{s.excerpt}</p></div>
@@ -175,9 +177,10 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       <HeroPhone />
       {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
       <i className="hero-band" aria-hidden="true" style={A(0, 0, 2576, 462)} />
-      <img className="hero-ov" src={`${B}img/n-logo.webp?v=5`} alt="" aria-hidden="true" draggable="false" style={A(2140, 90, 270, 88)} />
-      <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2452, 93, 88, 82)} />
-      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(2140, 90, 270, 88)} />
+      <img className="hero-ov" src={`${B}img/n-logo.webp?v=5`} alt="" aria-hidden="true" draggable="false" style={V3 ? A(2160, 62, 360, 117) : A(2140, 90, 270, 88)} />
+      {V3 ? <div className="v3-top" style={A(40, 34, 2060, 140)}><CatNav className="v3-nav" /></div>
+        : <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2452, 93, 88, 82)} />}
+      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={V3 ? A(2160, 62, 360, 117) : A(2140, 90, 270, 88)} />
 
       <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>
         <button className={'dw-d' + (pop === 'zm' ? ' on' : '')} onClick={open('zm')} aria-expanded={pop === 'zm'} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, לכל זמני היום`}>
@@ -220,7 +223,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       ))}
       </div>
 
-      <button className="hit" onClick={(e) => { e.stopPropagation(); setPop(null); onOpenMenu(); }} aria-expanded={menuOpen} aria-controls="main-menu" aria-label="תפריט" style={A(2452, 93, 88, 74)} />
+      {!V3 && <button className="hit" onClick={(e) => { e.stopPropagation(); setPop(null); onOpenMenu(); }} aria-expanded={menuOpen} aria-controls="main-menu" aria-label="תפריט" style={A(2452, 93, 88, 74)} />}
       {menuOpen && (
         <nav className="menu" id="main-menu" ref={menuRef} aria-label="תפריט ראשי" style={A(1960, 200, 440, 560)}>
           {CATEGORIES.map((c) => <a key={c.label} href={c.href} onClick={() => setMenuOpen(false)}>{c.label}</a>)}
