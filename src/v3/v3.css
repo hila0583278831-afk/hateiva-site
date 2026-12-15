@@ -307,3 +307,9 @@ html.v3 .b2 .hd{margin-bottom:26px}
 .shr-c:hover .shr-play{transform:translate(-50%,-50%) scale(1);opacity:1}
 @media (max-width:1100px){.shr{grid-template-columns:repeat(7,150px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.shr-c{scroll-snap-align:start}}
 @media (max-width:760px){html.v3 .b2{padding-block:44px 48px}.shr{grid-template-columns:repeat(7,128px);gap:10px}}
+html.v3 .b2{padding-block:38px 42px}
+html.v3 .b2 .hd{margin-bottom:18px;align-items:center}
+html.v3 .b2 .hb{font-size:56px;line-height:1}
+.shr{gap:12px}
+.shr-c{aspect-ratio:9/14}
+html.v3 #shorts .hd h2.hb{font-size:52px!important;line-height:1!important}
