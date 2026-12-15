@@ -141,6 +141,7 @@ export function MenuDrawer({ open, onClose, onSearch, day }) {
 export function MiniPlayer() {
   const p = usePlayer();
   if (!p.item) return null;
+  if (V3 && String(p.item.key || '').startsWith('m3')) return null; // v3: music plays inside its own device player only
   const { item, playing, pos } = p;
   return (
     <div className={'mini' + (playing ? ' is-playing' : '')} role="region" aria-label="נגן">
