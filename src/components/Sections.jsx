@@ -1104,16 +1104,21 @@ function PublicMail() {
   const write = (e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('teiva-write')); };
   const M = C.PUBLIC_MAIL;
   const rows = [M.filter((_, i) => i % 2 === 0), M.filter((_, i) => i % 2 === 1)];
+  const ic = (d) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
   const card = (m, j) => (
-    <a key={j} className={'pm-m' + (m.unread ? ' un' : '')} href="#public" tabIndex={-1}>
-      <span className="pm-h">
-        <i>{m.from.split(' ').map((w) => w[0]).join('')}</i>
-        <span className="pm-f"><b>{m.from}</b><small>אל: מערכת התיבה</small></span>
-        <time>{m.time}</time>
+    <a key={j} className={'pm-m pm-x' + (m.unread ? ' un' : '')} href="#public" tabIndex={-1}>
+      <span className="px-bar">
+        <span className="px-tools">{ic('M10 6l6 6-6 6')}{ic('M4 7h16M6 7v12h12V7M9 4h6')}{ic('M5 7h14l-1 12H6zM9 7V4h6v3')}{ic('M4 6h16v12H4zM4 7l8 6 8-6')}</span>
+        <span className="px-n">{(String(j).replace('d', '') % 5) + 1} מתוך 248</span>
       </span>
-      <strong className="pm-s">{m.subject}</strong>
+      <span className="px-subj"><strong>{m.subject}</strong><em>דואר נכנס ✕</em><i className="px-lab">{m.cat}</i></span>
+      <span className="px-from">
+        <i>{m.from.split(' ').map((w) => w[0]).join('')}</i>
+        <span className="px-who"><b>{m.from}</b><small>אל: מערכת התיבה ▾</small></span>
+        <span className="px-meta"><time>{m.time}</time><span className="px-star">{m.unread ? '★' : '☆'}</span>{ic('M10 8L5 12l5 4M5 12h9a5 5 0 015 5')}</span>
+      </span>
       <p>{m.text}</p>
-      <span className="pm-l">{m.cat}</span>
+      <span className="px-act"><span>{ic('M10 8L5 12l5 4M5 12h9a5 5 0 015 5')}השבה</span><span>{ic('M14 8l5 4-5 4M19 12h-9a5 5 0 00-5 5')}העברה</span></span>
     </a>
   );
   return (
