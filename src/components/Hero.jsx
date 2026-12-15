@@ -7,7 +7,6 @@ import { openFlash } from './FlashPanel.jsx';
 
 const B = import.meta.env.BASE_URL;
 import { V3 } from '../lib/version.js';
-import { CatNav } from './icons.jsx';
 // The hero is the designer's artwork (2576×1449). Live parts are hotspots in % of that image.
 const W = 2576, H = 1449;
 const A = (x, y, w, h) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%` });
@@ -177,10 +176,9 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       <HeroPhone />
       {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
       <i className="hero-band" aria-hidden="true" style={A(0, 0, 2576, 462)} />
-      <img className="hero-ov" src={`${B}img/n-logo.webp?v=5`} alt="" aria-hidden="true" draggable="false" style={V3 ? A(2160, 62, 360, 117) : A(2140, 90, 270, 88)} />
-      {V3 ? <div className="v3-top" style={A(40, 34, 2060, 140)}><CatNav className="v3-nav" /></div>
-        : <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2452, 93, 88, 82)} />}
-      <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={V3 ? A(2160, 62, 360, 117) : A(2140, 90, 270, 88)} />
+      {!V3 && <img className="hero-ov" src={`${B}img/n-logo.webp?v=5`} alt="" aria-hidden="true" draggable="false" style={A(2140, 90, 270, 88)} />}
+      {!V3 && <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2452, 93, 88, 82)} />}
+      {!V3 && <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(2140, 90, 270, 88)} />}
 
       <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>
         <button className={'dw-d' + (pop === 'zm' ? ' on' : '')} onClick={open('zm')} aria-expanded={pop === 'zm'} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, לכל זמני היום`}>

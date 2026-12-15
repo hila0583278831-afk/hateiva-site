@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES } from '../data/content.js';
 import { fmt, usePlayer } from '../lib/player.jsx';
 import { Burger, CatNav, Close, Mag, Pause, Play } from './icons.jsx';
@@ -6,7 +6,17 @@ import { V3 } from '../lib/version.js';
 
 const B = import.meta.env.BASE_URL;
 
-export function StickyHeader({ show, onSearch, onMenu, day }) {
+// version 3: on desktop the bar floats from the very top (no hero logo/menu)
+function useWide() {
+  const q = typeof window !== 'undefined' ? window.matchMedia('(min-width: 761px)') : null;
+  const [w, setW] = useState(!!q?.matches);
+  useEffect(() => { if (!q) return; const f = () => setW(q.matches); q.addEventListener('change', f); return () => q.removeEventListener('change', f); }, []);
+  return w;
+}
+
+export function StickyHeader({ show: stuck, onSearch, onMenu, day }) {
+  const wide = useWide();
+  const show = stuck || (V3 && wide);
   return (
     <div className={'sticky' + (show ? ' show' : '')} aria-hidden={!show} inert={!show ? '' : undefined}>
       <div className="sticky-in">
