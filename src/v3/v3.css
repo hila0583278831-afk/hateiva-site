@@ -829,3 +829,12 @@ html.v3 .hero-desk{margin-top:-.3vw}
 html.v3 .b2 .arc-nav{left:calc(max(0px,(100% - 1240px) / 2) + 40px);gap:10px}
 html.v3 #shorts .hd .lk{margin-inline-end:110px}
 }
+/* 12-16 rails: inside vod / torah / galleries, centred, width fits the side margin */
+html.v3 #vod,html.v3 #torah,html.v3 #galleries{position:relative}
+.ad-rails2{position:absolute;inset:0;pointer-events:none;z-index:3;--rw:clamp(96px,calc((100vw - 1240px) / 2 - 44px),160px)}
+.ad-rails2 .rail{position:absolute;top:50%;transform:translateY(-50%);width:var(--rw)!important;height:min(calc(var(--rw) * 3.75),calc(100% - 64px))!important;pointer-events:auto;border-radius:14px;overflow:hidden}
+.ad-rails2 .rail.r{right:calc((100% - 1240px) / 4 - var(--rw) / 2)}
+.ad-rails2 .rail.l{left:calc((100% - 1240px) / 4 - var(--rw) / 2)}
+.ad-rails2 .ad-cr.rail .ad-tx{padding:12px}
+@media (max-width:1700px){.ad-rails2 .ad-cr.rail .ad-tx b{font-size:14px}.ad-rails2 .ad-cr.rail .ad-tx p{font-size:11px}}
+@media (max-width:1499px){.ad-rails2{display:none}}

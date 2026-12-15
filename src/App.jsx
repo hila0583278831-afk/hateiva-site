@@ -101,7 +101,7 @@ export default function App() {
           </main>
         </>
       )}
-      {V3 && route !== '/accessibility' && <AdRails show={stuck} onClick={() => setLead('ad')} />}
+      {V3 && route !== '/accessibility' && <AdRails onClick={() => setLead('ad')} />}
       <Footer />
       <MenuDrawer open={drawer} onClose={() => setDrawer(false)} onSearch={() => setSearch(true)} day={day} />
       {search && <SearchModal onClose={() => setSearch(false)} />}
