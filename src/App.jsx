@@ -95,7 +95,7 @@ export default function App() {
             <S.GallerySection />
             <S.KidsSection />
             {V3 && <AdBand tone="cream" slot="w3" onClick={() => setLead('ad')} />}
-            <S.RecipesSection />
+            {!V3 && <S.RecipesSection />}
             <S.EventsSection />
             <S.ClosingRow onContact={() => setLead('ad')} />
           </main>

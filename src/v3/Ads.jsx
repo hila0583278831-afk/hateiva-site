@@ -52,7 +52,7 @@ export function AdBox({ onClick }) {
   return <Creative ad={ADS.box} className="box" onClick={onClick} />;
 }
 
-const RAIL_ZONES = ['vod', 'torah', 'recipes'];
+const RAIL_ZONES = ['vod', 'torah', 'galleries'];
 // two skyscrapers in the side margins on wide screens, shown after the hero
 export function AdRails({ show, onClick }) {
   const [wide, setWide] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(min-width:1640px)').matches);

@@ -867,6 +867,7 @@ export function GallerySection() {
       <div className="in">
         <Hd title="גלריות" more="לכל הגלריות" href="#galleries" />
         {V3 ? (
+          <div className="ga3w">
           <div className="ga3">
             <a className="ga3-lead" href="#galleries" onClick={open(0)}>
               <span className="ga3-img" style={bg(G[0].pics[0], false)} />
@@ -891,6 +892,17 @@ export function GallerySection() {
                 </a>
               ))}
             </div>
+          </div>
+          <aside className="ga3-rc" aria-label="סודות מהמטבח">
+            <div className="rc-hd"><b>סודות מהמטבח</b><small>מתכונים חדשים השבוע</small></div>
+            {C.RECIPES.filter((r) => r.tag !== 'חנוכה').slice(0, 4).map((r, k) => (
+              <a key={k} className="rc-row" href="#recipes">
+                <span className="rc-th" style={bg(r.image, false)} />
+                <span className="rc-tx"><small>{r.tag}</small><b>{r.title}</b><em>{r.total} · {r.views} צפיות</em></span>
+              </a>
+            ))}
+            <a className="rc-all" href="#recipes">לכל המתכונים<i><Chev /></i></a>
+          </aside>
           </div>
         ) : (
         <div className="gg2">
