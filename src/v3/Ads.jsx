@@ -52,6 +52,7 @@ export function AdBox({ onClick }) {
   return <Creative ad={ADS.box} className="box" onClick={onClick} />;
 }
 
+const RAIL_ZONES = ['vod', 'torah', 'recipes'];
 // two skyscrapers in the side margins on wide screens, shown after the hero
 export function AdRails({ show, onClick }) {
   const [wide, setWide] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(min-width:1640px)').matches);
@@ -59,9 +60,22 @@ export function AdRails({ show, onClick }) {
     const m = matchMedia('(min-width:1640px)'); const f = () => setWide(m.matches);
     m.addEventListener('change', f); return () => m.removeEventListener('change', f);
   }, []);
+  // only beside selected sections (Hila: not across the whole site)
+  const [inZone, setInZone] = useState(false);
+  useEffect(() => {
+    if (!wide) return;
+    let raf = 0;
+    const check = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const mid = innerHeight / 2;
+      setInZone(RAIL_ZONES.some((id) => { const el = document.getElementById(id); if (!el) return false; const r = el.getBoundingClientRect(); return r.top < mid + innerHeight * 0.15 && r.bottom > mid - innerHeight * 0.15; }));
+    }); };
+    addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', check); removeEventListener('resize', check); };
+  }, [wide]);
   if (!wide) return null;
+  const vis = show && inZone;
   return (
-    <div className={'ad-rails' + (show ? ' on' : '')} aria-hidden={!show}>
+    <div className={'ad-rails' + (vis ? ' on' : '')} aria-hidden={!vis}>
       <Creative ad={ADS.r1} className="rail r" onClick={onClick} />
       <Creative ad={ADS.r2} className="rail l" onClick={onClick} />
     </div>
