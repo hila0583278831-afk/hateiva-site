@@ -807,3 +807,20 @@ html.v3 .bub3-parasha .b3t small:before{background:#E5322D}
 .rv3-dc small{margin-top:auto;font:500 12px var(--f-ui);color:rgba(255,255,255,.55)}
 @media (max-width:1200px){.rv3-body{grid-template-columns:1fr 1fr}.rv3-body>.rv3-list{grid-column:1/-1;order:-1}.rv3-body>.rv3-lh{order:-2}}
 @media (max-width:760px){.rv3-body{grid-template-columns:1fr}.rv3-done{grid-template-rows:none}}
+/* 12-16: bigger header, wider today strip, hero content higher */
+@media (min-width:981px){
+html.v3 .sticky-in{padding-top:12px!important;padding-bottom:12px!important;gap:34px}
+html.v3 .sticky-logo img{height:50px!important}
+html.v3 .sticky-in .v3-sticky{gap:6px}
+html.v3 .sticky-in .v3-sticky a{width:72px;font-size:14px;gap:5px}
+html.v3 .v3-sticky i{width:44px;height:44px;border-radius:14px 14px 14px 5px}
+html.v3 .v3-sticky svg{width:22px;height:22px}
+html.v3 .sticky-in .v3-today{flex:1 1 auto;max-width:860px;padding:6px;border-radius:16px}
+html.v3 .sticky-in .v3-today>button,html.v3 .sticky-in .v3-today>a{flex:1 1 0;justify-content:center;padding:8px 16px}
+.v3-today b{font-size:16px}
+.v3-today small{font-size:12.5px}
+.v3-today .vt-w b{font-size:18px}
+.v3-today svg{width:21px;height:21px}
+html.v3 .sticky-in>.sticky-btn{width:56px;height:56px}
+html.v3 .hero-desk{margin-top:-2vw}
+}
