@@ -83,7 +83,7 @@ export default function App() {
             {!V3 && <BoxScene />}{/* v3: hidden for now (Hila 12-15), keep for later */}
             {/* <BrandReel /> hidden for now at Hila's request */}
             {!V3 && <S.NewsSection />}
-            <S.StatsSection />
+            {!V3 && <S.StatsSection />}{/* v3: hidden, kept for a future landing page (Hila 12-15) */}
             <S.ShortsSection />
             <S.VodSection />
             <S.PodcastsSection />
