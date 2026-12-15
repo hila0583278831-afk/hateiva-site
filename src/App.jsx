@@ -1,4 +1,5 @@
 import { V3 } from './lib/version.js';
+import { AdBand, AdBox, AdRails } from './v3/Ads.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Hero from './components/Hero.jsx';
 import MobileHero from './components/MobileHero.jsx';
@@ -78,6 +79,7 @@ export default function App() {
           <div ref={heroEnd} aria-hidden="true" />
           <main id="main" className="rest">
             <S.SearchSection />
+            {V3 && <AdBand tone="light" onClick={() => setLead('ad')} />}
             {!V3 && <BoxScene />}{/* v3: hidden for now (Hila 12-15), keep for later */}
             {/* <BrandReel /> hidden for now at Hila's request */}
             {!V3 && <S.NewsSection />}
@@ -86,17 +88,20 @@ export default function App() {
             <S.VodSection />
             <S.PodcastsSection />
             <S.TorahSection day={day} />
-            {V3 && <S.RavSection onAsk={() => setLead('rav')} />}
+            {V3 && <S.RavSection onAsk={() => setLead('rav')} aside={<AdBox onClick={() => setLead('ad')} />} />}
+            {V3 && <AdBand tone="night" onClick={() => setLead('ad')} />}
             <S.BoardSection onPost={() => setLead('post')} />
             <S.MusicSection />
             <S.GallerySection />
             <S.KidsSection />
+            {V3 && <AdBand tone="cream" onClick={() => setLead('ad')} />}
             <S.RecipesSection />
             <S.EventsSection />
             <S.ClosingRow onContact={() => setLead('ad')} />
           </main>
         </>
       )}
+      {V3 && route !== '/accessibility' && <AdRails show={stuck} onClick={() => setLead('ad')} />}
       <Footer />
       <MenuDrawer open={drawer} onClose={() => setDrawer(false)} onSearch={() => setSearch(true)} day={day} />
       {search && <SearchModal onClose={() => setSearch(false)} />}

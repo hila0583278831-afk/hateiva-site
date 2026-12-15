@@ -365,7 +365,7 @@ export function TorahSection({ day }) {
 }
 
 /* ---------- v3: Ask the Rav (Q&A by topic) ---------- */
-export function RavSection({ onAsk }) {
+export function RavSection({ onAsk, aside }) {
   const [topic, setTopic] = useState('הכל');
   const [q, setQ] = useState('');
   const [openI, setOpenI] = useState(0);
@@ -390,6 +390,7 @@ export function RavSection({ onAsk }) {
             ))}
           </div>
         </div>
+        <div className={'rv-body' + (aside ? ' has-aside' : '')}>
         <div className="rv-list">
           {list.length === 0 && <p className="rv-none">לא נמצאו שאלות. <button onClick={onAsk}>שלחו את השאלה לרב</button></p>}
           {list.map((x, i) => (
@@ -400,6 +401,8 @@ export function RavSection({ onAsk }) {
               <div className="rv-a"><div><p>{x.a}</p><small>{x.rav} · {x.ago} · {x.views} צפיות</small></div></div>
             </div>
           ))}
+        </div>
+        {aside && <div className="rv-aside">{aside}</div>}
         </div>
         <p className="rv-note">התשובות כאן הן כלליות. לשאלה מעשית יש לפנות לרב.</p>
       </div>
