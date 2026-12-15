@@ -32,7 +32,7 @@ export const STORIES = [
 // version 3 main stories (client: Chanukah is over). Placeholder images until the new ones arrive.
 const TIMG = (n) => `${import.meta.env.BASE_URL}img/t-${n}.webp?v=2`;
 export const STORIES_V3 = [
-  { kicker: 'הכתבה הראשית', title: 'גמר "קול צעיר": שנים עשר זמרים, במה אחת וקהל של אלפים', excerpt: 'לילה של ניגונים, מקהלה שהרעידה את האולם וזוכה אחד שאף אחד לא ציפה לו. כל הרגעים מהגמר הגדול.', image: IMG.music, time: 'לפני שעה' },
+  { kicker: 'הכתבה הראשית', title: 'נציגי יהדות התורה בבית הרב לנדאו: התייעצות לקראת ההכרעות הקרובות', excerpt: 'חברי הכנסת הגיעו לביתו של הרב, הניחו לפניו את הסוגיות הבוערות וקיבלו הדרכה לימים הקרובים.', image: `${import.meta.env.BASE_URL}img/story-landau.webp`, time: 'היום' },
   { kicker: 'תורה', title: 'הונחה אבן הפינה לכולל "אור התורה": מאות השתתפו במעמד', excerpt: 'בניין של ארבע קומות ובית מדרש ל-300 לומדים.', image: TIMG(1), time: 'לפני 3 שעות' },
   { kicker: 'קהילה', title: 'מהמשחקייה המוזנחת להיכל פאר: הרב הראשי של רוסיה חנך בית חב"ד לסטודנטים במוסקבה', excerpt: 'אולם תפילה, ספרייה תורנית ואולם אירועים במקום חלל של 50 מ"ר.', image: IMG.books, time: 'לפני שבוע', href: 'https://www.bhol.co.il/news/1746900', source: 'בחדרי חרדים' },
   { kicker: 'מאחורי הקלעים', title: 'ככה נראה האולפן החדש של התיבה מבפנים', excerpt: 'סיור בין המיקרופונים.', image: IMG.studio, time: 'הבוקר' },
