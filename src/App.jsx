@@ -88,7 +88,7 @@ export default function App() {
             <S.VodSection />
             <S.PodcastsSection />
             <S.TorahSection day={day} />
-            {V3 && <S.RavSection onAsk={() => setLead('rav')} aside={<AdBox onClick={() => setLead('ad')} />} />}
+            {V3 && <S.RavSection onAsk={() => setLead('rav')} />}
             {V3 && <AdBand tone="night" slot="w2" onClick={() => setLead('ad')} />}
             <S.BoardSection onPost={() => setLead('post')} />
             <S.MusicSection />
