@@ -3,6 +3,7 @@ import { CATEGORIES, SHIURIM } from '../data/content.js';
 import { fmt, usePlayer } from '../lib/player.jsx';
 import { Burger, CatNav, Close, Mag, Pause, Play } from './icons.jsx';
 import { V3 } from '../lib/version.js';
+import { useRegions } from '../lib/weather.js';
 
 const B = import.meta.env.BASE_URL;
 
@@ -34,27 +35,63 @@ export function StickyHeader({ show: stuck, onSearch, onMenu, day, weather }) {
   );
 }
 
-// v3: date + next zman, weather and today's shiur live in the floating header (client: the right column felt stuck)
+// v3: date + next zman, weather and today's shiur live in the floating header (client: the right column felt stuck).
+// Each part opens its own panel, like the old right column cards: zmanim, weather by region, today's shiurim.
 function TodayStrip({ day, weather }) {
   const [i, setI] = useState(0);
+  const [pop, setPop] = useState(null);
+  const ref = useRef(null);
+  const regions = useRegions(pop === 'wx');
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setI((x) => (x + 1) % SHIURIM.length), 4200); return () => clearInterval(t);
   }, []);
+  useEffect(() => {
+    if (!pop) return;
+    const down = (e) => { if (ref.current && !ref.current.contains(e.target)) setPop(null); };
+    const key = (e) => e.key === 'Escape' && setPop(null);
+    document.addEventListener('pointerdown', down); document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key); };
+  }, [pop]);
+  const tog = (k) => () => setPop((p) => (p === k ? null : k));
   const s = SHIURIM[i];
+  const zm = [
+    { n: `הזמן הקרוב: ${day.next.n}`, t: day.next.t, hl: true },
+    ...(day.chanukahCandle ? [{ n: day.chanukahCandle, t: day.sunset, hl: true }] : []),
+    ...day.zmanim,
+    { n: 'כניסת שבת', t: day.candles }, { n: 'צאת השבת', t: day.havdalah },
+    { n: 'פרשת השבוע', t: day.parasha }, ...(day.daf ? [{ n: 'דף יומי', t: day.daf }] : []),
+  ].filter((r) => r.t);
   return (
-    <div className="v3-today" aria-label="היום בתיבה">
-      <a href="#torah" className="vt-d" aria-label={`יום ${day.weekday} ${day.hebDayMonth}, ${day.next.n} ${day.next.t}`}>
-        <b>{day.hebDayMonth}</b><small>{day.next.n} {day.next.t}</small>
-      </a>
-      {weather && <a href="#torah" className="vt-w" aria-label={`מזג האוויר ב${weather.city}: ${weather.now}`}>
+    <div className={'v3-today' + (pop ? ' open' : '')} ref={ref} aria-label="היום בתיבה">
+      <button className={'vt-d' + (pop === 'zm' ? ' on' : '')} onClick={tog('zm')} aria-expanded={pop === 'zm'} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, לכל זמני היום`}>
+        <b>{day.hebDayMonth}</b><small>{day.next.n} {day.next.t}</small><i className="vt-c" aria-hidden="true" />
+      </button>
+      {weather && <button className={'vt-w' + (pop === 'wx' ? ' on' : '')} onClick={tog('wx')} aria-expanded={pop === 'wx'} aria-label={`מזג האוויר ב${weather.city}: ${weather.now}, למזג האוויר בכל הארץ`}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
-        <b>{weather.now}</b><small>{weather.city}</small>
-      </a>}
-      <a href="#torah" className="vt-s" aria-label={`שיעורי היום: ${s.name}, ${s.rav}, ${s.time}`}>
+        <b>{weather.now}</b><small>{weather.city}</small><i className="vt-c" aria-hidden="true" />
+      </button>}
+      <button className={'vt-s' + (pop === 'sh' ? ' on' : '')} onClick={tog('sh')} aria-expanded={pop === 'sh'} aria-label={`שיעורי היום: ${s.name}, ${s.rav}, ${s.time}. לכל השיעורים`}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z" /></svg>
-        <span key={i}><b>{s.name}</b><small>{s.rav} · {s.time}</small></span>
-      </a>
+        <span key={i}><b>{s.name}</b><small>{s.rav} · {s.time}</small></span><i className="vt-c" aria-hidden="true" />
+      </button>
+
+      <div className={'vt-panel' + (pop ? ' on' : '')} role="region" aria-hidden={!pop}>
+        {pop === 'zm' && <>
+          <h4>יום {day.weekday}, {day.hebDate}</h4>
+          <div className="vt-rows">{zm.map((r, k) => <div className={'r' + (r.hl ? ' hl' : '')} key={k} style={{ '--i': k }}><span>{r.n}</span><b>{r.t}</b></div>)}</div>
+        </>}
+        {pop === 'wx' && <>
+          <h4>מזג האוויר בארץ</h4>
+          <div className="vt-reg">{regions.map((r, k) => <div key={r.n} style={{ '--i': k }}><span>{r.n}</span><b>{r.t}</b><small>{r.d}</small></div>)}</div>
+          <h5>התחזית ב{weather.city}</h5>
+          <div className="vt-rows">{weather.rows.map((r, k) => <div className="r" key={k} style={{ '--i': k + 8 }}><span>{r.n}</span><b>{r.t}</b></div>)}</div>
+        </>}
+        {pop === 'sh' && <>
+          <h4>שיעורי היום</h4>
+          <div className="vt-rows">{SHIURIM.map((x, k) => <a className="r" href="#torah" key={k} style={{ '--i': k }} onClick={() => setPop(null)}><span>{x.name} · {x.rav}</span><b>{x.time}</b></a>)}</div>
+        </>}
+      </div>
     </div>
   );
 }
