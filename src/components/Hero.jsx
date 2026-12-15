@@ -195,12 +195,12 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       {V3 ? (
         <section className="hl3" style={A(540, 838, 1968, 570)} aria-label="הכתבה הראשית"
           onMouseEnter={() => pauseStory(true)} onMouseLeave={() => pauseStory(false)} onFocus={() => pauseStory(true)} onBlur={() => pauseStory(false)}>
-          <a href="#news" className="hl3-main" key={story} style={{ backgroundImage: `url('${s.image}')` }}>
+          <a href={s.href || '#news'} {...(s.href ? { target: '_blank', rel: 'noopener' } : {})} className="hl3-main" key={story} style={{ backgroundImage: `url('${s.image}')` }}>
             <span className="hl3-tx" aria-live="polite">
               <em>{s.kicker}</em>
               <b>{s.title}</b>
               <span>{s.excerpt}</span>
-              <small><i>לקריאת הכתבה ‹</i>{s.time}</small>
+              <small><i>לקריאת הכתבה ‹</i>{s.time}{s.source && <> · מקור: {s.source}</>}</small>
             </span>
           </a>
           <div className="hl3-side">

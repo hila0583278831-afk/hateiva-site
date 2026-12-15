@@ -553,8 +553,48 @@ export function TorahSection({ day }) {
 export function RavSection({ onAsk, aside }) {
   const [topic, setTopic] = useState('הכל');
   const [q, setQ] = useState('');
-  const [openI, setOpenI] = useState(0);
-  const list = C.RAV_QA.filter((x) => (topic === 'הכל' || x.topic === topic) && (!q || (x.q + x.a).includes(q.trim())));
+  const [openI, setOpenI] = useState(V3 ? -1 : 0);
+  const tile = V3 && C.RAV_TILES.find((t) => t.t === topic);
+  const list = C.RAV_QA.filter((x) => (topic === 'הכל' || x.topic === topic || (tile && tile.match.includes(x.topic))) && (!q || (x.q + x.a).includes(q.trim()))).slice(0, V3 ? 6 : 99);
+  const tcount = (t) => C.RAV_QA.filter((x) => t.match.includes(x.topic)).length;
+  if (V3) return (
+    <section className="blk rv rv3" id="rav" aria-label="שאל את הרב">
+      <div className="in">
+        <div className="rv3-top">
+          <h2 className="hb">שאל את הרב</h2>
+          <p>שאלות ותשובות מבית ההוראה של התיבה, לפי נושאים</p>
+          <label className="rv-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setOpenI(0); }} placeholder="חיפוש שאלה" aria-label="חיפוש בשאלות ותשובות" /></label>
+          <button className="rv-ask" onClick={onAsk}>שליחת שאלה לרב<i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></i></button>
+        </div>
+        <div className="rv3-tiles" role="tablist" aria-label="נושאים">
+          {C.RAV_TILES.map((t) => (
+            <button key={t.t} role="tab" aria-selected={topic === t.t} className={'rv3-tile' + (topic === t.t ? ' on' : '')} onClick={() => { setTopic(topic === t.t ? 'הכל' : t.t); setOpenI(0); }}>
+              <span className="rv3-img" style={{ backgroundImage: `url('${t.image}')` }} />
+              <span className="rv3-tx"><b>{t.t}</b><small>{t.sub}</small></span>
+              <em>{tcount(t)}</em>
+            </button>
+          ))}
+        </div>
+        <div className={'rv-body' + (aside ? ' has-aside' : '')}>
+          <div className="rv-list">
+            <div className="rv3-lh"><b>{topic === 'הכל' ? 'שאלות אחרונות' : topic}</b>{topic !== 'הכל' && <button onClick={() => setTopic('הכל')}>כל הנושאים ✕</button>}<a href="#rav">לכל השאלות ‹</a></div>
+            {list.length === 0 && <p className="rv-none">לא נמצאו שאלות. <button onClick={onAsk}>שלחו את השאלה לרב</button></p>}
+            {list.map((x, i) => (
+              <div key={x.q} className={'rv-item' + (openI === i ? ' on' : '')}>
+                <button className="rv-q" onClick={() => setOpenI(openI === i ? -1 : i)} aria-expanded={openI === i}>
+                  <span className="rv-tag">{x.topic}</span><b>{x.q}</b><i aria-hidden="true" />
+                </button>
+                <div className="rv-a"><div><p>{x.a}</p><small>{x.rav} · {x.ago} · {x.views} צפיות</small></div></div>
+              </div>
+            ))}
+          </div>
+          {aside && <div className="rv-aside">{aside}</div>}
+        </div>
+        <p className="rv-note">התשובות כאן הן כלליות. לשאלה מעשית יש לפנות לרב.</p>
+      </div>
+    </section>
+  );
   const count = (t) => (t === 'הכל' ? C.RAV_QA.length : C.RAV_QA.filter((x) => x.topic === t).length);
   return (
     <section className="blk rv" id="rav" aria-label="שאל את הרב">
