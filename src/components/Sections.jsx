@@ -141,6 +141,22 @@ function ShortsViewer({ start, onClose }) {
   );
 }
 
+// v3: compact row of 7 shorts (Hila: much narrower, show more below)
+const SHORTS_V3_IMG = { 1: `${import.meta.env.BASE_URL}img/p-story.webp` };
+function ShortsRow({ onOpen }) {
+  return (
+    <div className="in"><div className="shr">
+      {C.SHORTS.slice(0, 7).map((s, i) => (
+        <button key={i} className="shr-c" onClick={() => onOpen(i)} aria-label={`${s.title}, ${s.dur}`} data-reveal style={{ '--d': i * 0.05 + 's' }}>
+          <span className="shr-img" style={bg(SHORTS_V3_IMG[i] || s.image)} />
+          <span className="shr-play" aria-hidden="true"><Play /></span>
+          <span className="shr-cap"><b>{s.title}</b><em>{s.dur}</em></span>
+        </button>
+      ))}
+    </div></div>
+  );
+}
+
 function ShortsArc({ onOpen }) {
   const stage = useRef(null);
   const cards = useRef([]);
@@ -223,7 +239,7 @@ export function ShortsSection() {
       <div className="in">
         <Hd title="Shorts" more="עוד שורטס" href="#shorts" />
       </div>
-      <ShortsArc onOpen={setOpen} />
+      {V3 ? <ShortsRow onOpen={setOpen} /> : <ShortsArc onOpen={setOpen} />}
       {open != null && <ShortsViewer start={open} onClose={() => setOpen(null)} />}
     </section>
   );
