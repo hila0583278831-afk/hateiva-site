@@ -895,12 +895,7 @@ export function GallerySection() {
           </div>
           <aside className="ga3-rc" aria-label="סודות מהמטבח">
             <div className="rc-hd"><b>סודות מהמטבח</b><small>מתכונים חדשים השבוע</small></div>
-            {C.RECIPES.filter((r) => r.tag !== 'חנוכה').slice(0, 4).map((r, k) => (
-              <a key={k} className="rc-row" href="#recipes">
-                <span className="rc-th" style={bg(r.image, false)} />
-                <span className="rc-tx"><small>{r.tag}</small><b>{r.title}</b><em>{r.total} · {r.views} צפיות</em></span>
-              </a>
-            ))}
+            <RecipeRail />
             <a className="rc-all" href="#recipes">לכל המתכונים<i><Chev /></i></a>
           </aside>
           </div>
@@ -1234,5 +1229,38 @@ function PublicMail() {
       </div>
       <ul className="sr-only">{M.map((m, i) => <li key={i}><a href="#public">{m.subject}, מאת {m.from}</a></li>)}</ul>
     </section>
+  );
+}
+
+/* v3: recipes teaser rail inside the galleries block (slow vertical scroll) */
+const RC_LEVELS = ['', 'קל', 'בינוני', 'מאתגר'];
+function RecipeRail() {
+  const [liked, setLiked] = useLocalStorage('teiva-rc-likes', {});
+  const R = C.RECIPES.filter((r) => r.tag !== 'חנוכה');
+  const row = (r, k, dup) => {
+    const id = r.title;
+    const on = !!liked[id];
+    return (
+      <a key={(dup ? 'd' : '') + k} className="rc-row" href="#recipes" tabIndex={dup ? -1 : undefined} aria-hidden={dup || undefined}>
+        <span className="rc-th" style={bg(r.image, false)}>
+          <button className={'rc-like' + (on ? ' on' : '')} aria-label={on ? 'הסרה מהמועדפים' : 'אהבתי'} aria-pressed={on} tabIndex={dup ? -1 : undefined}
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLiked({ ...liked, [id]: !on }); }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></svg>
+          </button>
+        </span>
+        <span className="rc-tx">
+          <small>{r.tag}</small><b>{r.title}</b>
+          <span className="rc-meta">
+            <em className="rc-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>הכנה {r.prep}</em>
+            <em className="rc-lvl" title={`רמת קושי: ${RC_LEVELS[r.level]}`}><i className={r.level >= 1 ? 'f' : ''} /><i className={r.level >= 2 ? 'f' : ''} /><i className={r.level >= 3 ? 'f' : ''} />{RC_LEVELS[r.level]}</em>
+          </span>
+        </span>
+      </a>
+    );
+  };
+  return (
+    <div className="rc-view">
+      <div className="rc-track">{R.map((r, k) => row(r, k))}{R.map((r, k) => row(r, k, true))}</div>
+    </div>
   );
 }
