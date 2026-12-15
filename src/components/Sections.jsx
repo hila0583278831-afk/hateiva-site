@@ -749,6 +749,43 @@ export function MusicSection() {
   const on = p.isOn(key);
   const pos = p.isCurrent(key) ? p.pos : (t === 0 ? 84 : 0);
   const pick = (j) => { setT(j); p.toggle(item(j)); };
+  if (V3) return (
+    <section className="blk b6 mu3" id="music" aria-label="תיבת הנגינה">
+      <div className="in mu3-in">
+        <div className="mu3-hd">
+          <h2>תיבת הנגינה</h2>
+          <p>קטעי אולפן וניגונים לשבת, במקום אחד.</p>
+          <div className="mu3-links">
+            <a href="#music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>מוזיקה</a>
+            <a href="#vod"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M10 9l5 3-5 3z" /></svg>קליפים</a>
+          </div>
+        </div>
+        <div className={'mu3-pl' + (on ? ' on' : '')}>
+          <div className="mu3-now">
+            <div className="cv img" style={bg(C.IMG.music)}>{on && <span className="cv-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>}</div>
+            <div className="si">
+              <small>{on ? 'עכשיו מתנגן' : 'מוכן לניגון'}</small>
+              <h3>{tr.title}</h3><p>{tr.artist}</p>
+              <div className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={pos} aria-valuemin={0} aria-valuemax={tr.len}><i style={{ width: `${(pos / tr.len) * 100}%` }} /></div>
+              <div className="tm"><span>{fmt(pos)}</span><span>{fmt(tr.len)}</span></div>
+            </div>
+            <div className="mu3-ctl">
+              <button className="dp-s" onClick={() => pick((t + 1) % C.TRACKS.length)} aria-label="הניגון הבא"><Prev /></button>
+              <button className="dp" onClick={() => p.toggle(item(t))} aria-label={on ? 'השהיה' : 'נגן'}>{on ? <Pause /> : <Play />}</button>
+              <button className="dp-s" onClick={() => pick((t + C.TRACKS.length - 1) % C.TRACKS.length)} aria-label="הניגון הקודם"><Next /></button>
+            </div>
+          </div>
+          <div className="mu3-tl" role="list">
+            {C.TRACKS.map((x, j) => (
+              <button key={j} role="listitem" className={j === t ? 'on' : ''} onClick={() => pick(j)} aria-label={`השמעת ${x.title}`}>
+                <b>{x.n}</b><span>{x.title}</span><em>{fmt(x.len)}</em>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
   return (
     <section className="blk b6" id="music" aria-label="תיבת הנגינה">
       <div className="in">
