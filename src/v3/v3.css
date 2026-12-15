@@ -736,3 +736,41 @@ html.v3 .ad-band{padding:18px 40px}
 html.v3 #events{padding-top:40px!important;padding-bottom:44px!important}
 html.v3 #events .hd h2.hb{font-size:52px!important;line-height:1!important}
 html.v3 #events .ev2-hd{margin-bottom:18px}
+
+/* v3 events: landscape cards + full Hebrew date calendar */
+html.v3 .ev2-c{width:460px;height:270px}
+html.v3 .ev2-c:before{background:linear-gradient(270deg,rgba(5,10,40,.05) 10%,rgba(5,10,40,.55) 55%,rgba(5,10,40,.9))}
+html.v3 .ev2-go{display:none}
+html.v3 .ev2-tail{display:none}
+html.v3 .ev2-tx{right:auto;left:22px;bottom:22px;width:58%;text-align:left;align-items:flex-end}
+html.v3 .ev2-tx b{font-size:24px;text-align:end;width:100%}
+html.v3 .ev2-tx span{font-size:13px;text-align:end}
+html.v3 .ev2-tag{top:18px;left:18px;font-size:13px;padding:5px 12px}
+.ev3-cal{top:18px!important;right:18px!important;width:96px!important;padding-bottom:8px!important}
+.ev3-cal small{font-size:13px!important;padding:9px 0 6px!important}
+.ev3-cal b{font:700 24px/1.1 var(--f-head)!important;padding:8px 4px 2px!important;letter-spacing:0}
+.ev3-cal em{display:block;font:600 12px var(--f-ui);font-style:normal;color:#8a96c4}
+@media (max-width:600px){html.v3 .ev2-c{width:320px;height:230px}html.v3 .ev2-tx{width:62%}html.v3 .ev2-tx b{font-size:20px}}
+
+/* v3 hero Torah shortcuts: two-line cards (icon, label, sub, arrow) */
+html.v3 .bub3{justify-content:flex-start;gap:1cqw;padding:0 1.1cqw 0 .9cqw;border-radius:2.2cqw;background:rgba(255,255,255,.94);border:.08cqw solid rgba(10,31,122,.08);box-shadow:0 .9cqw 2.2cqw rgba(10,31,122,.18);transition:transform .25s,box-shadow .25s}
+html.v3 .bub3>i{width:3.6cqw;height:3.6cqw;border-radius:50%;background:#FF6130;display:grid;place-items:center;box-shadow:0 .4cqw 1cqw rgba(255,97,48,.35)}
+html.v3 .bub3>i svg{width:2cqw;height:2cqw;stroke:#fff;stroke-width:2.6}
+html.v3 .bub3-rav>i{background:#254DED;box-shadow:0 .4cqw 1cqw rgba(37,77,237,.35)}
+html.v3 .bub3 .b3t{display:flex;flex-direction:column;gap:.25cqw;min-width:0;flex:1;opacity:1;transform:none;color:inherit}
+html.v3 .bub3 .b3t b{font:700 1.55cqw/1.05 var(--f-head);color:#0A1F7A;white-space:nowrap}
+html.v3 .bub3 .b3t small{font:500 .95cqw/1.1 var(--f-ui);color:#5a6aa8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v3 .bub3 .b3go{flex:none;width:2.3cqw;height:2.3cqw;border-radius:50%;background:#F4EFE6;display:grid;place-items:center;opacity:1;transform:none;transition:background .25s,transform .25s}
+html.v3 .bub3 .b3go svg{width:1.2cqw;height:1.2cqw;fill:none;stroke:#0A1F7A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+html.v3 .bub3:hover{transform:translateY(-.3cqw);box-shadow:0 1.4cqw 3cqw rgba(10,31,122,.25);border-color:rgba(255,97,48,.5)}
+html.v3 .bub3:hover .b3go{background:#FF6130;transform:translateX(-.3cqw)}
+html.v3 .bub3:hover .b3go svg{stroke:#fff}
+html.v3 #torah-q{scroll-margin-top:140px}
+html.v3 .bub3 .b3t b{font-size:1.35cqw}html.v3 .bub3 .b3t{padding-inline-end:.4cqw}
+.ev3-cal{direction:rtl}html.v3 #events .hd{margin-bottom:8px}html.v3 #events .ev2-t{padding-top:22px;padding-bottom:22px}
+
+/* v3 header: full-width strip attached to the top, no floating shadow (Hila) */
+html.v3 .sticky-in{max-width:none!important;width:100%;margin:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid rgba(10,31,122,.08)!important;padding:8px max(24px,calc((100% - 1600px)/2))!important;gap:28px}
+html.v3 .sticky-in .v3-sticky a{width:64px}
+@media (max-width:760px){html.v3 .sticky-in{padding:6px 12px!important;gap:10px}}
+html.v3 .sticky-in{background:#fff!important}

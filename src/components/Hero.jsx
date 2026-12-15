@@ -22,6 +22,7 @@ const CH = V3 ? [{ id: 4, name: 'תיבת הסיפורים', program: 'סיפו�
 const BX = V3 ? [285, 909, 1533, 2157] : [545, 1009, 1473, 1937];
 const BUBBLES = [[545, 'בית ההוראה', 'rav', 'שאלו את הרב'], [1009, 'פרשת השבוע', 'parasha', 'שיעורים ודברי תורה'], [1473, 'דף יומי', 'daf', 'בשמע ובווידאו'], [1937, 'הלכה יומית', 'halacha', 'הלכה אחת בכל יום']].map((b, i) => [BX[i], ...b.slice(1)]);
 // new labels painted over the artwork's bubbles (the artwork says "שיעורי היום" in all three)
+const BUB3_SUB = { rav: 'שאלות ותשובות', parasha: 'דברי תורה ושיעורים', daf: 'שיעור יומי קצר', halacha: 'הלכה אחת ביום' };
 const BUB_ICON = {
   rav: <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" /><path d="M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V29" /><circle cx="24" cy="34.5" r="1.2" /></svg>,
   parasha: <svg viewBox="0 0 48 48"><path d="M10 8h24a5 5 0 0 1 5 5v27H15a5 5 0 0 1-5-5z" /><path d="M10 35a5 5 0 0 1 5-5h24M16 15h16M16 21h12" /><circle cx="10" cy="8" r="3" /><circle cx="39" cy="40" r="3" /></svg>,
@@ -269,8 +270,8 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       })}
 
       {BUBBLES.map(([x, t, k, sub], i) => (
-        V3 ? <a key={i} className="bub3" href={k === 'rav' ? '#rav' : '#torah'} aria-label={`${t}, ${sub}`} style={A(x + 47, 1232, 340, 82)}>
-          <i aria-hidden="true">{BUB_ICON[k]}</i><b>{k === 'rav' ? 'שאל את הרב' : t}</b><span aria-hidden="true">‹</span>
+        V3 ? <a key={i} className={'bub3 bub3-' + k} href={k === 'rav' ? '#rav' : '#torah-q'} aria-label={`${k === 'rav' ? 'שאל את הרב' : t}, ${sub}`} style={A(x - 3, 1226, 440, 96)}>
+          <i aria-hidden="true">{BUB_ICON[k]}</i><span className="b3t"><b>{k === 'rav' ? 'שאל את הרב' : t}</b><small>{BUB3_SUB[k]}</small></span><span className="b3go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></span>
         </a> : <button key={i} className="hit bub" onClick={open(k)} aria-expanded={pop === k} aria-label={`${t}, ${sub}`} style={A(x, 1222, 434, 128)}>
           <span className="bub-in" aria-hidden="true"><b>{t}<small>{sub}</small></b><i>{BUB_ICON[k]}</i></span>
         </button>

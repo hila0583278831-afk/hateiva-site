@@ -52,12 +52,13 @@ export function AdBox({ onClick }) {
   return <Creative ad={ADS.box} className="box" onClick={onClick} />;
 }
 
-const RAIL_ZONES = ['vod', 'torah', 'galleries'];
+// only sections with calm side margins; rails show only while the section covers the whole rail height
+const RAIL_ZONES = ['vod', 'torah'];
 // two skyscrapers in the side margins on wide screens, shown after the hero
 export function AdRails({ show, onClick }) {
-  const [wide, setWide] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(min-width:1640px)').matches);
+  const [wide, setWide] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(min-width:1760px)').matches);
   useEffect(() => {
-    const m = matchMedia('(min-width:1640px)'); const f = () => setWide(m.matches);
+    const m = matchMedia('(min-width:1760px)'); const f = () => setWide(m.matches);
     m.addEventListener('change', f); return () => m.removeEventListener('change', f);
   }, []);
   // only beside selected sections (Hila: not across the whole site)
@@ -67,7 +68,8 @@ export function AdRails({ show, onClick }) {
     let raf = 0;
     const check = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
       const mid = innerHeight / 2;
-      setInZone(RAIL_ZONES.some((id) => { const el = document.getElementById(id); if (!el) return false; const r = el.getBoundingClientRect(); return r.top < mid + innerHeight * 0.15 && r.bottom > mid - innerHeight * 0.15; }));
+      const top = mid - 260 - 24, bot = mid + 340 + 24;
+      setInZone(RAIL_ZONES.some((id) => { const el = document.getElementById(id); if (!el) return false; const r = el.getBoundingClientRect(); return r.top <= top && r.bottom >= bot; }));
     }); };
     addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
     return () => { cancelAnimationFrame(raf); removeEventListener('scroll', check); removeEventListener('resize', check); };

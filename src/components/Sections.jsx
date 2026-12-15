@@ -512,7 +512,7 @@ function TorahV3({ day }) {
             <span className="tv3-ft"><em>{T.feature.kicker}</em><b>{T.feature.title}</b><span>{T.feature.text}</span></span>
           </a>
         </div>
-        <div className="tv3-q">
+        <div className="tv3-q" id="torah-q">
           {quick.map((q) => (
             <a key={q.k} href={q.href || '#torah'} data-reveal><small>{q.k}</small><b>{q.t}</b><span>{q.s}</span><i aria-hidden="true">‹</i></a>
           ))}
@@ -1009,7 +1009,7 @@ export function EventsSection() {
         </div>
       </div>
       <div className="ev2-t" ref={track}>
-        {(V3 ? C.EVENTS.map((e) => (e.tag === 'חנוכה' ? { ...e, title: 'כינוס תורני לבני הישיבות', place: 'היכל התורה', time: '19:30', tag: 'כינוס', image: C.IMG.books } : e)) : C.EVENTS).map((e, i) => (
+        {(V3 ? C.EVENTS_V3 : C.EVENTS).map((e, i) => (
           <a key={i} className="ev2-c" href="#events" data-reveal style={{ '--c': e.color, '--d': i * 0.06 + 's' }}>
             <span className="ev2-box">
               <span className="ev2-img img" style={bg(e.image)} />
@@ -1017,7 +1017,11 @@ export function EventsSection() {
               <span className="ev2-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></span>
               <span className="ev2-tx"><b>{e.title}</b><span>{e.place} · {e.time} · {e.city} <i>›</i></span></span>
             </span>
-            <span className="ev2-cal" aria-hidden="true"><i className="r1" /><i className="r2" /><small>{e.m}</small><b>{e.d}</b></span>
+            {V3 ? (
+              <span className="ev2-cal ev3-cal" aria-hidden="true"><i className="r1" /><i className="r2" /><small>{e.dow}</small><b>{e.heb}</b><em>{e.civ}</em></span>
+            ) : (
+              <span className="ev2-cal" aria-hidden="true"><i className="r1" /><i className="r2" /><small>{e.m}</small><b>{e.d}</b></span>
+            )}
             <span className="ev2-tail" aria-hidden="true" />
           </a>
         ))}

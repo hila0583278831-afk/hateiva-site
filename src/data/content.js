@@ -263,6 +263,16 @@ export const EVENTS = [
   { d: '15', m: 'טבת', title: 'כנס הורים: חינוך בבית', place: 'מרכז הקהילה', time: '20:30', city: 'אלעד', tag: 'כנס', image: IMG.jerusalem, color: '#0FA3B1' },
 ];
 
+// v3 events: full Hebrew date + small civil date (5 Tevet 5787 = 15.12.2026)
+export const EVENTS_V3 = [
+  { dow: 'יום ב׳', heb: 'י״א טבת', civ: '21.12.2026', title: 'כינוס תורני לבני הישיבות', place: 'היכל התורה', time: '19:30', city: 'ירושלים', tag: 'כינוס', image: IMG.books, color: '#254DED' },
+  { dow: 'יום ד׳', heb: 'י״ג טבת', civ: '23.12.2026', title: 'שיעור פתוח בפרשת השבוע', place: 'בית המדרש המרכזי', time: '21:00', city: 'בני ברק', tag: 'שיעור', image: `${import.meta.env.BASE_URL}img/v-book.webp`, color: '#0A1F7A' },
+  { dow: 'יום ה׳', heb: 'י״ד טבת', civ: '24.12.2026', title: 'יריד ספרים שנתי', place: 'כיכר העיר', time: '10:00-22:00', city: 'אשדוד', tag: 'יריד', image: IMG.market, color: '#18A957' },
+  { dow: 'יום ב׳', heb: 'י״ח טבת', civ: '28.12.2026', title: 'ערב חיזוק לבני נוער', place: 'אולם הישיבה', time: '19:30', city: 'בית שמש', tag: 'חיזוק', image: IMG.jerusalem, color: '#FF6130' },
+  { dow: 'יום ד׳', heb: 'כ׳ טבת', civ: '30.12.2026', title: 'ערב ניגונים קהילתי', place: 'היכל התרבות', time: '20:00', city: 'מודיעין עילית', tag: 'מוזיקה', image: IMG.music, color: '#7B4DFF' },
+  { dow: 'יום ב׳', heb: 'כ״ה טבת', civ: '4.1.2027', title: 'כנס הורים: חינוך בבית', place: 'מרכז הקהילה', time: '20:30', city: 'אלעד', tag: 'כנס', image: IMG.shabbat, color: '#0FA3B1' },
+];
+
 export const JOBS = [
   { d: '01', title: 'רכז/ת קהילה', place: 'משרה מלאה, צוות נעים', city: 'ירושלים' },
   { d: '02', title: 'מנהל/ת חשבונות', place: 'חצי משרה, גמיש', city: 'בני ברק' },
