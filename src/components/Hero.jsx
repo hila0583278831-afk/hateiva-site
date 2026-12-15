@@ -22,6 +22,13 @@ const CH = V3 ? [{ id: 4, name: 'תיבת הסיפורים', program: 'סיפו�
 const BX = V3 ? [285, 909, 1533, 2157] : [545, 1009, 1473, 1937];
 const BUBBLES = [[545, 'בית ההוראה', 'rav', 'שאלו את הרב'], [1009, 'פרשת השבוע', 'parasha', 'שיעורים ודברי תורה'], [1473, 'דף יומי', 'daf', 'בשמע ובווידאו'], [1937, 'הלכה יומית', 'halacha', 'הלכה אחת בכל יום']].map((b, i) => [BX[i], ...b.slice(1)]);
 // new labels painted over the artwork's bubbles (the artwork says "שיעורי היום" in all three)
+// live lines for the hero Torah shortcuts: [badge, one-line teaser, full preview]
+const B3LIVE = (day) => ({
+  rav: ['לפני 4 דק׳', 'שכחתי להדליק את הפלטה לפני שבת. מה עושים?', 'שאלה חדשה: שכחתי להדליק את הפלטה לפני שבת. מה אפשר לעשות כדי לאכול חם? התשובה המלאה באזור שאל את הרב.'],
+  parasha: ['משודר עכשיו', `פרשת ${day?.parasha || 'השבוע'} · הרב כהן`, `שיעור חי בפרשת ${day?.parasha || 'השבוע'} עם הרב כהן, בשידור עכשיו בקול התורה.`],
+  daf: ['היום', `${day?.daf || 'הדף היומי'} · 12 דק׳`, `הדף היומי: ${day?.daf || 'הדף של היום'}. שיעור קצר של 12 דקות, בשמע ובווידאו.`],
+  halacha: ['תקציר', 'נטילת ידיים: שופכים פעמיים על כל יד', 'נטילת ידיים לסעודה: שופכים מכלי פעמיים על כל יד, ומברכים "על נטילת ידיים" לפני הניגוב.'],
+});
 const BUB3_SUB = { rav: 'שאלות ותשובות', parasha: 'דברי תורה ושיעורים', daf: 'שיעור יומי קצר', halacha: 'הלכה אחת ביום' };
 const BUB_ICON = {
   rav: <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" /><path d="M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V29" /><circle cx="24" cy="34.5" r="1.2" /></svg>,
@@ -270,8 +277,8 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       })}
 
       {BUBBLES.map(([x, t, k, sub], i) => (
-        V3 ? <a key={i} className={'bub3 bub3-' + k} href={k === 'rav' ? '#rav' : '#torah-q'} aria-label={`${k === 'rav' ? 'שאל את הרב' : t}, ${sub}`} style={A(x - 3, 1226, 440, 96)}>
-          <i aria-hidden="true">{BUB_ICON[k]}</i><span className="b3t"><b>{k === 'rav' ? 'שאל את הרב' : t}</b><small>{BUB3_SUB[k]}</small></span><span className="b3go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></span>
+        V3 ? <a key={i} className={'bub3 bub3-' + k} href={k === 'rav' ? '#rav' : '#torah-q'} aria-label={`${k === 'rav' ? 'שאל את הרב' : t}: ${B3LIVE(day)[k][2]}`} style={A(x - 3, 1226, 440, 96)}>
+          <i aria-hidden="true">{BUB_ICON[k]}</i><span className="b3t"><b>{k === 'rav' ? 'שאל את הרב' : t}<em className={'b3live' + (k === 'parasha' ? ' on' : '')}>{B3LIVE(day)[k][0]}</em></b><small>{B3LIVE(day)[k][1]}</small></span><span className="b3pop" aria-hidden="true"><em>{B3LIVE(day)[k][0]}</em>{B3LIVE(day)[k][2]}</span><span className="b3go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></span>
         </a> : <button key={i} className="hit bub" onClick={open(k)} aria-expanded={pop === k} aria-label={`${t}, ${sub}`} style={A(x, 1222, 434, 128)}>
           <span className="bub-in" aria-hidden="true"><b>{t}<small>{sub}</small></b><i>{BUB_ICON[k]}</i></span>
         </button>
