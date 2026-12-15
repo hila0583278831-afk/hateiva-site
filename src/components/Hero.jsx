@@ -12,10 +12,15 @@ const STORIES = V3 ? STORIES_V3 : STORIES_V1;
 const W = 2576, H = 1449;
 const A = (x, y, w, h) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%` });
 
-const CARDS = [[545, 828], [1164, 1461], [1785, 2084]];
+const CARDS_V1 = [[545, 828], [1164, 1461], [1785, 2084]];
+// version 3: four channels (kids channel added on the left), spread wider; the layer is scaled .72 so they still fit
+const CARDS = V3 ? [[210, 500], [834, 1117], [1458, 1755], [2082, 2381]] : CARDS_V1;
 // presenters are their own cut-out images so filters that blur photos only touch them; card, titles and buttons are live layers
-const PRES = [[545, 536, 585, 417], [1165, 504, 585, 460], [1785, 506, 586, 460]];
-const BUBBLES = [[545, 'בית ההוראה', 'rav', 'שאלו את הרב'], [1009, 'פרשת השבוע', 'parasha', 'שיעורים ודברי תורה'], [1473, 'דף יומי', 'daf', 'בשמע ובווידאו'], [1937, 'הלכה יומית', 'halacha', 'הלכה אחת בכל יום']];
+const PRES = V3 ? [[282, 512, 440, 330], [834, 536, 585, 417], [1459, 504, 585, 460], [2082, 506, 586, 460]] : [[545, 536, 585, 417], [1165, 504, 585, 460], [1785, 506, 586, 460]];
+const CH = V3 ? [{ id: 4, name: 'תיבת הסיפורים', program: 'סיפור לפני השינה: הרועה הקטן', img: 'pres-kids' }, ...CHANNELS.map((c, i) => ({ ...c, img: `pres-${i + 1}` }))]
+  : CHANNELS.map((c, i) => ({ ...c, img: `pres-${i + 1}` }));
+const BX = V3 ? [285, 909, 1533, 2157] : [545, 1009, 1473, 1937];
+const BUBBLES = [[545, 'בית ההוראה', 'rav', 'שאלו את הרב'], [1009, 'פרשת השבוע', 'parasha', 'שיעורים ודברי תורה'], [1473, 'דף יומי', 'daf', 'בשמע ובווידאו'], [1937, 'הלכה יומית', 'halacha', 'הלכה אחת בכל יום']].map((b, i) => [BX[i], ...b.slice(1)]);
 // new labels painted over the artwork's bubbles (the artwork says "שיעורי היום" in all three)
 const BUB_ICON = {
   rav: <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" /><path d="M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V29" /><circle cx="24" cy="34.5" r="1.2" /></svg>,
@@ -28,7 +33,7 @@ const BUB_ICON = {
 const MID_S = V3 ? 0.72 : 0.86, MID_X = 1460;
 const MID_UP = V3 ? 585 : 90;
 const mid = ([x, y, w]) => [MID_X + (x - MID_X) * MID_S, H + (y - H) * MID_S - MID_UP, w];
-const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: mid([545, 610, 520]), shiur: [2078, 846, 480], parasha: mid([1009, 640, 520]), daf: mid([1473, 640, 520]), halacha: mid([1937, 640, 520]) };
+const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: mid([BX[0], 610, 520]), shiur: [2078, 846, 480], parasha: mid([BX[1], 640, 520]), daf: mid([BX[2], 640, 520]), halacha: mid([BX[3], 640, 520]) };
 
 export function useStoryRotation(len, ms = 7000) {
   const [i, setI] = useState(0);
@@ -247,12 +252,12 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       <ShiurCard on={pop === 'shiur'} onOpen={open('shiur')} style={A(2372, 626, 186, 200)} />
 
       <div className="hero-mid">
-      {CHANNELS.map((c, i) => {
+      {CH.map((c, i) => {
         const [cx, circ] = CARDS[i];
         const key = 'ch' + c.id; const on = player.isOn(key);
         return [
           <i key={'c' + i} className="chc" aria-hidden="true" style={A(cx, 740, 585, 393)} />,
-          <img key={'p' + i} className="chp" src={`${B}img/pres-${i + 1}.webp?v=1`} alt="" aria-hidden="true" draggable="false" style={A(...PRES[i])} />,
+          <img key={'p' + i} className="chp" src={`${B}img/${c.img}.webp?v=1`} alt="" aria-hidden="true" draggable="false" style={A(...PRES[i])} />,
           <div key={'t' + i} className="ch-t" aria-hidden="true" style={V3 ? A(cx, 880, 585, 185) : A(cx, 935, 585, 185)}><b>{c.name}</b><span>לכל שידורי הערוץ ‹</span></div>,
           <a key={'l' + i} className="lnk" href="#vod" aria-label={`${c.name}, לכל שידורי הערוץ`} style={A(cx, 740, 585, 393)} />,
           <button key={'b' + i} className={'pbtn' + (on ? ' on' : '')} aria-pressed={on} aria-label={`${on ? 'השהיית' : 'השמעת'} ${c.name}`}
