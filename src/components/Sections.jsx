@@ -1009,7 +1009,7 @@ export function EventsSection() {
         </div>
       </div>
       <div className="ev2-t" ref={track}>
-        {C.EVENTS.map((e, i) => (
+        {(V3 ? C.EVENTS.map((e) => (e.tag === 'חנוכה' ? { ...e, title: 'כינוס תורני לבני הישיבות', place: 'היכל התורה', time: '19:30', tag: 'כינוס', image: C.IMG.books } : e)) : C.EVENTS).map((e, i) => (
           <a key={i} className="ev2-c" href="#events" data-reveal style={{ '--c': e.color, '--d': i * 0.06 + 's' }}>
             <span className="ev2-box">
               <span className="ev2-img img" style={bg(e.image)} />

@@ -728,3 +728,11 @@ html.v3 .mu3d{padding:40px 0!important}
 @media (max-width:1200px){.rc-view{grid-column:1/-1;height:auto}.rc-track{animation:none;display:grid;grid-template-columns:repeat(2,1fr)}.rc-track>[aria-hidden]{display:none}}
 @media (max-width:700px){.rc-track{grid-template-columns:1fr}}
 .rc-view{flex:none!important;height:440px}
+
+/* v3: tighter spacing kids -> ad -> events (Hila: no empty areas) */
+html.v3 #kids{padding-bottom:36px!important}
+html.v3 #kids .kw-hero{height:clamp(260px,24vw,360px)}
+html.v3 .ad-band{padding:18px 40px}
+html.v3 #events{padding-top:40px!important;padding-bottom:44px!important}
+html.v3 #events .hd h2.hb{font-size:52px!important;line-height:1!important}
+html.v3 #events .ev2-hd{margin-bottom:18px}
