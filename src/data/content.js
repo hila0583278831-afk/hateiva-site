@@ -187,6 +187,29 @@ export const PUBLIC_ARTICLES = [
   ['קהילה', 'שכנים שמצאו דרך אחרת'], ['תרבות', 'הספר שכולם מדברים עליו'],
 ].map(([cat, title], i) => ({ cat, title, image: pick(i + 3), author: PUBLIC_AUTHORS[i % PUBLIC_AUTHORS.length], excerpt: PUBLIC_EXCERPTS[i], read: [4, 6, 3, 5, 3, 7, 4, 5][i] }));
 
+// v3 music player tabs (demo content)
+export const MUSIC_TABS = [
+  { id: 'music', label: 'מוזיקה', cover: 'g6', tracks: null },
+  { id: 'clips', label: 'קליפים', cover: 'g4', tracks: [
+    { n: '01', title: 'בדרך הביתה', artist: 'קליפ · הרכב האולפן', len: 245 },
+    { n: '02', title: 'הופעה חיה מהאולפן', artist: 'קליפ · מקהלת התיבה', len: 198 },
+    { n: '03', title: 'ניגון בהרים', artist: 'קליפ · תזמורת הקהילה', len: 276 },
+    { n: '04', title: 'מאחורי הקליפ', artist: 'קליפ · צוות התיבה', len: 312 },
+  ] },
+  { id: 'shabbat', label: 'ניגונים לשבת', cover: 'p-shabbat', tracks: [
+    { n: '01', title: 'לכה דודי', artist: 'מקהלת התיבה', len: 264 },
+    { n: '02', title: 'יה ריבון', artist: 'הרכב האולפן', len: 221 },
+    { n: '03', title: 'צמאה לך נפשי', artist: 'ניגון חסידי', len: 340 },
+    { n: '04', title: 'מזמור לדוד', artist: 'תזמורת הקהילה', len: 196 },
+  ] },
+  { id: 'studio', label: 'קטעי אולפן', cover: 'g5', tracks: [
+    { n: '01', title: 'סשן בוקר באולפן', artist: 'הרכב האולפן', len: 410 },
+    { n: '02', title: 'גרסה אקוסטית', artist: 'כינור ופסנתר', len: 233 },
+    { n: '03', title: 'חזרה לפני הופעה', artist: 'מקהלת התיבה', len: 380 },
+    { n: '04', title: 'אלתור ערב', artist: 'תזמורת הקהילה', len: 290 },
+  ] },
+];
+
 export const TRACKS = [
   { n: '01', title: 'הסינגל החדש', artist: 'הרכב האולפן', len: 222 },
   { n: '02', title: 'ניגון של שבת', artist: 'מקהלת התיבה', len: 255 },
@@ -205,7 +228,7 @@ const gimg = (n) => `${import.meta.env.BASE_URL}img/${n}.webp`;
 const GPOOL = ['g4', 'g7', 'v-book', 'g6', 'p-table', 'p-history', 'g8', 'p-shabbat', 'g2', 'p-story', 'v-cup', 'v-lamp'];
 const gpics = (first) => [first, ...GPOOL.filter((x) => x !== first)].slice(0, 8).map(gimg);
 export const GAL_V3 = [
-  { kicker: 'מסע מצולם', title: 'שקיעה בעיר העתיקה: מסע מצולם בין הסמטאות של ירושלים', text: 'אבני הכותל באור אחרון, חנויות שנסגרות ושקט שיורד על העיר. הצלם שלנו הלך מהשער ועד הכותל.', count: 86, time: 'היום', pics: gpics('g4') },
+  { kicker: 'מסע מצולם', title: 'שקיעה בעיר העתיקה: מסע מצולם בין הסמטאות של ירושלים', text: 'אבני הכותל באור אחרון, חנויות שנסגרות ושקט שיורד על העיר.\nהצלם שלנו הלך מהשער ועד הכותל.', count: 86, time: 'היום', pics: gpics('g4') },
   { kicker: 'לקראת שבת', title: 'יום שישי בשוק: ההכנות לשבת בעדשה', count: 42, time: 'אתמול', pics: gpics('g7') },
   { kicker: 'בית המדרש', title: 'ליל לימוד: תיעוד של לילה שלם בבית המדרש', count: 38, time: 'אתמול', pics: gpics('v-book') },
   { kicker: 'מאחורי הקלעים', title: 'באולפן עם ההרכב: כך נוצר הסינגל החדש', count: 24, time: 'יום ב׳', pics: gpics('g6') },

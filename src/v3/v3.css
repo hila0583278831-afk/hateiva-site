@@ -665,3 +665,18 @@ html.v3 .b7 .hd h2.hb{font-size:52px!important;line-height:1!important}
 @media (max-width:1100px){.ga3{grid-template-columns:1fr 1fr}.ga3-lead{grid-column:1/-1;grid-row:auto;min-height:440px}.ga3-list{grid-column:1/-1}}
 @media (max-width:700px){.ga3{grid-template-columns:1fr}.ga3-list{grid-template-columns:1fr 1fr}.ga3-tx b{font-size:24px}.ga3-strip i{height:48px}}
 html.v3 .b7 .hd{margin-bottom:24px!important}
+
+/* v3 music: original device player, smaller, with content tabs inside */
+html.v3 .mu3d{padding:40px 0!important}
+.mu3d .mu3-in{grid-template-columns:minmax(260px,1fr) auto;gap:48px}
+.mu3d .mu3-hd .lk2{margin-top:4px}
+.mu3d .dev{zoom:.6;transform:rotate(-2deg)!important;justify-self:start}
+.mu3-tabs{display:flex;gap:10px;margin:0 0 20px;direction:rtl}
+.mu3-tabs button{flex:1;height:52px;border-radius:26px;border:2px solid #1b2250;background:#0b1236;color:#9db0ff;font:800 20px var(--f-ui);cursor:pointer;transition:.2s}
+.mu3-tabs button:hover{color:#fff;border-color:#254DED}
+.mu3-tabs button.on{background:#FF6130;border-color:#FF6130;color:#fff;box-shadow:0 0 22px rgba(255,97,48,.5)}
+.mu3d .sc1 .cv{background-size:cover;background-position:center}
+@media (max-width:1000px){.mu3d .mu3-in{grid-template-columns:1fr}.mu3d .dev{justify-self:center;zoom:.55}}
+@media (max-width:600px){.mu3d .dev{zoom:.5}}
+.ga3-tx p{white-space:pre-line}
+.mu3d .mu3-in{grid-template-columns:1fr 1fr}.mu3d .dev{justify-self:center}.mu3-tabs button{font-size:18px}

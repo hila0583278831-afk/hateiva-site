@@ -743,49 +743,68 @@ function Knob({ label, initial = 0 }) {
 export function MusicSection() {
   const p = usePlayer();
   const [t, setT] = useState(0);
-  const tr = C.TRACKS[t];
+  const [mt, setMt] = useState(0);
+  const tr = C.TRACKS[t] || C.TRACKS[0];
   const key = 'trk' + t;
   const item = (j) => ({ key: 'trk' + j, title: C.TRACKS[j].title, sub: C.TRACKS[j].artist, len: C.TRACKS[j].len, start: j === 0 ? 84 : 0 });
   const on = p.isOn(key);
   const pos = p.isCurrent(key) ? p.pos : (t === 0 ? 84 : 0);
   const pick = (j) => { setT(j); p.toggle(item(j)); };
-  if (V3) return (
-    <section className="blk b6 mu3" id="music" aria-label="תיבת הנגינה">
-      <div className="in mu3-in">
-        <div className="mu3-hd">
-          <h2>תיבת הנגינה</h2>
-          <p>קטעי אולפן וניגונים לשבת, במקום אחד.</p>
-          <div className="mu3-links">
-            <a href="#music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>מוזיקה</a>
-            <a href="#vod"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M10 9l5 3-5 3z" /></svg>קליפים</a>
+  if (V3) {
+    const tab = C.MUSIC_TABS[mt];
+    const TR = tab.tracks || C.TRACKS;
+    const r = TR[t] || TR[0];
+    const k3 = (j) => 'm3' + tab.id + j;
+    const it3 = (j) => ({ key: k3(j), title: TR[j].title, sub: TR[j].artist, len: TR[j].len, start: 0 });
+    const on3 = p.isOn(k3(t));
+    const pos3 = p.isCurrent(k3(t)) ? p.pos : (mt === 0 && t === 0 ? 84 : 0);
+    const pick3 = (j) => { setT(j); p.toggle(it3(j)); };
+    const cover = `${import.meta.env.BASE_URL}img/${tab.cover}.webp`;
+    return (
+      <section className="blk b6 mu3 mu3d" id="music" aria-label="תיבת הנגינה">
+        <div className="in mu3-in">
+          <div className="mu3-hd">
+            <h2>תיבת הנגינה</h2>
+            <p>מוזיקה, קליפים וניגונים לשבת, בנגן אחד.</p>
+            <a className="lk lk2" href="#music">לכל הנגינה<i><Chev /></i></a>
+          </div>
+          <div className={'dev' + (on3 ? ' on' : '')}>
+            <div className="scr">
+              <div className="mu3-tabs" role="tablist" aria-label="סוג תוכן">
+                {C.MUSIC_TABS.map((x, i) => <button key={x.id} role="tab" aria-selected={mt === i} className={mt === i ? 'on' : ''} onClick={() => { setMt(i); setT(0); }}>{x.label}</button>)}
+              </div>
+              <div className="sc1">
+                <div className="cv img" style={bg(cover)}>{on3 && <span className="cv-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>}</div>
+                <div className="si">
+                  <small>{on3 ? 'עכשיו מתנגן' : 'מוכן לניגון'} · {tab.label}</small>
+                  <h3>{r.title}</h3><p>{r.artist} · {fmt(r.len)}</p>
+                  <div className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={pos3} aria-valuemin={0} aria-valuemax={r.len}><i style={{ width: `${(pos3 / r.len) * 100}%` }} /></div>
+                  <div className="tm"><span>{fmt(pos3)}</span><span>{fmt(r.len)}</span></div>
+                </div>
+              </div>
+              <div className="tl" role="list">
+                {TR.map((x, j) => (
+                  <button key={j} role="listitem" className={j === t ? 'on' : ''} onClick={() => pick3(j)} aria-label={`השמעת ${x.title}`}>
+                    <b>{x.n}</b><span>{x.title}</span><em>{fmt(x.len)}</em>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="ctl">
+              <Knob label="בס" />
+              <Knob label="עוצמה" initial={40} />
+              <Knob label="גבוהים" initial={-30} />
+              <div className="dp-row">
+                <button className="dp-s" onClick={() => pick3((t + 1) % TR.length)} aria-label="הבא"><Prev /></button>
+                <button className="dp" onClick={() => p.toggle(it3(t))} aria-label={on3 ? 'השהיה' : 'נגן'}>{on3 ? <Pause /> : <Play />}</button>
+                <button className="dp-s" onClick={() => pick3((t + TR.length - 1) % TR.length)} aria-label="הקודם"><Next /></button>
+              </div>
+            </div>
           </div>
         </div>
-        <div className={'mu3-pl' + (on ? ' on' : '')}>
-          <div className="mu3-now">
-            <div className="cv img" style={bg(C.IMG.music)}>{on && <span className="cv-eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>}</div>
-            <div className="si">
-              <small>{on ? 'עכשיו מתנגן' : 'מוכן לניגון'}</small>
-              <h3>{tr.title}</h3><p>{tr.artist}</p>
-              <div className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={pos} aria-valuemin={0} aria-valuemax={tr.len}><i style={{ width: `${(pos / tr.len) * 100}%` }} /></div>
-              <div className="tm"><span>{fmt(pos)}</span><span>{fmt(tr.len)}</span></div>
-            </div>
-            <div className="mu3-ctl">
-              <button className="dp-s" onClick={() => pick((t + 1) % C.TRACKS.length)} aria-label="הניגון הבא"><Prev /></button>
-              <button className="dp" onClick={() => p.toggle(item(t))} aria-label={on ? 'השהיה' : 'נגן'}>{on ? <Pause /> : <Play />}</button>
-              <button className="dp-s" onClick={() => pick((t + C.TRACKS.length - 1) % C.TRACKS.length)} aria-label="הניגון הקודם"><Next /></button>
-            </div>
-          </div>
-          <div className="mu3-tl" role="list">
-            {C.TRACKS.map((x, j) => (
-              <button key={j} role="listitem" className={j === t ? 'on' : ''} onClick={() => pick(j)} aria-label={`השמעת ${x.title}`}>
-                <b>{x.n}</b><span>{x.title}</span><em>{fmt(x.len)}</em>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+      </section>
+    );
+  }
   return (
     <section className="blk b6" id="music" aria-label="תיבת הנגינה">
       <div className="in">
