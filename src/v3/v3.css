@@ -388,3 +388,10 @@ html.v3 .b2 .arc{position:relative}
 .v3x-tabs button.on .v3x-star{color:#FFB199}
 .v3x-g{animation:fadeUp .45s both}
 @media (max-width:760px){.v3x-tabs{margin:0 -18px 14px;padding:0 18px}.v3x-tabs button{height:40px;padding:0 14px;font-size:14px}}
+/* small cards fill exactly the big card's height, one gap everywhere */
+@media (min-width:1001px){
+  .v3x-g{gap:16px;align-items:stretch}
+  .v3x-side{gap:16px;grid-template-rows:1fr 1fr}
+  .v3c.big{aspect-ratio:16/10;height:auto;min-height:0}
+  .v3x-side .v3c{aspect-ratio:auto;height:100%;min-height:0}
+}
