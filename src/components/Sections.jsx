@@ -248,8 +248,48 @@ export function ShortsSection() {
 }
 
 /* ---------- VOD ---------- */
+function VodV3() {
+  const p = usePlayer();
+  const F = C.VOD_V3.featured;
+  const card = (v, i, big) => {
+    const key = 'vod3-' + i; const on = p.isOn(key);
+    const go = (e) => { e.preventDefault(); p.toggle({ key, title: v.title, sub: v.kind, len: v.sec }); };
+    return (
+      <a key={i} href="#vod" className={'v3c' + (big ? ' big' : '') + (on ? ' on' : '')} onClick={go} data-reveal style={{ '--d': i * 0.07 + 's' }} aria-label={`${on ? 'השהיית' : 'צפייה ב'}${v.title}, ${v.len}`}>
+        <span className="v3c-img" style={{ backgroundImage: `url(${v.image})` }} />
+        <span className="v3c-top"><span className="v3c-kind">{v.kind}</span><span className="v3c-len" dir="ltr">{v.len}</span></span>
+        <span className="v3c-tx">
+          <small>{v.sub}</small>
+          <b>{v.title}</b>
+          {big && <span className="v3c-p">{v.text}</span>}
+          {big && <span className="v3c-eps" aria-hidden="true">{Array.from({ length: v.eps }, (_, k) => <i key={k} className={k < v.ep - 1 ? 'done' : k === v.ep - 1 ? 'now' : ''} />)}<em>פרק {v.ep} מתוך {v.eps}</em></span>}
+        </span>
+        <span className="vx-notch" aria-hidden="true"><i className="c1" /><i className="c2" />
+          <span className="vx-btn"><i>{on ? <Pause /> : <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>}</i></span>
+        </span>
+      </a>
+    );
+  };
+  return (
+    <section className="blk vx v3x" id="vod" aria-label="VOD">
+      <div className="in">
+        <div className="v3x-hd" data-reveal>
+          <span className="vx-badge" aria-hidden="true"><i /><b>VOD</b></span>
+          <h2 className="v3x-t">צפייה <em>מתי שנוח לכם</em></h2>
+          <a className="lk" href="#vod">לכל התכנים<i><Chev /></i></a>
+        </div>
+        <div className="v3x-g">
+          {card(F, 0, true)}
+          <div className="v3x-side">{C.VOD_V3.list.map((v, i) => card(v, i + 1, false))}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function VodSection() {
   const p = usePlayer();
+  if (V3) return <VodV3 />;
   return (
     <section className="blk vx" id="vod" aria-label="VOD">
       <div className="in">
