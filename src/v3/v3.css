@@ -824,3 +824,8 @@ html.v3 .sticky-in .v3-today>button,html.v3 .sticky-in .v3-today>a{flex:1 1 0;ju
 html.v3 .sticky-in>.sticky-btn{width:56px;height:56px}
 html.v3 .hero-desk{margin-top:-2vw}
 }
+/* shorts: arrows sit at the content edge, "more" button moves aside so they never overlap */
+@media (min-width:761px){
+html.v3 .b2 .arc-nav{left:calc(max(0px,(100% - 1240px) / 2) + 40px);gap:10px}
+html.v3 #shorts .hd .lk{margin-inline-end:110px}
+}
