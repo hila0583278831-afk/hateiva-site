@@ -464,3 +464,31 @@ html.v3 .tv3{padding:46px 0 50px}
 .tv3-q i{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:700 22px var(--f-ui);font-style:normal;color:#FF6130}
 @media (max-width:1100px){.tv3-g{grid-template-columns:1fr 1fr}.tv3-feat{display:none}}
 @media (max-width:760px){.tv3-hd{flex-wrap:wrap}.tv3-t{font-size:32px}.tv3-s{display:none}.tv3-g{grid-template-columns:1fr}.tv3-lead{min-height:340px}.tv3-lt b{font-size:24px}.tv3-q{grid-template-columns:1fr 1fr}}
+
+/* ---------- v3 board: compact featured strip (full board kept for an inner page) ---------- */
+html.v3 .ck3{padding-top:56px;padding-bottom:60px}
+html.v3 .ck3 .hd{margin-bottom:22px}
+html.v3 .ck3 .hd h2.hb{font-size:52px!important;line-height:1!important}
+html.v3 .ck3 .ck-tabs{margin:0 0 30px;gap:10px}
+html.v3 .ck3 .ck-tabs button{height:38px;padding:0 14px;font-size:15px}
+html.v3 .ck3 .ck-tabs em{font-size:12px;min-width:21px;height:21px}
+html.v3 .ck3 .ck-g{grid-template-columns:.82fr repeat(5,1fr);gap:20px 18px;align-items:stretch}
+html.v3 .ck3 .ck-n{padding:10px 10px 12px}
+html.v3 .ck3 .ck-n .im{aspect-ratio:4/3}
+html.v3 .ck3 .ck-cat{margin-top:8px;font-size:12px}
+html.v3 .ck3 .ck-n h3{font-size:17px;line-height:1.2}
+html.v3 .ck3 .ck-n p{font-size:13px;margin:4px 0 10px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+html.v3 .ck3 .ck-n .ft{padding-left:34px}
+html.v3 .ck3 .ck-n .pr{font-size:18px}
+html.v3 .ck3 .ck-n .lc{font-size:12px}
+html.v3 .ck3 .ck-wa{width:30px;height:30px;left:10px;bottom:10px}
+html.v3 .ck3 .ck-wa svg{width:16px;height:16px}
+html.v3 .ck3 .ck-b{top:16px;font-size:12px;padding:3px 9px}
+html.v3 .ck3 .ck-cta{padding:22px 16px;gap:8px;outline-offset:-8px}
+html.v3 .ck3 .ck-cta h3{font-size:22px;line-height:1.15}
+html.v3 .ck3 .ck-cta p{font-size:14px;margin:0 0 4px;-webkit-line-clamp:unset;display:block}
+html.v3 .ck3 .ck-cta .btnW{height:40px;padding:0 16px;font-size:15px}
+@media (max-width:1200px){html.v3 .ck3 .ck-g{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){html.v3 .ck3 .ck-g{grid-template-columns:repeat(2,1fr)}html.v3 .ck3 .hd h2.hb{font-size:36px!important}}
+html.v3 .ck3 .ck-n .pr{white-space:nowrap}html.v3 .ck3 .ck-n .lc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v3 .ck3 .ck-n .ft{gap:8px}html.v3 .ck3 .ck-n .pr{font-size:17px}

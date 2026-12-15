@@ -600,10 +600,12 @@ const PINS = ['#FF6130', '#254DED', '#18C45A', '#FF6130', '#E83FB8'];
 export function BoardSection({ onPost }) {
   const [cat, setCat] = useState('הכל');
   const count = (c) => (c === 'הכל' ? C.CLASSIFIEDS.length : C.CLASSIFIEDS.filter((n) => n.cat === c).length);
-  const list = C.CLASSIFIEDS.map((n, i) => ({ ...n, i })).filter((n) => cat === 'הכל' || n.cat === cat).slice(0, 7);
+  let list = C.CLASSIFIEDS.map((n, i) => ({ ...n, i })).filter((n) => cat === 'הכל' || n.cat === cat);
+  if (V3) list = [...list.filter((n) => n.badge), ...list.filter((n) => !n.badge)].slice(0, 5).map((n) => (n.cat === 'דרושים' ? { ...n, image: `${import.meta.env.BASE_URL}img/g7.webp` } : n)).map((n) => (/img\/g[13]\.webp/.test(n.image) ? { ...n, image: `${import.meta.env.BASE_URL}img/${/g1/.test(n.image) ? 'p-shabbat' : 'g8'}.webp` } : n));
+  else list = list.slice(0, 7);
   return (
     <>
-      <section className="blk b5 cork" id="board" aria-label="פרסמתי ומכרתי">
+      <section className={'blk b5 cork' + (V3 ? ' ck3' : '')} id="board" aria-label="פרסמתי ומכרתי">
         <div className="in">
           <Hd title="פרסמתי ומכרתי" more="לכל המודעות" href="#board" />
           <div className="ck-tabs" role="tablist" aria-label="סינון מודעות">
@@ -614,7 +616,7 @@ export function BoardSection({ onPost }) {
           <div className="ck-g">
             <div className="ck-n ck-cta" style={{ '--r': '-2deg', '--pin': '#FF6130' }}>
               <i className="pin" aria-hidden="true" />
-              <h3>יש לכם מה למכור?</h3><p>מודעה בחינם, ובדקה אחת היא על הלוח.</p>
+              <h3>יש לכם מה למכור?</h3><p>{V3 ? 'מודעה בחינם, בדקה אחת.' : 'מודעה בחינם, ובדקה אחת היא על הלוח.'}</p>
               <button className="btnW" onClick={onPost}>פרסמו מודעה</button>
             </div>
             {list.map((n, k) => (
