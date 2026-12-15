@@ -838,3 +838,12 @@ html.v3 #vod,html.v3 #torah,html.v3 #galleries{position:relative}
 .ad-rails2 .ad-cr.rail .ad-tx{padding:12px}
 @media (max-width:1700px){.ad-rails2 .ad-cr.rail .ad-tx b{font-size:14px}.ad-rails2 .ad-cr.rail .ad-tx p{font-size:11px}}
 @media (max-width:1499px){.ad-rails2{display:none}}
+/* 12-16 leaderboard bands edge to edge (Hila, like Hidabroot / Ice) */
+@media (min-width:761px){
+html.v3 .ad-band{padding:0}
+html.v3 .ad-cr.wide{width:100%;aspect-ratio:auto;height:clamp(190px,13vw,270px);border-radius:0;box-shadow:none}
+html.v3 .ad-cr.wide:hover{transform:none;box-shadow:none}
+html.v3 .ad-cr.wide::after{background:linear-gradient(270deg,var(--c) 0%,var(--c) calc(max(0px,(100% - 1240px) / 2) + 520px),transparent calc(max(0px,(100% - 1240px) / 2) + 900px))}
+html.v3 .ad-cr.wide .ad-tx{width:auto;padding:0;inset-inline-start:calc(max(0px,(100% - 1240px) / 2) + 40px);max-width:620px}
+html.v3 .ad-cr.wide .ad-tag{inset-inline-end:calc(max(0px,(100% - 1240px) / 2) + 40px);top:16px}
+}

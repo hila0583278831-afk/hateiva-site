@@ -54,7 +54,7 @@ export function AdBox({ onClick }) {
 }
 
 // rails live inside selected sections (Hila: only some areas), centred on the section, sized to the free side margin
-const RAIL_ZONES = ['vod', 'torah', 'galleries'];
+const RAIL_ZONES = ['shorts', 'vod', 'torah', 'galleries'];
 export function AdRails({ onClick }) {
   const [wide, setWide] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(min-width:1500px)').matches);
   const [hosts, setHosts] = useState([]);
