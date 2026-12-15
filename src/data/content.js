@@ -200,6 +200,19 @@ export const GALLERIES = [
   { title: 'שולחן שבת', count: 42, image: IMG.shabbat },
 ];
 
+// v3 galleries as photo stories (each gallery belongs to an article). Demo content.
+const gimg = (n) => `${import.meta.env.BASE_URL}img/${n}.webp`;
+const GPOOL = ['g4', 'g7', 'v-book', 'g6', 'p-table', 'p-history', 'g8', 'p-shabbat', 'g2', 'p-story', 'v-cup', 'v-lamp'];
+const gpics = (first) => [first, ...GPOOL.filter((x) => x !== first)].slice(0, 8).map(gimg);
+export const GAL_V3 = [
+  { kicker: 'מסע מצולם', title: 'שקיעה בעיר העתיקה: מסע מצולם בין הסמטאות של ירושלים', text: 'אבני הכותל באור אחרון, חנויות שנסגרות ושקט שיורד על העיר. הצלם שלנו הלך מהשער ועד הכותל.', count: 86, time: 'היום', pics: gpics('g4') },
+  { kicker: 'לקראת שבת', title: 'יום שישי בשוק: ההכנות לשבת בעדשה', count: 42, time: 'אתמול', pics: gpics('g7') },
+  { kicker: 'בית המדרש', title: 'ליל לימוד: תיעוד של לילה שלם בבית המדרש', count: 38, time: 'אתמול', pics: gpics('v-book') },
+  { kicker: 'מאחורי הקלעים', title: 'באולפן עם ההרכב: כך נוצר הסינגל החדש', count: 24, time: 'יום ב׳', pics: gpics('g6') },
+  { kicker: 'שולחן שבת', title: 'עשרה רעיונות לעריכת שולחן שבת', count: 31, time: 'יום א׳', pics: gpics('p-table') },
+  { kicker: 'ארכיון', title: 'מכתבים מהעבר: אוצרות מהארכיון הקהילתי', count: 19, time: 'שבוע שעבר', pics: gpics('p-history') },
+];
+
 const kimg = (n) => `${import.meta.env.BASE_URL}img/kids-${n}.webp`;
 export const KIDS_BANNER = kimg('banner');
 export const KIDS = [

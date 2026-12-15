@@ -834,7 +834,10 @@ export function MusicSection() {
 /* ---------- galleries + lightbox ---------- */
 export function GallerySection() {
   const [lb, setLb] = useState(null); // {g, i}
-  const pics = (g) => [C.GALLERIES[g].image, ...Object.values(C.IMG).filter((x) => x !== C.GALLERIES[g].image)];
+  const G = V3 ? C.GAL_V3 : C.GALLERIES;
+  const pics = (g) => (V3 ? C.GAL_V3[g].pics : [C.GALLERIES[g].image, ...Object.values(C.IMG).filter((x) => x !== C.GALLERIES[g].image)]);
+  const open = (i, j = 0) => (e) => { e.preventDefault(); setLb({ g: i, i: j }); };
+  const Cam = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>;
   useEffect(() => {
     if (!lb) return;
     const k = (e) => { if (e.key === 'ArrowLeft') setLb((l) => ({ ...l, i: (l.i + 1) % 8 })); if (e.key === 'ArrowRight') setLb((l) => ({ ...l, i: (l.i + 7) % 8 })); };
@@ -844,6 +847,33 @@ export function GallerySection() {
     <section className="blk W b7" id="galleries" aria-label="גלריות">
       <div className="in">
         <Hd title="גלריות" more="לכל הגלריות" href="#galleries" />
+        {V3 ? (
+          <div className="ga3">
+            <a className="ga3-lead" href="#galleries" onClick={open(0)}>
+              <span className="ga3-img" style={bg(G[0].pics[0], false)} />
+              <span className="ga3-tx">
+                <em><Cam />{G[0].kicker} · {G[0].count} תמונות</em>
+                <b>{G[0].title}</b>
+                <p>{G[0].text}</p>
+              </span>
+              <span className="ga3-strip">{G[0].pics.slice(1, 5).map((u, j) => <i key={j} style={bg(u, false)} onClick={(e) => { e.stopPropagation(); open(0, j + 1)(e); }} />)}<i className="more">+{G[0].count - 4}</i></span>
+            </a>
+            {G.slice(1, 3).map((g, k) => (
+              <a key={k} className="ga3-mid" href="#galleries" onClick={open(k + 1)}>
+                <span className="ga3-img" style={bg(g.pics[0], false)}><em><Cam />{g.count}</em></span>
+                <span className="ga3-mt"><small>{g.kicker}</small><b>{g.title}</b><time>{g.time}</time></span>
+              </a>
+            ))}
+            <div className="ga3-list">
+              {G.slice(3).map((g, k) => (
+                <a key={k} className="ga3-row" href="#galleries" onClick={open(k + 3)}>
+                  <span className="ga3-th" style={bg(g.pics[0], false)}><em><Cam />{g.count}</em></span>
+                  <span><small>{g.kicker}</small><b>{g.title}</b><time>{g.time}</time></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
         <div className="gg2">
           {C.GALLERIES.map((g, i) => (
             <a key={i} className="gt2 img" style={bg(g.image)} href="#galleries" data-reveal onClick={(e) => { e.preventDefault(); setLb({ g: i, i: 0 }); }}>
@@ -851,14 +881,15 @@ export function GallerySection() {
             </a>
           ))}
         </div>
+        )}
       </div>
       {lb && (
-        <Modal label={`גלריה: ${C.GALLERIES[lb.g].title}`} onClose={() => setLb(null)} className="lb-modal">
+        <Modal label={`גלריה: ${G[lb.g].title}`} onClose={() => setLb(null)} className="lb-modal">
           <div className="lb">
-            <img key={lb.i} src={pics(lb.g)[lb.i]} alt={`${C.GALLERIES[lb.g].title}, תמונה ${lb.i + 1}`} />
+            <img key={lb.i} src={pics(lb.g)[lb.i]} alt={`${G[lb.g].title}, תמונה ${lb.i + 1}`} />
             <div className="lb-bar">
               <button onClick={() => setLb({ ...lb, i: (lb.i + 7) % 8 })} aria-label="התמונה הקודמת"><Chev color="#fff" /></button>
-              <span>{C.GALLERIES[lb.g].title} · {lb.i + 1} / 8</span>
+              <span>{G[lb.g].title} · {lb.i + 1} / 8</span>
               <button onClick={() => setLb({ ...lb, i: (lb.i + 1) % 8 })} aria-label="התמונה הבאה" className="flip"><Chev color="#fff" /></button>
             </div>
             <div className="lb-thumbs">{pics(lb.g).map((u, j) => <button key={j} className={j === lb.i ? 'on' : ''} style={{ backgroundImage: `url(${u})` }} onClick={() => setLb({ ...lb, i: j })} aria-label={`תמונה ${j + 1}`} />)}</div>
