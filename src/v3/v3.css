@@ -420,3 +420,10 @@ html.v3 .pz3 .pz-rb button i{width:54px;height:54px}
 @media (max-width:1000px){.pz3-g{grid-template-columns:repeat(3,1fr)!important}.pz3-g .pz-c:nth-child(n+4){display:none}}
 @media (max-width:760px){.pz3-hd{flex-direction:column;align-items:flex-start}.pz3-t{font-size:30px}.pz3-g{grid-template-columns:1fr 1fr!important}.pz3-g .pz-c:nth-child(n+3){display:none}}
 .pz3-hd{margin-bottom:26px}
+/* podcasts: breathing room between header and slimmer ribbon */
+html.v3 .pz3 .pz3-hd{margin-bottom:34px!important;align-items:center}
+html.v3 .pz3 .pz-rb-h{padding-block:8px;font-size:17px}
+html.v3 .pz3 .pz-rb-h span{font-size:20px}
+html.v3 .pz3 .pz-rb-tr button{padding:8px 28px;font-size:16px}
+html.v3 .pz3 .pz-rb-tr button i{width:38px!important;height:38px!important;box-shadow:0 0 0 2px #fff}
+html.v3 .pz3 .pz-rb{margin-bottom:30px}
