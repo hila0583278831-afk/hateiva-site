@@ -790,3 +790,20 @@ html.v3 .bub3 .b3live{display:none}
 html.v3 .bub3 .b3t small{display:flex;align-items:center;gap:.35cqw}
 html.v3 .bub3 .b3t small:before{content:'';flex:none;width:.5cqw;height:.5cqw;border-radius:50%;background:#18C45A;animation:b3pulse 1.6s infinite}
 html.v3 .bub3-parasha .b3t small:before{background:#E5322D}
+/* rav v3: answered questions on both sides + even, symmetric question rows */
+.rv3-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.rv3-body>.rv3-lh{grid-column:1/-1;margin:0}
+.rv3 .rv3-list{grid-template-columns:1fr;gap:10px;align-content:start}
+.rv3 .rv3-list .rv-q{height:58px;padding:0 18px}
+.rv3 .rv3-list .rv-q b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rv3-done{display:grid;grid-template-rows:1fr 1fr;gap:10px}
+.rv3-dc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;transition:background .3s,transform .3s}
+.rv3-dc:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.rv3-dh{display:flex;align-items:center;gap:8px}
+.rv3-dh em{font:700 12px var(--f-ui);font-style:normal;color:#0A1F7A;background:#7CE0A3;padding:3px 9px;border-radius:10px}
+.rv3-dc .rv-tag{margin-inline-start:auto}
+.rv3-dc b{font:700 15px/1.35 var(--f-ui);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv3-dc p{margin:0;font:400 13.5px/1.5 var(--f-ui);color:rgba(255,255,255,.72);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv3-dc small{margin-top:auto;font:500 12px var(--f-ui);color:rgba(255,255,255,.55)}
+@media (max-width:1200px){.rv3-body{grid-template-columns:1fr 1fr}.rv3-body>.rv3-list{grid-column:1/-1;order:-1}.rv3-body>.rv3-lh{order:-2}}
+@media (max-width:760px){.rv3-body{grid-template-columns:1fr}.rv3-done{grid-template-rows:none}}

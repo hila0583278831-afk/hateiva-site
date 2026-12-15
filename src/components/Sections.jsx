@@ -550,6 +550,21 @@ export function TorahSection({ day }) {
 }
 
 /* ---------- v3: Ask the Rav (Q&A by topic) ---------- */
+function RavDone({ items }) {
+  return (
+    <div className="rv3-done">
+      {items.map((x) => (
+        <a key={x.q} href="#rav" className="rv3-dc">
+          <span className="rv3-dh"><em>✓ נענתה</em><span className="rv-tag">{x.topic}</span></span>
+          <b>{x.q}</b>
+          <p>{x.a}</p>
+          <small>{x.rav} · {x.views} צפיות</small>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function RavSection({ onAsk, aside }) {
   const [topic, setTopic] = useState('הכל');
   const [q, setQ] = useState('');
@@ -557,6 +572,7 @@ export function RavSection({ onAsk, aside }) {
   const tile = V3 && C.RAV_TILES.find((t) => t.t === topic);
   const list = C.RAV_QA.filter((x) => (topic === 'הכל' || x.topic === topic || (tile && tile.match.includes(x.topic))) && (!q || (x.q + x.a).includes(q.trim()))).slice(0, V3 ? 6 : 99);
   const tcount = (t) => C.RAV_QA.filter((x) => t.match.includes(x.topic)).length;
+  const side = C.RAV_QA.filter((x) => !list.includes(x)).slice(0, 4);
   if (V3) return (
     <section className="blk rv rv3" id="rav" aria-label="שאל את הרב">
       <div className="in">
@@ -576,9 +592,10 @@ export function RavSection({ onAsk, aside }) {
             </button>
           ))}
         </div>
-        <div className={'rv-body' + (aside ? ' has-aside' : '')}>
-          <div className="rv-list">
-            <div className="rv3-lh"><b>{topic === 'הכל' ? 'שאלות אחרונות' : topic}</b>{topic !== 'הכל' && <button onClick={() => setTopic('הכל')}>כל הנושאים ✕</button>}<a href="#rav">לכל השאלות ‹</a></div>
+        <div className="rv3-body">
+          <div className="rv3-lh"><b>{topic === 'הכל' ? 'שאלות אחרונות' : topic}</b>{topic !== 'הכל' && <button onClick={() => setTopic('הכל')}>כל הנושאים ✕</button>}<a href="#rav">לכל השאלות ‹</a></div>
+          <RavDone items={side.slice(0, 2)} />
+          <div className="rv-list rv3-list">
             {list.length === 0 && <p className="rv-none">לא נמצאו שאלות. <button onClick={onAsk}>שלחו את השאלה לרב</button></p>}
             {list.map((x, i) => (
               <div key={x.q} className={'rv-item' + (openI === i ? ' on' : '')}>
@@ -589,7 +606,7 @@ export function RavSection({ onAsk, aside }) {
               </div>
             ))}
           </div>
-          {aside && <div className="rv-aside">{aside}</div>}
+          <RavDone items={side.slice(2, 4)} />
         </div>
         <p className="rv-note">התשובות כאן הן כלליות. לשאלה מעשית יש לפנות לרב.</p>
       </div>
