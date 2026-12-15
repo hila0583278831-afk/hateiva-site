@@ -16,7 +16,7 @@ const CARDS_V1 = [[545, 828], [1164, 1461], [1785, 2084]];
 // version 3: four channels (kids channel added on the left), spread wider; the layer is scaled .72 so they still fit
 const CARDS = V3 ? [[210, 500], [834, 1117], [1458, 1755], [2082, 2381]] : CARDS_V1;
 // presenters are their own cut-out images so filters that blur photos only touch them; card, titles and buttons are live layers
-const PRES = V3 ? [[282, 512, 440, 330], [834, 536, 585, 417], [1459, 504, 585, 460], [2082, 506, 586, 460]] : [[545, 536, 585, 417], [1165, 504, 585, 460], [1785, 506, 586, 460]];
+const PRES = V3 ? [[210, 532, 585, 417], [834, 536, 585, 417], [1459, 504, 585, 460], [2082, 506, 586, 460]] : [[545, 536, 585, 417], [1165, 504, 585, 460], [1785, 506, 586, 460]];
 const CH = V3 ? [{ id: 4, name: 'תיבת הסיפורים', program: 'סיפור לפני השינה: הרועה הקטן', img: 'pres-kids' }, ...CHANNELS.map((c, i) => ({ ...c, img: `pres-${i + 1}` }))]
   : CHANNELS.map((c, i) => ({ ...c, img: `pres-${i + 1}` }));
 const BX = V3 ? [285, 909, 1533, 2157] : [545, 1009, 1473, 1937];
@@ -193,7 +193,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       </picture>
 
       {V3 ? (
-        <section className="hl3" style={A(540, 838, 1800, 570)} aria-label="הכתבה הראשית"
+        <section className="hl3" style={A(540, 838, 1968, 570)} aria-label="הכתבה הראשית"
           onMouseEnter={() => pauseStory(true)} onMouseLeave={() => pauseStory(false)} onFocus={() => pauseStory(true)} onBlur={() => pauseStory(false)}>
           <a href="#news" className="hl3-main" key={story} style={{ backgroundImage: `url('${s.image}')` }}>
             <span className="hl3-tx" aria-live="polite">
@@ -234,7 +234,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       {!V3 && <img className="hero-ov" src={`${B}img/n-ham.webp`} alt="" aria-hidden="true" draggable="false" style={A(2452, 93, 88, 82)} />}
       {!V3 && <a className="lnk" href="#top" onClick={replay} aria-label="התיבה, הפעלת הפתיחה מחדש" style={A(2140, 90, 270, 88)} />}
 
-      <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>
+      {!V3 && <div className={'dw' + (dwOpen ? ' open' : '')} ref={dwRef} style={dwOpen ? { ...A(2558 - 470, 232, 470, 372), height: 'auto' } : A(2372, 232, 186, 372)}>
         <button className={'dw-d' + (pop === 'zm' ? ' on' : '')} onClick={open('zm')} aria-expanded={pop === 'zm'} aria-label={`יום ${day.weekday} ${day.hebDayMonth}, לכל זמני היום`}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /></svg>
           <small>יום {day.weekday}</small><b>{day.hebDayMonth}</b><em>{day.next.n} {day.next.t}</em>
@@ -247,9 +247,9 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         </button>
         <DwPanel on={pop === 'wx'} rows={POPS.wx.rows} />
         {dwOpen && <button className="dw-close" onClick={() => setPop(null)} aria-label="סגירה">×</button>}
-      </div>
+      </div>}
 
-      <ShiurCard on={pop === 'shiur'} onOpen={open('shiur')} style={A(2372, 626, 186, 200)} />
+      {!V3 && <ShiurCard on={pop === 'shiur'} onOpen={open('shiur')} style={A(2372, 626, 186, 200)} />}
 
       <div className="hero-mid">
       {CH.map((c, i) => {
@@ -257,7 +257,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         const key = 'ch' + c.id; const on = player.isOn(key);
         return [
           <i key={'c' + i} className="chc" aria-hidden="true" style={A(cx, 740, 585, 393)} />,
-          <img key={'p' + i} className="chp" src={`${B}img/${c.img}.webp?v=1`} alt="" aria-hidden="true" draggable="false" style={A(...PRES[i])} />,
+          <img key={'p' + i} className="chp" src={`${B}img/${c.img}.webp?v=2`} alt="" aria-hidden="true" draggable="false" style={A(...PRES[i])} />,
           <div key={'t' + i} className="ch-t" aria-hidden="true" style={V3 ? A(cx, 880, 585, 185) : A(cx, 935, 585, 185)}><b>{c.name}</b><span>לכל שידורי הערוץ ‹</span></div>,
           <a key={'l' + i} className="lnk" href="#vod" aria-label={`${c.name}, לכל שידורי הערוץ`} style={A(cx, 740, 585, 393)} />,
           <button key={'b' + i} className={'pbtn' + (on ? ' on' : '')} aria-pressed={on} aria-label={`${on ? 'השהיית' : 'השמעת'} ${c.name}`}

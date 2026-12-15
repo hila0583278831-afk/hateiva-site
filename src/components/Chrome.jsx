@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CATEGORIES } from '../data/content.js';
+import { CATEGORIES, SHIURIM } from '../data/content.js';
 import { fmt, usePlayer } from '../lib/player.jsx';
 import { Burger, CatNav, Close, Mag, Pause, Play } from './icons.jsx';
 import { V3 } from '../lib/version.js';
@@ -14,7 +14,7 @@ function useWide() {
   return w;
 }
 
-export function StickyHeader({ show: stuck, onSearch, onMenu, day }) {
+export function StickyHeader({ show: stuck, onSearch, onMenu, day, weather }) {
   const wide = useWide();
   const show = stuck || (V3 && wide);
   return (
@@ -24,11 +24,37 @@ export function StickyHeader({ show: stuck, onSearch, onMenu, day }) {
         {V3 ? <CatNav className="v3-nav v3-sticky" /> : <nav className="sticky-nav" aria-label="קטגוריות">
           {CATEGORIES.slice(0, 7).map((c) => <a key={c.label} href={c.href}>{c.label}</a>)}
         </nav>}
+        {V3 && <TodayStrip day={day} weather={weather} />}
         <div className="sticky-date" title={day.hebDate}><b>{day.hebDayMonth}</b><span>{day.chanukahCandle || (day.parasha && `פרשת ${day.parasha}`)}</span></div>
         <button className="sticky-btn" onClick={onSearch} aria-label="חיפוש (מקש /)"><Mag color="#254DED" /></button>
         {!V3 && <button className="sticky-btn o" onClick={onMenu} aria-label="תפריט"><Burger /></button>}
       </div>
       <ScrollBar />
+    </div>
+  );
+}
+
+// v3: date + next zman, weather and today's shiur live in the floating header (client: the right column felt stuck)
+function TodayStrip({ day, weather }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setI((x) => (x + 1) % SHIURIM.length), 4200); return () => clearInterval(t);
+  }, []);
+  const s = SHIURIM[i];
+  return (
+    <div className="v3-today" aria-label="היום בתיבה">
+      <a href="#torah" className="vt-d" aria-label={`יום ${day.weekday} ${day.hebDayMonth}, ${day.next.n} ${day.next.t}`}>
+        <b>{day.hebDayMonth}</b><small>{day.next.n} {day.next.t}</small>
+      </a>
+      {weather && <a href="#torah" className="vt-w" aria-label={`מזג האוויר ב${weather.city}: ${weather.now}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+        <b>{weather.now}</b><small>{weather.city}</small>
+      </a>}
+      <a href="#torah" className="vt-s" aria-label={`שיעורי היום: ${s.name}, ${s.rav}, ${s.time}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z" /></svg>
+        <span key={i}><b>{s.name}</b><small>{s.rav} · {s.time}</small></span>
+      </a>
     </div>
   );
 }

@@ -66,7 +66,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">דילוג לתוכן הראשי</a>
-      <StickyHeader show={stuck || route !== '/'} onSearch={() => setSearch(true)} onMenu={() => setDrawer(true)} day={day} />
+      <StickyHeader show={stuck || route !== '/'} onSearch={() => setSearch(true)} onMenu={() => setDrawer(true)} day={day} weather={weather} />
       {route === '/accessibility' ? (
         <main id="main" className="page"><Accessibility /></main>
       ) : (
