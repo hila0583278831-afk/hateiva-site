@@ -313,3 +313,14 @@ html.v3 .b2 .hb{font-size:56px;line-height:1}
 .shr{gap:12px}
 .shr-c{aspect-ratio:9/14}
 html.v3 #shorts .hd h2.hb{font-size:52px!important;line-height:1!important}
+html.v3 .b2 .arc{margin-top:0}
+html.v3 .b2 .arc-stage{height:calc(var(--sw,152px) * 16 / 9 * 1.12)}
+html.v3 .b2 .arc-card{box-shadow:0 16px 34px rgba(0,10,60,.4)}
+html.v3 .b2 .arc-cap h3{font-size:calc(var(--sw) * .11)}
+html.v3 .b2 .arc-cap em{font-size:calc(var(--sw) * .075)}
+html.v3 .b2 .arc-nav{margin-top:4px}
+html.v3 .b2 .arc-nav button{width:40px;height:40px}
+html.v3 .b2 .arc-nav button svg{width:18px;height:18px}
+html.v3 .b2 .arc-nav{position:absolute;top:-62px;left:250px;margin:0}
+html.v3 .b2 .arc{position:relative}
+@media (max-width:760px){html.v3 .b2 .arc-nav{position:static;margin-top:6px}}

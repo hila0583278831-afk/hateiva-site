@@ -120,8 +120,8 @@ export function StatsSection() {
 function ShortsViewer({ start, onClose }) {
   const [i, setI] = useState(start);
   const [paused, setPaused] = useState(false);
-  const s = C.SHORTS[i];
-  const next = () => (i + 1 < C.SHORTS.length ? setI(i + 1) : onClose());
+  const s = SHORTS_LIST[i];
+  const next = () => (i + 1 < SHORTS_LIST.length ? setI(i + 1) : onClose());
   useEffect(() => {
     const k = (e) => { if (e.key === 'ArrowLeft') next(); if (e.key === 'ArrowRight') setI(Math.max(0, i - 1)); if (e.key === ' ') { e.preventDefault(); setPaused((p) => !p); } };
     document.addEventListener('keydown', k);
@@ -130,7 +130,7 @@ function ShortsViewer({ start, onClose }) {
   return (
     <Modal label="צפייה בשורטס" onClose={onClose} className="shorts-modal">
       <div className={'sv' + (paused ? ' paused' : '')}>
-        <div className="sv-bars">{C.SHORTS.map((_, j) => <i key={j} className={j < i ? 'done' : j === i ? 'now' : ''}>{j === i && <b key={i} onAnimationEnd={next} />}</i>)}</div>
+        <div className="sv-bars">{SHORTS_LIST.map((_, j) => <i key={j} className={j < i ? 'done' : j === i ? 'now' : ''}>{j === i && <b key={i} onAnimationEnd={next} />}</i>)}</div>
         <div className="sv-img" key={i} style={bg(s.image)} />
         <div className="sv-cap"><small>שורטס · {s.dur}</small><h3>{s.title}</h3></div>
         <button className="sv-nav sv-prev" onClick={() => setI(Math.max(0, i - 1))} aria-label="הקודם" />
@@ -157,11 +157,13 @@ function ShortsRow({ onOpen }) {
   );
 }
 
+// v3: 7 shorts, smaller cards so all of them fit across (same concave motion)
+const SHORTS_LIST = V3 ? C.SHORTS.slice(0, 7).map((x, i) => (SHORTS_V3_IMG[i] ? { ...x, image: SHORTS_V3_IMG[i] } : x)) : C.SHORTS;
 function ShortsArc({ onOpen }) {
   const stage = useRef(null);
   const cards = useRef([]);
   const st = useRef({ pos: 0, target: 0, drag: null, moved: 0, hover: false, vis: false });
-  const N = C.SHORTS.length;
+  const N = SHORTS_LIST.length;
   useEffect(() => {
     const el = stage.current; if (!el) return;
     const S = st.current;
@@ -169,8 +171,8 @@ function ShortsArc({ onOpen }) {
     let raf, last = performance.now(), idle = 0, geo;
     const measure = () => {
       const vw = el.clientWidth;
-      const s = Math.min(1, Math.max(vw / 1500, (vw * 0.56) / 280));
-      const W = 280 * s, G = 18 * s, R = 1050 * s;
+      const s = V3 ? Math.min(1, vw / 1240) : Math.min(1, Math.max(vw / 1500, (vw * 0.56) / 280));
+      const W = (V3 ? 140 : 280) * (V3 && vw < 760 ? 1 : s), G = (V3 ? 14 : 18) * s, R = (V3 ? 900 : 1050) * s;
       geo = { W, R, step: 2 * Math.asin((W + G) / 2 / R), px: W + G };
       el.style.setProperty('--sw', W + 'px');
       el.style.perspective = 1500 * s + 'px';
@@ -190,7 +192,7 @@ function ShortsArc({ onOpen }) {
         const x = R * Math.sin(th), z = R * (1 - Math.cos(th));
         const a = Math.abs(rel);
         c.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px),-50%,${z.toFixed(1)}px) rotateY(${(-th * 180 / Math.PI).toFixed(2)}deg)`;
-        c.style.opacity = a > N / 2 - 1 ? Math.max(0, N / 2 - a) : 1;
+        c.style.opacity = V3 ? (a > N / 2 - 0.25 ? Math.max(0, (N / 2 - a) * 4) : 1) : (a > N / 2 - 1 ? Math.max(0, N / 2 - a) : 1);
         c.style.zIndex = 100 - Math.round(a * 10);
         c.style.setProperty('--dim', Math.min(0.55, a * 0.16).toFixed(3));
         c.classList.toggle('on', a < 0.5);
@@ -216,7 +218,7 @@ function ShortsArc({ onOpen }) {
     <div className="arc" onMouseEnter={() => { st.current.hover = true; }} onMouseLeave={() => { st.current.hover = false; }}
       onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(1); if (e.key === 'ArrowRight') go(-1); }}>
       <div className="arc-stage" ref={stage}>
-        {C.SHORTS.map((s, i) => (
+        {SHORTS_LIST.map((s, i) => (
           <a key={i} ref={(el) => { cards.current[i] = el; }} className="arc-card" href="#shorts" onClick={click(i)} aria-label={`${s.title}, ${s.dur}`} draggable="false">
             <span className="arc-img" style={bg(s.image)} />
             <span className="arc-play" aria-hidden="true"><Play /></span>
@@ -239,7 +241,7 @@ export function ShortsSection() {
       <div className="in">
         <Hd title="Shorts" more="עוד שורטס" href="#shorts" />
       </div>
-      {V3 ? <ShortsRow onOpen={setOpen} /> : <ShortsArc onOpen={setOpen} />}
+      <ShortsArc onOpen={setOpen} />
       {open != null && <ShortsViewer start={open} onClose={() => setOpen(null)} />}
     </section>
   );
