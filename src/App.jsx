@@ -89,12 +89,12 @@ export default function App() {
             <S.PodcastsSection />
             <S.TorahSection day={day} />
             {V3 && <S.RavSection onAsk={() => setLead('rav')} aside={<AdBox onClick={() => setLead('ad')} />} />}
-            {V3 && <AdBand tone="night" onClick={() => setLead('ad')} />}
+            {V3 && <AdBand tone="night" slot="w2" onClick={() => setLead('ad')} />}
             <S.BoardSection onPost={() => setLead('post')} />
             <S.MusicSection />
             <S.GallerySection />
             <S.KidsSection />
-            {V3 && <AdBand tone="cream" onClick={() => setLead('ad')} />}
+            {V3 && <AdBand tone="cream" slot="w3" onClick={() => setLead('ad')} />}
             <S.RecipesSection />
             <S.EventsSection />
             <S.ClosingRow onContact={() => setLead('ad')} />

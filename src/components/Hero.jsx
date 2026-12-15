@@ -122,7 +122,7 @@ function HeroBoard() {
     <a key={i} className={'hb3-r' + (im ? ' im' : '')} href="#news" tabIndex={-1}><time>{t}</time><span>{im && <i className="hb3-im" style={{ backgroundImage: `url(${B}img/${im}.webp)` }} />}<small>{c}</small>{x}</span></a>
   ));
   return (
-    <div className="hb3" style={A(70, 470, 428, 938)}>
+    <div className="hb3" style={A(70, 236, 428, 1172)}>
       <button className="hb3-hd" onClick={openFlash} aria-label="פתיחת כל המבזקים"><b>מבזקים</b><span><i />עדכון אחרון {BOARD[0][0]}</span></button>
       <div className="hb3-feed"><div className="hb3-tr">{rows}{rows.map((r) => ({ ...r, key: 'd' + r.key }))}</div></div>
       <ul className="sr-only">{BOARD.map(([t, c, x], i) => <li key={i}><a href="#news">{t} {c}: {x}</a></li>)}</ul>
