@@ -52,3 +52,21 @@ html.v3 .v3-sticky{gap:4px}
   html.v3 .sticky-in{grid-template-columns:auto 1fr auto}
 }
 html.v3 .mh-logo img{max-width:230px;margin:0 auto 0 0}
+
+/* 12-15 (3): news board instead of the phone - soft white card, timeline rows, slow scroll */
+.hb3{position:absolute;display:flex;flex-direction:column;background:#fff;border:.07cqw solid #E3E6F2;border-radius:1.2cqw;box-shadow:0 .6cqw 1.8cqw rgba(10,31,122,.10);overflow:hidden;direction:rtl;font-family:'Telem',var(--f-body)}
+.hb3-hd{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:1cqw 1.2cqw .8cqw;border-bottom:.07cqw solid #EEF0F7}
+.hb3-hd b{font:700 1.35cqw/1 'Telem',var(--f-head);color:#0A1F7A;border-inline-start:.25cqw solid #FF6130;padding-inline-start:.6cqw}
+.hb3-hd span{display:flex;align-items:center;gap:.35cqw;font-size:.72cqw;color:#5a6aa8}
+.hb3-hd i{width:.5cqw;height:.5cqw;border-radius:50%;background:#FF6130}
+.hb3-feed{flex:1;overflow:hidden;mask:linear-gradient(180deg,transparent,#000 5%,#000 90%,transparent)}
+.hb3-tr{display:flex;flex-direction:column;animation:hpScroll 46s linear infinite}
+.hb3:hover .hb3-tr{animation-play-state:paused}
+.hb3-r{display:grid;grid-template-columns:3.1cqw 1fr;gap:.8cqw;padding:.9cqw 1.2cqw;border-bottom:.07cqw solid #F0F2F8;text-decoration:none;color:#0A1F7A;position:relative}
+.hb3-r time{font:700 .9cqw/1.3 'Telem',var(--f-ui);color:#254DED;border-inline-end:.1cqw solid #E3E6F2;padding-inline-end:.6cqw}
+.hb3-r span{font:500 .95cqw/1.4 'Telem',var(--f-body)}
+.hb3-r small{display:block;font:700 .68cqw/1 'Telem',var(--f-ui);color:#FF6130;margin-bottom:.3cqw}
+.hb3-r:hover span{color:#254DED}
+.hb3-all{display:block;text-align:center;padding:.85cqw;font:700 .85cqw/1 'Telem',var(--f-ui);color:#254DED;text-decoration:none;border-top:.07cqw solid #EEF0F7;background:#FAFBFE}
+.hb3-all:hover{color:#FF6130}
+@media (prefers-reduced-motion:reduce){.hb3-tr{animation:none}}

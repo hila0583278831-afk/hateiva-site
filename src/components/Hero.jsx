@@ -99,6 +99,31 @@ function HeroPhone() {
   );
 }
 
+// version 3: no phone (client), a quiet news board with its own flash content
+const BOARD = [
+  ['07:42', 'חדשות', 'שינויים בלוחות הזמנים של הקווים הבין עירוניים לקראת סוף השבוע'],
+  ['07:20', 'קהילה', 'נפתחה ההרשמה לכולל הערב החדש בשכונת רמות'],
+  ['06:58', 'מזג אוויר', 'אובך קל בבוקר, התבהרות בשעות הצהריים'],
+  ['06:31', 'תורה', 'סיום מסכת ברכות במעמד רבנים ואלפי לומדים'],
+  ['06:05', 'צרכנות', 'הוזלה במחירי מוצרי היסוד ברשתות השיווק'],
+  ['05:40', 'מקומי', 'עבודות תשתית ברחוב הראשי: הסדרי תנועה חדשים'],
+  ['05:12', 'חינוך', 'משרד החינוך פרסם את לוח החופשות המעודכן'],
+  ['04:50', 'חסד', 'מבצע חלוקת סלי מזון לקראת החג יוצא לדרך'],
+];
+function HeroBoard() {
+  const rows = BOARD.map(([t, c, x], i) => (
+    <a key={i} className="hb3-r" href="#news" tabIndex={-1}><time>{t}</time><span><small>{c}</small>{x}</span></a>
+  ));
+  return (
+    <div className="hb3" style={A(70, 470, 428, 890)}>
+      <button className="hb3-hd" onClick={openFlash} aria-label="פתיחת כל המבזקים"><b>מבזקים</b><span><i />עדכון אחרון {BOARD[0][0]}</span></button>
+      <div className="hb3-feed"><div className="hb3-tr">{rows}{rows.map((r) => ({ ...r, key: 'd' + r.key }))}</div></div>
+      <ul className="sr-only">{BOARD.map(([t, c, x], i) => <li key={i}><a href="#news">{t} {c}: {x}</a></li>)}</ul>
+      <a className="hb3-all" href="#news" onClick={(e) => { e.preventDefault(); openFlash(); }}>לכל המבזקים ‹</a>
+    </div>
+  );
+}
+
 function DwPanel({ on, rows }) {
   return (
     <div className={'dw-x' + (on ? ' on' : '')} aria-hidden={!on}>
@@ -173,7 +198,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         <a className="hs-btn" href="#news" aria-label="לכתבה המלאה"><span>לכתבה</span><i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></i></a>
       </article>
 
-      <HeroPhone />
+      {V3 ? <HeroBoard /> : <HeroPhone />}
       {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
       <i className="hero-band" aria-hidden="true" style={A(0, 0, 2576, 462)} />
       {!V3 && <img className="hero-ov" src={`${B}img/n-logo.webp?v=5`} alt="" aria-hidden="true" draggable="false" style={A(2140, 90, 270, 88)} />}
