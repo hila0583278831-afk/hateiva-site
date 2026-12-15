@@ -633,7 +633,8 @@ export function BoardSection({ onPost }) {
           </div>
         </div>
       </section>
-      <section className="blk Bl b5b" id="public" aria-label="שטח ציבורי">
+      {V3 && <PublicMail />}
+      {!V3 && <section className="blk Bl b5b" id="public" aria-label="שטח ציבורי">
         <div className="in">
           <Hd title="שטח ציבורי" more="לכל הכתבות" href="#public" />
           <div className="pub-top" data-reveal>
@@ -660,7 +661,7 @@ export function BoardSection({ onPost }) {
           </div>
         </div>
         <ul className="sr-only">{C.PUBLIC_ARTICLES.map((a, i) => <li key={i}><a href="#public">{a.cat}: {a.title}, מאת {a.author}</a></li>)}</ul>
-      </section>
+      </section>}
     </>
   );
 }
@@ -1054,5 +1055,40 @@ export function LeadForm({ title, sub, fields, onClose }) {
         </form>
       )}
     </Modal>
+  );
+}
+
+/* v3: public space as a readers' inbox, two moving rows of letters (no images) */
+const MailIcon = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>);
+function PublicMail() {
+  const write = (e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('teiva-write')); };
+  const M = C.PUBLIC_MAIL;
+  const rows = [M.filter((_, i) => i % 2 === 0), M.filter((_, i) => i % 2 === 1)];
+  const card = (m, j) => (
+    <a key={j} className={'pm-m' + (m.unread ? ' un' : '')} href="#public" tabIndex={-1}>
+      <span className="pm-h">
+        <i>{m.from.split(' ').map((w) => w[0]).join('')}</i>
+        <span className="pm-f"><b>{m.from}</b><small>אל: מערכת התיבה</small></span>
+        <time>{m.time}</time>
+      </span>
+      <strong className="pm-s">{m.subject}</strong>
+      <p>{m.text}</p>
+      <span className="pm-l">{m.cat}</span>
+    </a>
+  );
+  return (
+    <section className="blk pm3" id="public" aria-label="שטח ציבורי">
+      <div className="in">
+        <div className="pm-top">
+          <h2 className="hb">שטח ציבורי</h2>
+          <p className="pm-tag"><MailIcon /> אתם כותבים, <b>אנחנו מפרסמים</b><em>{M.filter((m) => m.unread).length} מכתבים חדשים</em></p>
+          <a className="pm-cta" href="#public" onClick={write}><MailIcon /> כתבו למערכת</a>
+        </div>
+      </div>
+      <div className="pm-rows">
+        {rows.map((r, k) => <div key={k} className={'pm-r pm-r' + k}>{r.map(card)}{r.map((m, j) => card(m, 'd' + j))}</div>)}
+      </div>
+      <ul className="sr-only">{M.map((m, i) => <li key={i}><a href="#public">{m.subject}, מאת {m.from}</a></li>)}</ul>
+    </section>
   );
 }
