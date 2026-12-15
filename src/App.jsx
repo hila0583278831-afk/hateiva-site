@@ -1,3 +1,4 @@
+import { V3 } from './lib/version.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Hero from './components/Hero.jsx';
 import MobileHero from './components/MobileHero.jsx';
@@ -76,9 +77,9 @@ export default function App() {
           <div ref={heroEnd} aria-hidden="true" />
           <main id="main" className="rest">
             <S.SearchSection />
-            <BoxScene />
+            {!V3 && <BoxScene />}{/* v3: hidden for now (Hila 12-15), keep for later */}
             {/* <BrandReel /> hidden for now at Hila's request */}
-            <S.NewsSection />
+            {!V3 && <S.NewsSection />}
             <S.StatsSection />
             <S.ShortsSection />
             <S.VodSection />
