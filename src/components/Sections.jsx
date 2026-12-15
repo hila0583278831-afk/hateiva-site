@@ -473,7 +473,57 @@ function PodcastsFull() {
 }
 
 /* ---------- torah ---------- */
+function TorahV3({ day }) {
+  const T = C.TORAH_V3;
+  const quick = [
+    { k: 'דף יומי', t: day.daf ? `מסכת ${day.daf}` : 'הדף היומי', s: 'שיעור של 12 דק׳' },
+    { k: 'פרשת השבוע', t: day.parasha ? `פרשת ${day.parasha}` : 'פרשת השבוע', s: 'דבר תורה לשולחן שבת' },
+    { k: 'הלכה יומית', t: 'הלכות ברכות', s: '2 דק׳ קריאה' },
+    { k: 'שאל את הרב', t: '12 שאלות חדשות', s: 'לבית ההוראה', href: '#rav' },
+  ];
+  return (
+    <section className="blk bt tv3" id="torah" aria-label="תורה ויהדות">
+      <div className="in">
+        <div className="tv3-hd" data-reveal>
+          <h2 className="tv3-t">תורה <em>ויהדות</em></h2>
+          <p className="tv3-s">כתבות, אירועים ומעמדות מעולם התורה</p>
+          <a className="lk" href="#torah">לכל הכתבות<i><Chev /></i></a>
+        </div>
+        <div className="tv3-g">
+          <a className="tv3-lead" href="#torah" data-reveal>
+            <span className="tv3-img" style={{ backgroundImage: `url(${T.lead.image})` }} />
+            <span className="tv3-lt">
+              <em>{T.lead.kicker}</em>
+              <b>{T.lead.title}</b>
+              <span>{T.lead.text}</span>
+              <small>{T.lead.time} · {T.lead.read}</small>
+            </span>
+          </a>
+          <div className="tv3-list">
+            {T.list.map((x, i) => (
+              <a key={i} className="tv3-row" href="#torah" data-reveal style={{ '--d': i * 0.06 + 's' }}>
+                <span className="tv3-th" style={{ backgroundImage: `url(${x.image})` }} />
+                <span className="tv3-rt"><em>{x.kicker}</em><b>{x.title}</b><small>{x.time}</small></span>
+              </a>
+            ))}
+          </div>
+          <a className="tv3-feat" href="#torah" data-reveal>
+            <span className="tv3-img" style={{ backgroundImage: `url(${T.feature.image})` }} />
+            <span className="tv3-ft"><em>{T.feature.kicker}</em><b>{T.feature.title}</b><span>{T.feature.text}</span></span>
+          </a>
+        </div>
+        <div className="tv3-q">
+          {quick.map((q) => (
+            <a key={q.k} href={q.href || '#torah'} data-reveal><small>{q.k}</small><b>{q.t}</b><span>{q.s}</span><i aria-hidden="true">‹</i></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function TorahSection({ day }) {
+  if (V3) return <TorahV3 day={day} />;
   const p = usePlayer(); const f = C.TORAH.featured; const key = 'torah-f';
   const item = { key, title: f.title.join(' '), sub: f.rav, len: 38 * 60 };
   const quick = [

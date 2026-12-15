@@ -30,9 +30,10 @@ export const STORIES = [
 ];
 
 // version 3 main stories (client: Chanukah is over). Placeholder images until the new ones arrive.
+const TIMG = (n) => `${import.meta.env.BASE_URL}img/t-${n}.webp?v=2`;
 export const STORIES_V3 = [
   { kicker: 'הכתבה הראשית', title: 'גמר "קול צעיר": שנים עשר זמרים, במה אחת וקהל של אלפים', excerpt: 'לילה של ניגונים, מקהלה שהרעידה את האולם וזוכה אחד שאף אחד לא ציפה לו. כל הרגעים מהגמר הגדול.', image: IMG.music, time: 'לפני שעה' },
-  { kicker: 'טיולים', title: 'ירושלים בחורף: סיור בסמטאות שלא הכרתם בעיר העתיקה', excerpt: 'מסלול קצר למשפחה.', image: IMG.jerusalem, time: 'לפני 3 שעות' },
+  { kicker: 'תורה', title: 'הונחה אבן הפינה לכולל "אור התורה": מאות השתתפו במעמד', excerpt: 'בניין של ארבע קומות ובית מדרש ל-300 לומדים.', image: TIMG(1), time: 'לפני 3 שעות' },
   { kicker: 'קהילה', title: 'ספרייה ענקית נפתחה: 40 אלף ספרי קודש תחת קורת גג אחת', excerpt: 'הצצה ראשונה למקום.', image: IMG.books, time: 'לפני 4 שעות' },
   { kicker: 'מאחורי הקלעים', title: 'ככה נראה האולפן החדש של התיבה מבפנים', excerpt: 'סיור בין המיקרופונים.', image: IMG.studio, time: 'הבוקר' },
 ];
@@ -297,4 +298,16 @@ export const VOD_V3 = {
     { title: 'סיפורי צדיקים', kind: 'סדרה לכל המשפחה', sub: 'פרק 5', len: '18:30', sec: 1110, image: pimg('story') },
     { title: 'השולחן של שבת', kind: 'מטבח ומסורת', sub: 'פרק 7', len: '27:40', sec: 1660, image: pimg('table') },
   ],
+};
+
+// v3 Torah & Judaism magazine section (demo articles, fictional names)
+export const TORAH_V3 = {
+  lead: { kicker: 'אירועים', title: 'הונחה אבן הפינה לכולל "אור התורה" בבית שמש', text: 'מאות השתתפו במעמד המרגש: בניין של ארבע קומות, בית מדרש ל-300 לומדים וספרייה תורנית פתוחה לציבור.', time: 'לפני 3 שעות', read: '4 דק׳ קריאה', image: TIMG(1) },
+  list: [
+    { kicker: 'דברי תורה', title: 'ראש הישיבה בכינוס החורף: "הלימוד הוא המבצר שלנו"', time: 'הבוקר', image: TIMG(2) },
+    { kicker: 'בית המדרש', title: '24 שעות של לימוד ברצף: בית המדרש שלא נסגר אף פעם', time: 'אתמול', image: TIMG(3) },
+    { kicker: 'שמחה', title: 'הכנסת ספר תורה ברחובות העיר: אלפים ליוו את התהלוכה', time: 'אתמול', image: TIMG(4) },
+    { kicker: 'סיום', title: 'מעמד סיום מסכת בהיכל הגדול: הלומדים חגגו עד אור הבוקר', time: 'לפני יומיים', image: TIMG(5) },
+  ],
+  feature: { kicker: 'כתבת מגזין', title: 'מאחורי הקלף: יום אחד עם סופר סת"ם', text: 'שש שעות על אות אחת? ביקרנו בחדר העבודה השקט שבו נכתבים ספרי התורה.', image: TIMG(6) },
 };

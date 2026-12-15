@@ -427,3 +427,40 @@ html.v3 .pz3 .pz-rb-h span{font-size:20px}
 html.v3 .pz3 .pz-rb-tr button{padding:8px 28px;font-size:16px}
 html.v3 .pz3 .pz-rb-tr button i{width:38px!important;height:38px!important;box-shadow:0 0 0 2px #fff}
 html.v3 .pz3 .pz-rb{margin-bottom:30px}
+
+/* ===== v3 Torah & Judaism (magazine) ===== */
+html.v3 .tv3{padding:46px 0 50px}
+.tv3-hd{display:flex;align-items:baseline;gap:18px;margin-bottom:22px}
+.tv3-t{margin:0;font:700 44px/1 var(--f-head);color:#0A1F7A}
+.tv3-t em{font-style:normal;color:#254DED}
+.tv3-s{margin:0;font:500 17px var(--f-ui);color:#5a6aa8}
+.tv3-hd .lk{margin-inline-start:auto;align-self:center}
+.tv3-g{display:grid;grid-template-columns:1.35fr 1fr .8fr;gap:16px;align-items:stretch}
+.tv3-lead,.tv3-feat{position:relative;display:block;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;min-height:420px;isolation:isolate}
+.tv3-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tv3-lead:hover .tv3-img,.tv3-feat:hover .tv3-img{transform:scale(1.05)}
+.tv3-lead::before,.tv3-feat::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,31,122,.95) 0%,rgba(10,31,122,.55) 40%,transparent 72%)}
+.tv3-lt,.tv3-ft{position:absolute;z-index:2;inset:auto 0 0 0;padding:26px;display:flex;flex-direction:column;gap:8px}
+.tv3-lt em,.tv3-ft em{align-self:flex-start;font:700 13px/1 var(--f-ui);font-style:normal;background:#FF6130;border-radius:99px;padding:6px 12px}
+.tv3-lt b{font:700 32px/1.1 var(--f-head)}
+.tv3-lt span,.tv3-ft span{font:500 15.5px/1.5 var(--f-ui);opacity:.85}
+.tv3-lt small{font:700 13px var(--f-ui);opacity:.7}
+.tv3-ft b{font:700 24px/1.12 var(--f-head)}
+.tv3-feat::after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;z-index:2;pointer-events:none}
+.tv3-list{display:grid;grid-template-rows:repeat(4,1fr);gap:10px}
+.tv3-row{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:8px;text-decoration:none;color:#0A1F7A;box-shadow:0 6px 18px rgba(10,31,122,.06);transition:transform .25s,box-shadow .25s}
+.tv3-row:hover{transform:translateX(-4px);box-shadow:0 12px 26px rgba(10,31,122,.12)}
+.tv3-th{height:100%;min-height:80px;border-radius:11px;background-size:cover;background-position:center}
+.tv3-rt{display:flex;flex-direction:column;gap:4px;padding-inline-end:6px}
+.tv3-rt em{font:700 12px var(--f-ui);font-style:normal;color:#FF6130}
+.tv3-rt b{font:700 16.5px/1.25 var(--f-head)}
+.tv3-rt small{font:500 12px var(--f-ui);color:#7a86b8}
+.tv3-q{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.tv3-q a{position:relative;display:flex;flex-direction:column;gap:3px;background:#0A1F7A;color:#fff;border-radius:16px;padding:14px 18px;text-decoration:none;transition:background .25s}
+.tv3-q a:hover{background:#254DED}
+.tv3-q small{font:700 12.5px var(--f-ui);color:#FF8A62}
+.tv3-q b{font:700 19px/1.15 var(--f-head)}
+.tv3-q span{font:500 13px var(--f-ui);opacity:.7}
+.tv3-q i{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:700 22px var(--f-ui);font-style:normal;color:#FF6130}
+@media (max-width:1100px){.tv3-g{grid-template-columns:1fr 1fr}.tv3-feat{display:none}}
+@media (max-width:760px){.tv3-hd{flex-wrap:wrap}.tv3-t{font-size:32px}.tv3-s{display:none}.tv3-g{grid-template-columns:1fr}.tv3-lead{min-height:340px}.tv3-lt b{font-size:24px}.tv3-q{grid-template-columns:1fr 1fr}}
