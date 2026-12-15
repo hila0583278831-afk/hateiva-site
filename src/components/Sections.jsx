@@ -330,7 +330,76 @@ export function VodSection() {
 }
 
 /* ---------- podcasts ---------- */
+const Headphones = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="3" y="14" width="4.5" height="7" rx="1.6" /><rect x="16.5" y="14" width="4.5" height="7" rx="1.6" /></svg>
+);
+// v3 home: ribbon + 5 cards with arrows; the full library with categories stays for the inner page
+function PodcastsV3() {
+  const p = usePlayer();
+  const [likes, setLikes] = useLocalStorage('hateiva-pod-likes', []);
+  const [page, setPage] = useState(0);
+  const N = C.PODCASTS.length, per = 5;
+  const show = Array.from({ length: Math.min(per, N) }, (_, k) => ({ ...C.PODCASTS[(page + k) % N], i: (page + k) % N }));
+  const ribbon = [...C.PODCASTS, ...C.PODCASTS];
+  return (
+    <section className="blk pz pz3" id="podcasts" aria-label="פודקאסטים">
+      <div className="in pz3-hd" data-reveal>
+        <div><h2 className="pz3-t">ספריית הפודקאסטים <em>של הציבור החרדי</em></h2>
+        <p className="pz3-s">שיחות, סיפורים ושיעורים להאזנה בדרך, בבית ובמטבח.</p></div>
+        <div className="pz3-nav">
+          <button onClick={() => setPage((x) => (x - 1 + N) % N)} aria-label="הקודם" className="r"><Chev color="#fff" /></button>
+          <button onClick={() => setPage((x) => (x + 1) % N)} aria-label="הבא"><Chev color="#fff" /></button>
+          <a className="lk" href="#podcasts">לכל הפודקאסטים<i><Chev /></i></a>
+        </div>
+      </div>
+      <div className="pz-rb">
+        <b className="pz-rb-h">יוצרים<br />נבחרים <span aria-hidden="true">←</span></b>
+        <div className="pz-rb-m"><div className="pz-rb-tr">
+          {ribbon.map((x, j) => (
+            <button key={j} tabIndex={j < N ? 0 : -1} aria-hidden={j >= N} onClick={() => setPage(j % N)}>
+              <i className="img" style={bg(x.image)} /><span>#{x.show}</span>
+            </button>
+          ))}
+        </div></div>
+      </div>
+      <div className="in">
+        <div className="pz-g pz3-g" key={page}>
+          {show.map((x) => {
+            const key = 'pod' + x.i; const on = p.isOn(key); const liked = likes.includes(x.i);
+            const item = { key, title: `${x.show} | ${x.ep}`, sub: x.cat, len: parseInt(x.len) * 60 };
+            return (
+              <article key={x.i} className={'pz-c' + (on ? ' on' : '')} style={{ '--c': C.POD_CATS[x.cat] }}>
+                <div className="pz-top">
+                <a href="#podcasts" className="pz-cv" onClick={(e) => { e.preventDefault(); p.toggle(item); }} aria-label={`${on ? 'השהיית' : 'האזנה ל'}${x.show}, ${x.ep}`}>
+                  <span className="pz-img img" style={bg(x.image)} />
+                  <span className="pz-brand pz3-cat">{x.cat}</span>
+                  <span className="pz-name">{x.show}</span>
+                  <span className="pz-pl pz3-hp" aria-hidden="true">{on ? <Pause /> : <Headphones />}</span>
+                  {p.isCurrent(key) && <span className="pz-prog"><i style={{ width: `${(p.pos / item.len) * 100}%` }} /></span>}
+                </a>
+                <button className={'pz-like' + (liked ? ' on' : '')} aria-pressed={liked} aria-label={liked ? 'הסרה מהאהובים' : 'הוספה לאהובים'}
+                  onClick={() => setLikes((l) => (l.includes(x.i) ? l.filter((k) => k !== x.i) : [...l, x.i]))}>
+                  <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" /></svg>
+                </button>
+                </div>
+                <div className="pz-tx">
+                  <h4>{x.show} | {x.ep}</h4>
+                  <div className="pz-ft"><span>{x.len}</span></div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function PodcastsSection() {
+  if (V3) return <PodcastsV3 />;
+  return <PodcastsFull />;
+}
+function PodcastsFull() {
   const p = usePlayer();
   const [cat, setCat] = useState('הכל');
   const [likes, setLikes] = useLocalStorage('hateiva-pod-likes', []);

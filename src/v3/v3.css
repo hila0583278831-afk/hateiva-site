@@ -395,3 +395,28 @@ html.v3 .b2 .arc{position:relative}
   .v3c.big{aspect-ratio:16/10;height:auto;min-height:0}
   .v3x-side .v3c{aspect-ratio:auto;height:100%;min-height:0}
 }
+
+/* ===== v3 podcasts (home): compact ===== */
+html.v3 .pz3{padding:46px 0 50px}
+.pz3-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.pz3-t{margin:0;font:700 44px/1.05 var(--f-head);color:#fff}
+.pz3-t em{font-style:normal;color:#FF8A62}
+.pz3-s{margin:8px 0 0;font:500 17px/1.4 var(--f-ui);color:rgba(255,255,255,.7)}
+.pz3-nav{display:flex;align-items:center;gap:10px;flex:none}
+.pz3-nav button{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .25s,border-color .25s}
+.pz3-nav button:hover{background:#FF6130;border-color:#FF6130}
+.pz3-nav button svg{width:20px;height:20px}
+.pz3-nav button.r svg{transform:scaleX(-1)}
+.pz3-nav .lk{margin-inline-start:8px}
+html.v3 .pz3 .pz-rb{margin-bottom:26px}
+html.v3 .pz3 .pz-rb button i{width:54px;height:54px}
+.pz3-g{grid-template-columns:repeat(5,1fr)!important;gap:18px!important}
+.pz3-g .pz-c{animation:fadeUp .45s both}
+/* category replaces "התיבה" on the left; no right tag */
+.pz3-cat{background:var(--c)!important;color:#fff!important;font-family:var(--f-ui)!important}
+.pz3-hp svg{width:28px!important;height:28px!important;fill:none!important;color:#fff;stroke:#fff}
+.pz3 .pz-c.on .pz3-hp svg{fill:#fff!important;stroke:none}
+.pz3 .pz-tx p{display:none}
+@media (max-width:1000px){.pz3-g{grid-template-columns:repeat(3,1fr)!important}.pz3-g .pz-c:nth-child(n+4){display:none}}
+@media (max-width:760px){.pz3-hd{flex-direction:column;align-items:flex-start}.pz3-t{font-size:30px}.pz3-g{grid-template-columns:1fr 1fr!important}.pz3-g .pz-c:nth-child(n+3){display:none}}
+.pz3-hd{margin-bottom:26px}
