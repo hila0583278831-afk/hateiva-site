@@ -364,6 +364,49 @@ export function TorahSection({ day }) {
   );
 }
 
+/* ---------- v3: Ask the Rav (Q&A by topic) ---------- */
+export function RavSection({ onAsk }) {
+  const [topic, setTopic] = useState('הכל');
+  const [q, setQ] = useState('');
+  const [openI, setOpenI] = useState(0);
+  const list = C.RAV_QA.filter((x) => (topic === 'הכל' || x.topic === topic) && (!q || (x.q + x.a).includes(q.trim())));
+  const count = (t) => (t === 'הכל' ? C.RAV_QA.length : C.RAV_QA.filter((x) => x.topic === t).length);
+  return (
+    <section className="blk rv" id="rav" aria-label="שאל את הרב">
+      <div className="in">
+        <div className="rv-top" data-reveal>
+          <div>
+            <h2 className="hb">שאל את הרב</h2>
+            <p className="rv-sub">מאות שאלות ותשובות מבית ההוראה של התיבה, מסודרות לפי נושאים. לא מצאתם? שלחו שאלה ותקבלו תשובה.</p>
+          </div>
+          <button className="rv-ask" onClick={onAsk}>שליחת שאלה לרב<i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></i></button>
+        </div>
+        <div className="rv-bar" data-reveal>
+          <label className="rv-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setOpenI(0); }} placeholder="חיפוש בשאלות ותשובות" aria-label="חיפוש בשאלות ותשובות" /></label>
+          <div className="rv-topics" role="tablist" aria-label="נושאים">
+            {['הכל', ...C.RAV_TOPICS].map((t) => (
+              <button key={t} role="tab" aria-selected={topic === t} className={topic === t ? 'on' : ''} onClick={() => { setTopic(t); setOpenI(0); }}>{t}<small>{count(t)}</small></button>
+            ))}
+          </div>
+        </div>
+        <div className="rv-list">
+          {list.length === 0 && <p className="rv-none">לא נמצאו שאלות. <button onClick={onAsk}>שלחו את השאלה לרב</button></p>}
+          {list.map((x, i) => (
+            <div key={x.q} className={'rv-item' + (openI === i ? ' on' : '')} style={{ '--d': i * 0.04 + 's' }}>
+              <button className="rv-q" onClick={() => setOpenI(openI === i ? -1 : i)} aria-expanded={openI === i}>
+                <span className="rv-tag">{x.topic}</span><b>{x.q}</b><i aria-hidden="true" />
+              </button>
+              <div className="rv-a"><div><p>{x.a}</p><small>{x.rav} · {x.ago} · {x.views} צפיות</small></div></div>
+            </div>
+          ))}
+        </div>
+        <p className="rv-note">התשובות כאן הן כלליות. לשאלה מעשית יש לפנות לרב.</p>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- classifieds + public space ---------- */
 const PINS = ['#FF6130', '#254DED', '#18C45A', '#FF6130', '#E83FB8'];
 export function BoardSection({ onPost }) {

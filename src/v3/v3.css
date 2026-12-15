@@ -166,3 +166,62 @@ button.on .vt-c{transform:rotate(-135deg)}
 .vt-reg span{font-size:12.5px;font-weight:700;color:#0A1F7A}
 .vt-reg b{font-size:20px;font-weight:700;color:#254DED;line-height:1}
 .vt-reg small{font-size:11px;color:#FF6130;font-weight:700}
+
+/* compact shortcut pills under the channel cards (replace the big bubbles) */
+.bub3{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;gap:.9cqw;border-radius:99px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:.1cqw solid rgba(255,97,48,.45);box-shadow:0 .5cqw 1.4cqw rgba(10,31,122,.12);text-decoration:none;color:#254DED;transition:background .25s,transform .25s,border-color .25s}
+.bub3 b{font:700 1.6cqw/1 var(--f-head);white-space:nowrap}
+.bub3 i{display:block;width:2.1cqw;height:2.1cqw}
+.bub3 svg{width:100%;height:100%;fill:none;stroke:#FF6130;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bub3 span{font:700 1.7cqw/1 var(--f-ui);color:#FF6130;opacity:0;transform:translateX(.6cqw);transition:.25s}
+.bub3:hover{background:#fff;border-color:#FF6130;transform:translateY(-.2cqw)}
+.bub3:hover span{opacity:1;transform:none}
+
+/* Ask the Rav section (dark, between cream Torah and the cork board) */
+.rv{background:#0A1F7A;color:#fff}
+.rv .hb{color:#fff}
+.rv-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:28px}
+.rv-sub{margin:10px 0 0;font-size:20px;font-weight:500;color:rgba(255,255,255,.72);max-width:640px;line-height:1.5}
+.rv-ask{flex:none;display:flex;align-items:center;gap:12px;background:#FF6130;color:#fff;border:0;border-radius:99px;padding:16px 26px;font:700 18px/1 var(--f-ui);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.rv-ask i{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.rv-ask svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.4}
+.rv-ask:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,97,48,.4)}
+.rv-bar{display:flex;flex-direction:column;gap:16px;margin-bottom:26px}
+.rv-search{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:0 18px;height:56px;max-width:560px}
+.rv-search svg{width:22px;height:22px;fill:none;stroke:rgba(255,255,255,.7);stroke-width:2}
+.rv-search input{flex:1;background:none;border:0;outline:0;color:#fff;font:500 17px var(--f-ui)}
+.rv-search input::placeholder{color:rgba(255,255,255,.55)}
+.rv-search:focus-within{border-color:#FF6130}
+.rv-topics{display:flex;flex-wrap:wrap;gap:8px}
+.rv-topics button{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:9px 16px;font:700 15px/1 var(--f-ui);cursor:pointer;transition:.2s}
+.rv-topics button small{font-size:12px;color:rgba(255,255,255,.55);font-weight:700}
+.rv-topics button:hover{background:rgba(255,255,255,.12)}
+.rv-topics button.on{background:#fff;color:#0A1F7A;border-color:#fff}
+.rv-topics button.on small{color:#FF6130}
+.rv-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.rv-item{background:#fff;color:#0A1F7A;border-radius:18px;overflow:hidden;animation:fadeUp .4s both;animation-delay:var(--d)}
+.rv-q{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:none;border:0;padding:18px 20px;text-align:start;cursor:pointer;font-family:var(--f-ui);color:inherit}
+.rv-q b{font-size:17px;font-weight:700;line-height:1.4}
+.rv-tag{font-size:12px;font-weight:700;color:#FF6130;background:#FFF0EA;border-radius:99px;padding:5px 10px;white-space:nowrap}
+.rv-q i{width:9px;height:9px;border:solid #254DED;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .3s}
+.rv-item.on .rv-q i{transform:rotate(-135deg)}
+.rv-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.rv-a>div{overflow:hidden;min-height:0;padding:0 20px}
+.rv-item.on .rv-a{grid-template-rows:1fr}
+.rv-item.on .rv-a>div{padding:0 20px 18px}
+.rv-a p{margin:0 0 10px;font-size:16px;line-height:1.65;color:#33407a;border-top:1px solid #E7EBFB;padding-top:14px}
+.rv-a small{font-size:13px;font-weight:700;color:#254DED}
+.rv-none{grid-column:1/-1;color:rgba(255,255,255,.8);font-size:18px}
+.rv-none button{background:none;border:0;color:#FF6130;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.rv-note{margin:22px 0 0;font-size:14px;color:rgba(255,255,255,.55)}
+@media (max-width:900px){.rv-top{flex-direction:column;align-items:flex-start}.rv-list{grid-template-columns:1fr}.rv-topics{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rv-topics button{flex:none}}
+.bub3 i{flex:none}
+.bub3 b{font-size:1.8cqw}
+.bub3 span{flex:none}
+/* rav section spacing */
+.rv .rv-top{margin-bottom:30px}
+.rv .rv-top>div{flex:1;min-width:0}
+.rv .rv-sub{max-width:720px}
+.rv .rv-bar{margin-bottom:30px;flex-direction:row;align-items:center;gap:18px;flex-wrap:wrap}
+.rv .rv-search{flex:0 1 380px}
+.rv .rv-topics{flex:1}
+.rv .rv-ask{align-self:flex-end}

@@ -269,7 +269,9 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
       })}
 
       {BUBBLES.map(([x, t, k, sub], i) => (
-        <button key={i} className="hit bub" onClick={open(k)} aria-expanded={pop === k} aria-label={`${t}, ${sub}`} style={A(x, 1222, 434, 128)}>
+        V3 ? <a key={i} className="bub3" href={k === 'rav' ? '#rav' : '#torah'} aria-label={`${t}, ${sub}`} style={A(x + 47, 1232, 340, 82)}>
+          <i aria-hidden="true">{BUB_ICON[k]}</i><b>{k === 'rav' ? 'שאל את הרב' : t}</b><span aria-hidden="true">‹</span>
+        </a> : <button key={i} className="hit bub" onClick={open(k)} aria-expanded={pop === k} aria-label={`${t}, ${sub}`} style={A(x, 1222, 434, 128)}>
           <span className="bub-in" aria-hidden="true"><b>{t}<small>{sub}</small></b><i>{BUB_ICON[k]}</i></span>
         </button>
       ))}

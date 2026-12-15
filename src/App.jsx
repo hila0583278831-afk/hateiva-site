@@ -60,6 +60,7 @@ export default function App() {
   const LEADS = {
     ad: { title: 'פרסום בתיבה', sub: 'השאירו פרטים ונחזור עם הצעה מותאמת.', fields: [['name', 'שם מלא'], ['business', 'שם העסק'], ['phone', 'טלפון', 'tel'], ['note', 'במה תרצו לפרסם?', 'textarea', false]] },
     write: { title: 'שלחו כתבה לשטח הציבורי', sub: 'אתם כותבים, אנחנו מפרסמים. כל כתבה עוברת עריכה ובדיקה לפני שהיא עולה.', fields: [['name', 'שם מלא'], ['phone', 'טלפון', 'tel'], ['title', 'כותרת הכתבה'], ['text', 'הכתבה', 'textarea']] },
+    rav: { title: 'שאלה לרב', sub: 'השאלה נשלחת לבית ההוראה של התיבה. התשובה תגיע אליכם בטלפון או תפורסם באתר בלי פרטים מזהים.', fields: [['name', 'שם (לא יפורסם)'], ['phone', 'טלפון', 'tel'], ['topic', 'נושא', 'text', false], ['text', 'השאלה', 'textarea']] },
     post: { title: 'פרסום מודעה בלוח', sub: 'מודעה בחינם. כל מודעה עוברת בדיקה לפני שהיא עולה.', fields: [['title', 'כותרת המודעה'], ['price', 'מחיר', 'text', false], ['city', 'עיר'], ['phone', 'טלפון ליצירת קשר', 'tel'], ['text', 'תיאור', 'textarea', false]] },
   };
 
@@ -85,6 +86,7 @@ export default function App() {
             <S.VodSection />
             <S.PodcastsSection />
             <S.TorahSection day={day} />
+            {V3 && <S.RavSection onAsk={() => setLead('rav')} />}
             <S.BoardSection onPost={() => setLead('post')} />
             <S.MusicSection />
             <S.GallerySection />
