@@ -250,6 +250,7 @@ export function ShortsSection() {
 /* ---------- VOD ---------- */
 function VodV3() {
   const p = usePlayer();
+  const [tab, setTab] = useState(0);
   const F = C.VOD_V3.featured;
   const card = (v, i, big) => {
     const key = 'vod3-' + i; const on = p.isOn(key);
@@ -278,7 +279,14 @@ function VodV3() {
           <h2 className="v3x-t">צפייה <em>מתי שנוח לכם</em></h2>
           <a className="lk" href="#vod">לכל התכנים<i><Chev /></i></a>
         </div>
-        <div className="v3x-g">
+        <div className="v3x-tabs" role="tablist" aria-label="תכנים נבחרים" data-reveal>
+          {C.VOD_V3_TABS.map((t, i) => (
+            <button key={t.label} role="tab" aria-selected={tab === i} className={tab === i ? 'on' : ''} onClick={() => setTab(i)}>
+              {i === 0 && <span className="v3x-star" aria-hidden="true">★</span>}{t.label}<small>{t.n}</small>
+            </button>
+          ))}
+        </div>
+        <div className="v3x-g" key={tab}>
           {card(F, 0, true)}
           <div className="v3x-side">{C.VOD_V3.list.map((v, i) => card(v, i + 1, false))}</div>
         </div>

@@ -376,3 +376,15 @@ html.v3 .b2 .arc{position:relative}
 .v3c:not(.big) .v3c-tx b{font-size:17px}
 @media (max-width:1000px){.v3c.big{min-height:0}}
 @media (max-width:760px){.v3c.big{aspect-ratio:4/3}.v3c.big .v3c-tx{bottom:86px}}
+/* VOD: prominent content tabs above the cards */
+.v3x-hd{margin-bottom:16px}
+.v3x-tabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.v3x-tabs button{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:99px;border:1.5px solid #DCE3FB;background:#F4F6FE;color:#0A1F7A;font:700 16px/1 var(--f-ui);cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.v3x-tabs button small{font-size:12px;font-weight:700;color:#5a6aa8;background:#fff;border-radius:99px;padding:3px 8px}
+.v3x-tabs button:hover{border-color:#254DED;transform:translateY(-1px)}
+.v3x-tabs button.on{background:#0A1F7A;border-color:#0A1F7A;color:#fff;box-shadow:0 10px 24px rgba(10,31,122,.25)}
+.v3x-tabs button.on small{background:#FF6130;color:#fff}
+.v3x-star{color:#FF6130;font-size:15px}
+.v3x-tabs button.on .v3x-star{color:#FFB199}
+.v3x-g{animation:fadeUp .45s both}
+@media (max-width:760px){.v3x-tabs{margin:0 -18px 14px;padding:0 18px}.v3x-tabs button{height:40px;padding:0 14px;font-size:14px}}

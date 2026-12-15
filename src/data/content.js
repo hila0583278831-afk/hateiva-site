@@ -286,6 +286,9 @@ export const RAV_QA = [
 ];
 
 // v3 VOD: featured series + 4 programs (landscape cards)
+export const VOD_V3_TABS = [
+  { label: 'נבחרים השבוע', n: 12 }, { label: 'סדרות', n: 8 }, { label: 'שיעורי תורה', n: 24 }, { label: 'לכל המשפחה', n: 15 }, { label: 'אירוח ושיחות', n: 9 }, { label: 'מטבח ומסורת', n: 6 },
+];
 export const VOD_V3 = {
   featured: { title: 'מסע בעקבות מסורת', kind: 'סדרה תיעודית', sub: 'פרק 3 מתוך 8', len: '52:10', sec: 3130, text: 'סדרה שיוצאת לקהילות ישראל לאורך הדורות: הספרים, המנהגים והאנשים ששמרו עליהם.', eps: 8, ep: 3, image: pimg('history') },
   list: [
