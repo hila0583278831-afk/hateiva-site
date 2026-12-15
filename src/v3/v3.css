@@ -488,7 +488,8 @@ html.v3 .ck3 .ck-cta{padding:22px 16px;gap:8px;outline-offset:-8px}
 html.v3 .ck3 .ck-cta h3{font-size:22px;line-height:1.15}
 html.v3 .ck3 .ck-cta p{font-size:14px;margin:0 0 4px;-webkit-line-clamp:unset;display:block}
 html.v3 .ck3 .ck-cta .btnW{height:40px;padding:0 16px;font-size:15px}
-@media (max-width:1200px){html.v3 .ck3 .ck-g{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){html.v3 .ck3 .ck-g{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){html.v3 .ck3 .ck-g{grid-template-columns:repeat(2,1fr)}html.v3 .ck3 .hd h2.hb{font-size:36px!important}}
 html.v3 .ck3 .ck-n .pr{white-space:nowrap}html.v3 .ck3 .ck-n .lc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.v3 .ck3 .ck-n .ft{gap:8px}html.v3 .ck3 .ck-n .pr{font-size:17px}
+@media (max-width:1400px){html.v3 .ck3 .ck-g{gap:16px 12px}html.v3 .ck3 .ck-n h3{font-size:15px}html.v3 .ck3 .ck-n p{font-size:12px}html.v3 .ck3 .ck-n .pr{font-size:15px}html.v3 .ck3 .ck-n .lc{font-size:11px}html.v3 .ck3 .ck-cta h3{font-size:19px}html.v3 .ck3 .ck-cta .btnW{font-size:13px;padding:0 12px;height:36px}html.v3 .ck3 .ck-b{font-size:11px}}
