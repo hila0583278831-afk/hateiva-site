@@ -23,8 +23,9 @@ const BUB_ICON = {
   halacha: <svg viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="36" rx="4" /><path d="M17 14h14M17 20h14M17 26h9" /><path d="M29 31l3 3 6-7" /></svg>,
 };
 // channels + bubbles were shrunk in the artwork around (MID_X, H) by MID_S; the .hero-mid layer applies the same scale to their hotspots
-const MID_S = 0.86, MID_X = 1460;
-const MID_UP = 90;
+// version 3: channels smaller and higher (the main story takes their place)
+const MID_S = V3 ? 0.72 : 0.86, MID_X = 1460;
+const MID_UP = V3 ? 585 : 90;
 const mid = ([x, y, w]) => [MID_X + (x - MID_X) * MID_S, H + (y - H) * MID_S - MID_UP, w];
 const POP_AT = { wx: [1880, 300, 480], zm: [1880, 236, 480], rav: mid([545, 610, 520]), shiur: [2078, 846, 480], parasha: mid([1009, 640, 520]), daf: mid([1473, 640, 520]), halacha: mid([1937, 640, 520]) };
 
@@ -185,7 +186,28 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         <img className="bgimg" src={`${B}img/hero-2576.jpg?v=7`} alt="התיבה, אתר הבית של הציבור החרדי" fetchPriority="high" draggable="false" />
       </picture>
 
-      <article className="hs wide" style={V3 ? A(540, 184, 1426, 330) : A(76, 46, 1890, 380)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
+      {V3 ? (
+        <section className="hl3" style={A(540, 838, 1800, 570)} aria-label="הכתבה הראשית"
+          onMouseEnter={() => pauseStory(true)} onMouseLeave={() => pauseStory(false)} onFocus={() => pauseStory(true)} onBlur={() => pauseStory(false)}>
+          <a href="#news" className="hl3-main" key={story} style={{ backgroundImage: `url('${s.image}')` }}>
+            <span className="hl3-tx" aria-live="polite">
+              <em>{s.kicker}</em>
+              <b>{s.title}</b>
+              <span>{s.excerpt}</span>
+              <small><i>לקריאת הכתבה ‹</i>{s.time}</small>
+            </span>
+          </a>
+          <div className="hl3-side">
+            {STORIES.map((x, i) => i === story ? null : (
+              <button key={i} className="hl3-row" onClick={() => setStory(i)} aria-label={`להצגת הכתבה: ${x.title}`}>
+                <span className="hl3-th" style={{ backgroundImage: `url('${x.image}')` }} />
+                <span className="hl3-rt"><em>{x.kicker}</em><b>{x.title}</b><small>{x.time}</small></span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : (
+      <article className="hs wide" style={A(76, 46, 1890, 380)} aria-roledescription="קרוסלה" aria-label="הכתבות הראשיות"
         onMouseEnter={() => pauseStory(true)} onMouseLeave={() => pauseStory(false)} onFocus={() => pauseStory(true)} onBlur={() => pauseStory(false)}>
         <a href="#news" className="hs-img" key={story} style={{ backgroundImage: `url('${s.image}')` }} aria-hidden="true" tabIndex={-1} />
         <div className="hs-tx" key={'t' + story} aria-live="polite"><small>{s.kicker} · {s.time}</small><h2><a href="#news">{s.title}</a></h2><p>{s.excerpt}</p></div>
@@ -197,6 +219,7 @@ export default function Hero({ day, weather, onOpenMenu, menuOpen, setMenuOpen }
         <span className="hs-notch" aria-hidden="true"><i className="c1" /><i className="c2" /></span>
         <a className="hs-btn" href="#news" aria-label="לכתבה המלאה"><span>לכתבה</span><i><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></i></a>
       </article>
+      )}
 
       {V3 ? <HeroBoard /> : <HeroPhone />}
       {/* logo + menu as their own layers, so they stay visible even when the artwork is blocked or still loading */}
